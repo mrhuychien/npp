@@ -13,7 +13,8 @@
   "verified_by",
   "verified_at",
   "notes",
-  "supplier_payment_id"
+  "supplier_payment_id",
+  "phieu_chi_moi"
  ],
  "fields": [
   {
@@ -68,6 +69,12 @@
    "fieldtype": "Link",
    "label": "Phiếu chi NCC",
    "options": "NPP LS Phieu Chi NCC"
+  },
+  {
+   "fieldname": "phieu_chi_moi",
+   "fieldtype": "Data",
+   "label": "Phiếu chi chuyển sang",
+   "search_index": 1
   }
  ],
  "in_create": 1,

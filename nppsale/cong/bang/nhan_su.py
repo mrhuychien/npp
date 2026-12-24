@@ -259,7 +259,7 @@ def nap():
 			bat_trung=lambda e: LoiCong("23505", 'duplicate key value violates unique constraint "commission_wallets_user_id_period_key"', http=409))))
 	b = "hr_attendance"
 	dang_ky(Bang(ten=b, nguon="`tabNPP Cham Cong`", cot={**chung, "user_id": c("nhan_vien"), "work_date": c("ngay", "ngay"), "status": c("trang_thai"),
-			"check_in": c("CAST({t}.`gio_vao` AS CHAR)"), "check_out": c("CAST({t}.`gio_ra` AS CHAR)"), "notes": c("ghi_chu")},
+			"check_in": c("LEFT(CAST({t}.`gio_vao` AS CHAR), 8)"), "check_out": c("LEFT(CAST({t}.`gio_ra` AS CHAR), 8)"), "notes": c("ghi_chu")},
 		quan_he=_nguoi(b), rls=_vai_hoac_toi(*VAI_VAN_PHONG),
 		ghi=GhiBang(b, "NPP Cham Cong", {"user_id": ("nhan_vien", nv_vao(b)), "work_date": ("ngay", ngay_vao), "check_in": "gio_vao", "check_out": "gio_ra", "notes": "ghi_chu",
 			"status": ("trang_thai", trong_bo(b, "status", ("present", "absent", "half_day", "leave", "holiday")))},

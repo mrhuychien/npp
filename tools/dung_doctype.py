@@ -277,6 +277,8 @@ def dung(k: dict) -> tuple[dict, list[str]]:
 		"sort_order": "DESC",
 		"states": [],
 	}
+	if j["module"] == "NPP Luu Tru":
+		j["in_create"] = 1  # chỉ đọc: Desk không có nút tạo (blueprint §4.8.0)
 	if la_single:
 		j["issingle"] = 1
 		# Single luôn "đã tồn tại" → set_only_once của lõi chặn cả lần đặt giá trị đầu tiên; luật "không đổi" viết ở controller.

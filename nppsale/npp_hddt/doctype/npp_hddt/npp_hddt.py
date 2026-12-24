@@ -23,6 +23,7 @@ from frappe.utils import flt
 
 from nppsale.cong.loi import NppLoi
 from nppsale.luat.tim import khoa_tim_ds
+from nppsale.thiet_lap.chi_muc import khoa_duy_nhat
 
 TRUONG_TIEN = ("tien_hang", "tien_thue", "tong_tien")
 # H24: người mua / tiền / số gõ tay (cổng: customer_name / _address / _tax_code, subtotal / vat / total, invoice_number)
@@ -91,4 +92,4 @@ def on_doctype_update():
 	# có chỉ mục một phần / biểu thức: NULL của misa_inv_no không vướng; ký hiệu trống lưu '' (validate / hàm ghi). Chỉ mục một cột (hoa_don_ban,
 	# don_hang, trang_thai, phat_hanh_luc, misa_org_ref_id, misa_last_checked_at) khai search_index trong JSON — lõi xoá rồi tạo lại chỉ mục một
 	# cột không khai ở mỗi lần đồng bộ lược đồ (frappe/database/schema.py:310–312).
-	frappe.db.add_unique("NPP HDDT", ["misa_inv_series", "misa_inv_no"], "uq_hddt_ky_hieu_so")
+	khoa_duy_nhat("NPP HDDT", ["misa_inv_series", "misa_inv_no"], "uq_hddt_ky_hieu_so")

@@ -122,12 +122,23 @@ def _tao_luc_goc(ten: str, creation):
 	return creation
 
 
+def thu_truoc(dt: str, khoa: str) -> float:
+	"""Phần đã thu / đã trả ở sổ cũ của khoản chuyển sang (tờ đầu kỳ chỉ mang phần CÒN LẠI): cộng vào cả số gốc lẫn đã thu, số còn nợ không đổi."""
+	from nppsale.cong.bang._luu_tru import co_du_lieu
+
+	if not co_du_lieu():
+		return 0.0
+	ten = frappe.db.get_value(dt, {"khoa_nguon": khoa}, "name")
+	return flt(frappe.db.get_value(dt.replace("NPP ", "NPP LS ", 1), {"cong_no_moi": ten}, "da_thu_truoc")) if ten else 0.0
+
+
 def chieu_hoa_don(ten: str) -> str | None:
 	"""Chiếu dòng công nợ của một HĐ bán / tờ nợ đầu kỳ (không phải tờ ghi có). Trả tên dòng (receivable_id) hoặc None."""
-	si = frappe.db.get_value("Sales Invoice", ten, ["name", "docstatus", "is_return", "customer", "customer_name", "grand_total", "creation", "due_date",
-		"npp_don_hang", "npp_nv_giu_no", "npp_giao_tu_nv", "npp_ve_npp_luc", "npp_han_thanh_toan", "npp_qua_han_tay", "npp_ghi_chu"],
-		as_dict=True)
-	if not si or si.is_return:
+	si = frappe.db.get_value("Sales Invoice", ten, ["name", "docstatus", "is_return", "customer", "customer_name", "grand_total", "creation", "due_date", "is_opening",
+		"npp_hoa_don_goc", "npp_phieu_tra", "npp_don_hang", "npp_nv_giu_no", "npp_giao_tu_nv", "npp_ve_npp_luc", "npp_han_thanh_toan", "npp_qua_han_tay",
+		"npp_ghi_chu"], as_dict=True)
+	# tờ ghi có thường không có dòng riêng; DƯ CÓ ĐẦU KỲ (công cụ chuyển sổ lập: is_return + is_opening, không gắn HĐ / phiếu trả) thì có — dòng âm
+	if not si or (si.is_return and (si.is_opening != "Yes" or si.npp_hoa_don_goc or si.npp_phieu_tra)):
 		return None
 	khoa = f"Sales Invoice:{ten}"
 	if si.docstatus != 1:
@@ -135,7 +146,7 @@ def chieu_hoa_don(ten: str) -> str | None:
 		return None
 	ghi_co = frappe.get_all("Sales Invoice", filters={"is_return": 1, "npp_hoa_don_goc": ten, "docstatus": 1},
 		fields=["name", "grand_total"]) if frappe.db.has_column("Sales Invoice", "npp_hoa_don_goc") else []
-	so_tien = flt(si.grand_total) + sum(flt(x.grand_total) for x in ghi_co)
+	so_tien = flt(si.grand_total) + sum(flt(x.grand_total) for x in ghi_co) + (thu_truoc(DT, khoa) if si.is_opening == "Yes" else 0)
 	con_no = _con_no([ten, *(x.name for x in ghi_co)])
 	da_thu = so_tien - con_no
 	dau_ky = ten.startswith("DK-")
@@ -147,7 +158,7 @@ def chieu_hoa_don(ten: str) -> str | None:
 		"so_tien": so_tien, "da_thu": da_thu, "con_no": con_no,
 		"han_thanh_toan": si.npp_han_thanh_toan if dau_ky else (si.npp_han_thanh_toan or si.due_date),
 		"trang_thai": trang_thai(so_tien, da_thu, bool(si.npp_qua_han_tay)), "qua_han_tay": 1 if si.npp_qua_han_tay else 0,
-		"ghi_chu": si.npp_ghi_chu if dau_ky else None, "tao_luc": _tao_luc_goc(ten, si.creation) if dau_ky else si.creation,
+		"ghi_chu": si.npp_ghi_chu if dau_ky or si.is_opening == "Yes" else None, "tao_luc": _tao_luc_goc(ten, si.creation) if dau_ky else si.creation,
 		"tinh_luc": now_datetime(), "khoa_cho": f"dau_ky:{si.customer}" if dau_ky else None,
 	})
 
@@ -266,6 +277,8 @@ def chieu_nguon_cua(si) -> None:
 			chieu_hoa_don(goc)
 		elif si.get("npp_phieu_tra"):
 			chieu_phieu_tra(si.get("npp_phieu_tra"))
+		else:
+			chieu_hoa_don(si.name)  # dư có đầu kỳ; tờ khác tự bỏ qua
 		return
 	chieu_hoa_don(si.name)
 

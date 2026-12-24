@@ -68,7 +68,8 @@
    "fieldtype": "Data",
    "label": "Mã đơn vị (cổng)",
    "read_only": 1,
-   "reqd": 1
+   "reqd": 1,
+   "set_only_once": 1
   },
   {
    "fieldname": "cong_ty",
@@ -357,8 +358,7 @@
    "fieldname": "da_chot_chuyen",
    "fieldtype": "Check",
    "label": "Đã chốt cắt chuyển",
-   "read_only": 1,
-   "description": "Công cụ chuyển dữ liệu đặt khi chốt: từ đó không nhập lại lưu trữ, không nhập lại số đầu kỳ được nữa."
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 0,

@@ -13,9 +13,11 @@ KHO_DATE = f"Kho can date - {ABBR}"
 
 
 def run(currency_precision="0"):
-	_thiet_lap_cong_ty()
-	_cai_dat_he_thong(currency_precision)
-	_tai_khoan_lam_tron()
+	from nppsale.thiet_lap import site_moi
+
+	site_moi.cong_ty(CTY, ABBR)
+	site_moi.cai_dat_loi(currency_precision)
+	site_moi.tai_khoan_lam_tron(CTY)
 	_kho()
 	_don_vi()
 	_thue()
@@ -26,77 +28,6 @@ def run(currency_precision="0"):
 	_khach_ncc()
 	frappe.db.commit()
 	print("SETUP XONG")
-
-
-def _thiet_lap_cong_ty():
-	if frappe.db.exists("Company", CTY):
-		return
-	from erpnext.setup.setup_wizard.setup_wizard import setup_complete
-	nam = getdate(nowdate()).year
-	setup_complete(frappe._dict({
-		"company_name": CTY, "company_abbr": ABBR, "currency": "VND", "country": "Vietnam",
-		"chart_of_accounts": "Standard", "domain": "Distribution",
-		"fy_start_date": f"{nam}-01-01", "fy_end_date": f"{nam}-12-31",
-		"bank_account": "Ngan hang", "full_name": "Administrator", "email": "admin@example.com",
-		"language": "english", "timezone": "Asia/Ho_Chi_Minh",
-	}))
-	# năm tài chính trước cho dữ liệu lùi ngày / đầu kỳ
-	for y in (nam - 1,):
-		if not frappe.db.exists("Fiscal Year", str(y)):
-			frappe.get_doc({"doctype": "Fiscal Year", "year": str(y), "year_start_date": f"{y}-01-01", "year_end_date": f"{y}-12-31"}).insert()
-	frappe.db.set_single_value("System Settings", "setup_complete", 1)
-
-
-def _cai_dat_he_thong(currency_precision):
-	ss = frappe.get_doc("System Settings")
-	ss.time_zone = "Asia/Ho_Chi_Minh"
-	ss.rounding_method = "Commercial Rounding"
-	ss.currency_precision = currency_precision
-	ss.number_format = "#.###"
-	ss.float_precision = "3"
-	ss.allow_login_using_mobile_number = 1
-	ss.session_expiry = "720:00"
-	ss.flags.ignore_mandatory = True
-	ss.save()
-	frappe.db.set_value("Currency", "VND", {"enabled": 1, "smallest_currency_fraction_value": 0, "number_format": "#.###"})
-
-	st = frappe.get_doc("Stock Settings")
-	st.enable_serial_and_batch_no_for_item = 1
-	st.use_serial_batch_fields = 1
-	st.pick_serial_and_batch_based_on = "FIFO"
-	st.auto_create_serial_and_batch_bundle_for_outward = 1
-	st.allow_negative_stock = 0
-	st.valuation_method = "FIFO"
-	st.stock_uom = "Lon" if frappe.db.exists("UOM", "Lon") else st.stock_uom
-	st.role_allowed_to_over_deliver_receive = "System Manager"
-	st.over_delivery_receipt_allowance = 100
-	st.save()
-
-	sel = frappe.get_doc("Selling Settings")
-	sel.allow_multiple_items = 1
-	sel.maintain_same_sales_rate = 0
-	sel.save()
-	buy = frappe.get_doc("Buying Settings")
-	buy.allow_multiple_items = 1
-	buy.save()
-
-	acc = frappe.get_doc("Accounts Settings")
-	acc.unlink_payment_on_cancellation_of_invoice = 1
-	acc.over_billing_allowance = 100
-	acc.role_allowed_to_over_bill = "System Manager"
-	acc.add_taxes_from_item_tax_template = 1
-	acc.enable_immutable_ledger = 0
-	acc.save()
-
-
-def _tai_khoan_lam_tron():
-	cty = frappe.get_doc("Company", CTY)
-	tk = frappe.db.get_value("Account", {"company": CTY, "account_name": "Round Off", "is_group": 0}) or \
-		frappe.db.get_value("Account", {"company": CTY, "account_name": "Miscellaneous Expenses", "is_group": 0})
-	cc = frappe.db.get_value("Cost Center", {"company": CTY, "is_group": 0})
-	cty.round_off_account = tk
-	cty.round_off_cost_center = cc
-	cty.save()
 
 
 def _kho():

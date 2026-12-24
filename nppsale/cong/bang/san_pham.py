@@ -19,6 +19,12 @@ VAI_SUA_HANG = ("owner", "manager")
 _NHOM_MAC_DINH = "('All Item Groups', 'Tất cả nhóm hàng', 'Products', 'Sản phẩm')"
 
 
+def _nhom_mac_dinh() -> str | None:
+	"""Nhóm lá cho hàng không chọn nhóm: ưu tiên nhóm mà cổng coi là "không nhóm" (`_NHOM_MAC_DINH`)."""
+	return frappe.db.get_value("Item Group", {"is_group": 0, "name": ("in", ("Products", "Sản phẩm"))}, "name") or frappe.db.get_value(
+		"Item Group", {"is_group": 0}, "name")
+
+
 def _cong_ty() -> str:
 	return frappe.db.get_single_value("NPP Cai Dat", "cong_ty") or frappe.defaults.get_global_default("company") or ""
 
@@ -109,7 +115,7 @@ class GhiSanPham:
 			if frappe.db.exists("Item", g["sku"]):
 				raise LoiCong("23505", 'duplicate key value violates unique constraint "products_org_id_sku_key"', http=409)
 			doc = frappe.new_doc("Item")
-			doc.item_group = frappe.db.get_single_value("Stock Settings", "item_group") or frappe.db.get_value("Item Group", {"is_group": 0}, "name")
+			doc.item_group = frappe.db.get_single_value("Stock Settings", "item_group") or _nhom_mac_dinh()
 			doc.is_stock_item = 1
 			doc.has_batch_no = 1 if g.get("has_batch_no", True) else 0
 			doc.create_new_batch = 0

@@ -114,7 +114,9 @@ def nap():
 		cot_theo_nguoi=theo_nguoi))
 	dang_ky(Bang(
 		ten="sales_invoice_lines",
-		nguon="(SELECT * FROM `tabSales Invoice Item` WHERE `parenttype` = 'Sales Invoice')",
+		# chỉ dòng của HĐ bán — tờ ghi có, tờ nợ đầu kỳ cũng là Sales Invoice nhưng không phải `sales_invoices`
+		nguon=("(SELECT d.* FROM `tabSales Invoice Item` d JOIN `tabSales Invoice` h ON h.`name` = d.`parent` WHERE d.`parenttype` = 'Sales Invoice' "
+			"AND h.`is_return` = 0 AND IFNULL(h.`is_opening`, 'No') = 'No')"),
 		cot={
 			# Tờ đã huỷ nhả móc nối về dòng đơn (mig 162): dòng HĐ giữ bản chụp, order_line_id = NULL — không chặn bỏ dòng khỏi đơn
 			"id": c("{t}.`name`"), "invoice_id": c("parent"),

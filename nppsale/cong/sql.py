@@ -153,6 +153,7 @@ def vế_rls(bang: D.Bang, nc: D.NguCanh, bd: str, ts: BoThamSo) -> str:
 # `(SELECT … sổ thật WHERE … UNION ALL SELECT … lưu trữ WHERE …)` — chỉ gồm cột câu ấy dùng, và bộ lọc + vế RLS (+ sắp / giới hạn trang) đẩy vào TỪNG nhánh nên
 # chỉ mục của mỗi bảng vẫn dùng được.
 COT_LUU_TRU = "luu_tru"
+COT_AN = "_tt"
 
 
 def lay_gop(ten: str, nc: D.NguCanh) -> D.Bang | None:
@@ -163,16 +164,53 @@ def lay_gop(ten: str, nc: D.NguCanh) -> D.Bang | None:
 	ls = bang.luu_tru(bang, nc)
 	if ls is None:
 		return bang
+	if isinstance(ls, tuple):  # sổ thật cũng đọc khác đi khi có lưu trữ (khoản nợ chuyển sang nối về chứng từ cũ)
+		bang, ls = ls
+	# thứ tự mặc định viết bằng biểu thức thô (dòng con theo `idx`) → cột ẩn `_tt<i>`: sổ thật dùng biểu thức ấy, lưu trữ dùng `idx` (thứ tự lúc nhập)
+	tt, an_that, an_cu = [], {}, {}
+	for i, o in enumerate(bang.thu_tu_mac_dinh):
+		if isinstance(o, SapXepNoiBo):
+			k = f"{COT_AN}{i}"
+			an_that[k], an_cu[k] = D.CotDef(o.bieu, "so"), D.CotDef("{t}.`idx`", "so")
+			o = {"cot": k, "tang": o.tang, "null_dau": o.null_dau}
+		tt.append(o)
+	bang = replace(bang, cot={**bang.cot, **an_that})
+	ls = replace(ls, cot={**ls.cot, **an_cu})
 	cot = {k: D.CotDef("{t}.`" + k + "`", cd.kieu) for k, cd in bang.cot.items()}
 	cot[COT_LUU_TRU] = D.CotDef("{t}.`" + COT_LUU_TRU + "`", "bool")
 	that = replace(bang, luu_tru=None, cot={**bang.cot, COT_LUU_TRU: D.CotDef("0", "bool")})
 	cu = replace(ls, luu_tru=None, cot={**ls.cot, COT_LUU_TRU: D.CotDef("1", "bool")})
 	return replace(bang, nguon="", cot=cot, rls=None, an_cot={}, cot_theo_nguoi=None, luu_tru=None, nhanh=(that, cu),
-		thu_tu_mac_dinh=[o for o in bang.thu_tu_mac_dinh if isinstance(o, dict)])
+		thu_tu_mac_dinh=tt)
 
 
 def cac_nhanh(bang: D.Bang) -> tuple:
 	return bang.nhanh or (bang,)
+
+
+def cau_nhanh(mau: str, nc: D.NguCanh, rls: bool = True) -> list[tuple[str, dict]]:
+	"""Câu SQL của RPC báo cáo viết trên CỘT nppsale, chạy riêng cho sổ thật và (nếu site có) lưu trữ — nơi gọi cộng kết quả ở Python; không UNION nên mỗi câu
+	đi đúng chỉ mục của bảng mình. Mẫu: `<sales_invoices si>` = nguồn của bảng cổng, `<ve si>` = vế RLS của người gọi (`rls=False` → 1=1, hàm SECURITY
+	DEFINER), `si.[total]` = biểu thức cột. Bảng không có nhánh lưu trữ (khách, hàng) dùng chung cho cả hai câu."""
+	ten = {bd: t for t, bd in re.findall(r"<(\w+) (\w+)>", mau) if t != "ve"}
+	bang = {bd: lay_gop(t, nc) for bd, t in ten.items()}
+	thieu = [t for bd, t in ten.items() if bang[bd] is None]
+	if thieu:
+		raise LoiCong("42P01", f'relation "public.{thieu[0]}" does not exist', http=404)
+	ra = []
+	for i in range(max(len(cac_nhanh(b)) for b in bang.values())):
+		n = {bd: b.nhanh[i] if b.nhanh else b for bd, b in bang.items()}
+		ts = BoThamSo()
+
+		def thay(m, n=n, ts=ts):
+			t, bd = m.groups()
+			if t != "ve":
+				return f"{n[bd].nguon} {bd}"
+			return vế_rls(n[bd], nc, bd, ts) if rls else "1=1"
+
+		sql = re.sub(r"<(\w+) (\w+)>", thay, mau)
+		ra.append((re.sub(r"\b(\w+)\.\[(\w+)\]", lambda m, n=n: _bieu(n[m.group(1)], m.group(2), m.group(1))[0], sql), ts.gia_tri))
+	return ra
 
 
 class BoGop:
@@ -271,7 +309,8 @@ def _cot_chon(bang: D.Bang, nut_chon: list, bd: str, ts_unused=None):
 	for nut in nut_chon:
 		if isinstance(nut, C.TatCa):
 			for ten, cd in bang.cot.items():
-				cot.append((cd.sql.replace("{t}", bd), f"c__{ten}", ten, cd.kieu))
+				if not ten.startswith(COT_AN):
+					cot.append((cd.sql.replace("{t}", bd), f"c__{ten}", ten, cd.kieu))
 		elif isinstance(nut, C.Cot):
 			e, cd = _bieu(bang, nut.ten, bd)
 			cot.append((e, f"c__{nut.khoa_ra}", nut.khoa_ra, cd.kieu))

@@ -15,7 +15,9 @@
   "status",
   "notes",
   "created_at",
-  "opening_balance"
+  "opening_balance",
+  "cong_no_moi",
+  "da_thu_truoc"
  ],
  "fields": [
   {
@@ -85,6 +87,17 @@
    "fieldname": "opening_balance",
    "fieldtype": "Check",
    "label": "Nợ đầu kỳ"
+  },
+  {
+   "fieldname": "cong_no_moi",
+   "fieldtype": "Data",
+   "label": "Khoản nợ chuyển sang",
+   "search_index": 1
+  },
+  {
+   "fieldname": "da_thu_truoc",
+   "fieldtype": "Currency",
+   "label": "Đã trả trước ngày cắt"
   }
  ],
  "in_create": 1,

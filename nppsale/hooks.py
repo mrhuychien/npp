@@ -374,6 +374,7 @@ page_renderer = [
 	"nppsale.portal.rest.CongRest",
 	"nppsale.portal.kho_anh.KhoAnh",
 	"nppsale.portal.qr.DangNhapQR",
+	"nppsale.portal.link_cu.LinkCu",
 	"nppsale.portal.tinh.TepTinhPortal",
 ]
 

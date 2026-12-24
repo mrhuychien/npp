@@ -37,7 +37,7 @@ import frappe
 from nppsale.cong.dang_ky import NguCanh, lay
 from nppsale.cong.loi import NppLoi
 from nppsale.cong.ngu_canh import hien_tai, xem_gia_von
-from nppsale.cong.sql import BoThamSo, LoiCong, vế_rls
+from nppsale.cong.sql import BoThamSo, LoiCong, cau_nhanh, vế_rls
 from nppsale.cong.truy_van import chuan_gia_tri
 from nppsale.luat import bao_cao as L
 from nppsale.luat.so import d
@@ -83,6 +83,11 @@ def _ve(ten_bang: str, nc: NguCanh, bd: str, ts: BoThamSo) -> str:
 	if bang is None:
 		raise LoiCong("42P01", f'relation "public.{ten_bang}" does not exist', http=404)
 	return vế_rls(bang, nc, bd, ts)
+
+
+def _hoi(mau: str, nc: NguCanh, tham: dict, rls: bool = True) -> list:
+	"""Dòng của câu mẫu viết trên cột nppsale (`nppsale.cong.sql.cau_nhanh`): sổ thật + chứng từ lưu trữ trước ngày cắt (P8), nối đuôi."""
+	return [r for sql, ts in cau_nhanh(mau, nc, rls) for r in frappe.db.sql(sql, {**tham, **ts})]
 
 
 def _so(v, kieu: str = "tien"):
@@ -133,19 +138,17 @@ KHOI_SO_BAN = ("hd", "dong_hd", "tra", "dong_tra", "gv", "gv_tra")
 KHOA_TINH_LAI = "tinh_lai_gia_von"
 SQL_TINH_LAI = ("SELECT COUNT(*) FROM `tabRepost Item Valuation` WHERE `docstatus` = 1 AND `status` IN ('Queued', 'In Progress')"
 	" AND (%(den)s IS NULL OR `posting_date` <= %(den)s)")
-# HĐ doanh thu (L1): Sales Invoice ghi sổ, không phải tờ ghi có, không phải tờ đầu kỳ / HĐ cũ H3 — một luật với cổng `sales_invoices` (`status = 'posted'`)
-HD_DOANH_THU = "si.`docstatus` = 1 AND si.`is_return` = 0 AND IFNULL(si.`is_opening`, 'No') = 'No'"
-DK_HD = HD_DOANH_THU + " AND si.`posting_date` BETWEEN %(tu)s AND %(den)s"
+# HĐ doanh thu (L1): `sales_invoices` ghi sổ — cổng đã bỏ tờ ghi có và tờ đầu kỳ
+HD_TRONG_KY = "si.[status] = 'posted' AND si.[invoice_date] BETWEEN %(tu)s AND %(den)s"
+TRA_TRONG_KY = "r.[revenue_date] BETWEEN %(tu)s AND %(den)s"
 
 
-def _bieu_cot(bang: str, cot: tuple, bd: str) -> list[tuple[str, str, str]]:
-	"""[(khoá ra, biểu thức SQL trên bí danh `bd`, kiểu)] từ `CotDef` của bảng cổng."""
-	b = lay(bang)
-	ra = []
-	for khoa, ten in cot:
-		cd = b.cot_def(ten)
-		ra.append((khoa, cd.sql.replace("{t}", bd), cd.kieu))
-	return ra
+def _cot_mau(cot: tuple, bd: str) -> str:
+	return ", ".join(f"{bd}.[{ten}]" for _, ten in cot)
+
+
+def _kieu(bang: str, cot: tuple) -> list[tuple[str, str, str]]:
+	return [(khoa, ten, lay(bang).cot_def(ten).kieu) for khoa, ten in cot]
 
 
 def _dong(ds, bieu: list[tuple[str, str, str]]) -> list[dict]:
@@ -159,10 +162,6 @@ def _dong(ds, bieu: list[tuple[str, str, str]]) -> list[dict]:
 			x[khoa] = None if v == "" else v
 		ra.append(x)
 	return ra
-
-
-def _sql_chon(bieu: list[tuple[str, str, str]]) -> str:
-	return ", ".join(f"{b} AS `{k}`" for k, b, _ in bieu)
 
 
 def tinh_lai_gia_von(den=None) -> int:
@@ -198,28 +197,22 @@ def _so_ban(tu, den) -> dict:
 	ra[KHOA_TINH_LAI] = 0
 	if not _la_nv(nc) or tu is None or den is None or tu > den:
 		return ra
-	ts = BoThamSo()
-	ve_hd = _ve("sales_invoices", nc, "si", ts)
-	ve_pt = _ve("returns", nc, "r", ts)
-	tham = {**ts.gia_tri, "tu": tu, "den": den}
-	hd = _bieu_cot("sales_invoices", COT_HD, "si")
-	ra["hd"] = _dong(frappe.db.sql(f"""SELECT {_sql_chon(hd)} FROM `tabSales Invoice` si WHERE {DK_HD} AND {ve_hd}
-		ORDER BY si.`name`""", tham), hd)
+	tham = {"tu": tu, "den": den}
+	ra["hd"] = _dong(_hoi(f"""SELECT {_cot_mau(COT_HD, 'si')} FROM <sales_invoices si> WHERE {HD_TRONG_KY} AND <ve si> ORDER BY si.[id]""", nc, tham),
+		_kieu("sales_invoices", COT_HD))
 	# MỌI dòng của HĐ thấy được, KỂ CẢ dòng hàng đổi (giao diện tự bỏ — L3); ORDER BY id = khoá `.order('id')` của đường lùi (dòng CUỐI mỗi HĐ nhận phần
 	# dư khi chia tiền — L12)
-	dong_hd = _bieu_cot("sales_invoice_lines", COT_DONG_HD, "ii")
-	ra["dong_hd"] = _dong(frappe.db.sql(f"""SELECT {_sql_chon(dong_hd)} FROM `tabSales Invoice Item` ii
-		JOIN `tabSales Invoice` si ON si.`name` = ii.`parent`
-		WHERE ii.`parenttype` = 'Sales Invoice' AND {DK_HD} AND {ve_hd} ORDER BY ii.`name`""", tham), dong_hd)
+	ra["dong_hd"] = _dong(_hoi(f"""SELECT {_cot_mau(COT_DONG_HD, 'ii')} FROM <sales_invoice_lines ii> JOIN <sales_invoices si> ON si.[id] = ii.[invoice_id]
+		WHERE {HD_TRONG_KY} AND <ve si> ORDER BY ii.[id]""", nc, tham), _kieu("sales_invoice_lines", COT_DONG_HD))
 	# phiếu trả có ngày trừ doanh số trong kỳ — KHÔNG lọc trạng thái: luật nằm sẵn trong `ngay_tru_doanh_so` (= revenue_date, mig 192 — L2)
-	dk_pt = f"r.`ngay_tru_doanh_so` BETWEEN %(tu)s AND %(den)s AND {ve_pt}"
-	tra = _bieu_cot("returns", COT_TRA, "r")
-	ra["tra"] = _dong(frappe.db.sql(f"SELECT {_sql_chon(tra)} FROM `tabNPP Phieu Tra` r WHERE {dk_pt} ORDER BY r.`name`", tham), tra)
+	ra["tra"] = _dong(_hoi(f"SELECT {_cot_mau(COT_TRA, 'r')} FROM <returns r> WHERE {TRA_TRONG_KY} AND <ve r> ORDER BY r.[id]", nc, tham), _kieu("returns", COT_TRA))
 	# dòng KHÔNG đổi của các phiếu ấy (lọc ở máy chủ — L3); không có cột hệ số (L6: giao diện tra danh mục hiện tại)
-	dong_tra = _bieu_cot("return_lines", COT_DONG_TRA, "d")
-	ra["dong_tra"] = _dong(frappe.db.sql(f"""SELECT {_sql_chon(dong_tra)} FROM `tabNPP Phieu Tra Dong` d
-		JOIN `tabNPP Phieu Tra` r ON r.`name` = d.`parent`
-		WHERE d.`parenttype` = 'NPP Phieu Tra' AND IFNULL(d.`hang_doi`, 0) = 0 AND {dk_pt} ORDER BY d.`name`""", tham), dong_tra)
+	ra["dong_tra"] = _dong(_hoi(f"""SELECT {_cot_mau(COT_DONG_TRA, 'd')} FROM <return_lines d> JOIN <returns r> ON r.[id] = d.[return_id]
+		WHERE IFNULL(d.[is_exchange], 0) = 0 AND {TRA_TRONG_KY} AND <ve r> ORDER BY d.[id]""", nc, tham), _kieu("return_lines", COT_DONG_TRA))
+	# giá vốn phiếu xuất (`gv` / `gv_tra`): giao diện bỏ qua từ mig 266 — chỉ phần sổ thật, không cộng phiếu kho lưu trữ
+	ts = BoThamSo()
+	dk_pt = f"r.`ngay_tru_doanh_so` BETWEEN %(tu)s AND %(den)s AND {_ve('returns', nc, 'r', ts)}"
+	tham.update(ts.gia_tri)
 	xem = xem_gia_von(nc)
 	# giá vốn XUẤT của kỳ theo mặt hàng (L4-b): dòng chứng từ xuất đã ghi sổ có `posting_date` trong kỳ — điều kiện ngày chèn vào TỪNG nhánh (giữ chỉ mục)
 	nguon_xuat = nguon_dong_xuat("AND {t}.`posting_date` BETWEEN %(tu)s AND %(den)s")
@@ -279,12 +272,8 @@ def gioi_han_top(p_limit=_THIEU) -> int:
 	return max(1, min(_so_nguyen(p_limit), TOP_TRAN))
 
 
-def _ve_tong_quan(nc: NguCanh, ts: BoThamSo, khach: bool = False) -> dict:
-	"""Vế RLS của các bảng cổng dashboard đọc, trên bí danh cố định: HĐ `si`, phiếu trả `r`, khách `c` (nếu cần)."""
-	ve = {"hd": _ve("sales_invoices", nc, "si", ts), "pt": _ve("returns", nc, "r", ts)}
-	if khach:
-		ve["kh"] = _ve("customers", nc, "c", ts)
-	return ve
+HD_TU_NGAY = "si.[status] = 'posted' AND si.[invoice_date] >= %(p)s AND <ve si>"
+TRA_TU_NGAY = "r.[revenue_date] >= %(p)s AND <ve r>"
 
 
 @rpc("dashboard_summary", ghi=False)
@@ -306,16 +295,14 @@ def _tong_quan(p) -> list[dict]:
 	ra = {"period_revenue": 0, "period_orders": 0, "open_receivables": 0, "overdue_count": 0}
 	if not _la_nv(nc):
 		return [ra]
+	dt = don = 0
+	for tien, n in _hoi("SELECT SUM(si.[total]), COUNT(DISTINCT NULLIF(si.[order_id], '')) FROM <sales_invoices si> WHERE " + HD_TU_NGAY, nc, {"p": p}):
+		dt, don = d(dt) + d(tien), don + n
+	dt -= sum((d(r[0]) for r in _hoi("SELECT SUM(r.[credit_note_amount]) FROM <returns r> WHERE " + TRA_TU_NGAY, nc, {"p": p})), Decimal(0))
 	ts = BoThamSo()
-	ve = _ve_tong_quan(nc, ts)
 	ve_no = _ve("receivables", nc, "cn", ts)
-	hd = f"FROM `tabSales Invoice` si WHERE {HD_DOANH_THU} AND si.`posting_date` >= %(p)s AND {ve['hd']}"
-	dt, don, no, qh = frappe.db.sql(f"""SELECT
-		(SELECT COALESCE(SUM(IFNULL(si.`grand_total`, 0)), 0) {hd})
-		- (SELECT COALESCE(SUM(IFNULL(r.`tien_tra`, 0)), 0) FROM `tabNPP Phieu Tra` r WHERE r.`ngay_tru_doanh_so` >= %(p)s AND {ve['pt']}),
-		(SELECT COUNT(DISTINCT NULLIF(si.`npp_don_hang`, '')) {hd}),
-		(SELECT COALESCE(SUM(IFNULL(cn.`so_tien`, 0) - IFNULL(cn.`da_thu`, 0)), 0) FROM `tabNPP Cong No` cn WHERE cn.`trang_thai` <> 'paid' AND {ve_no}),
-		(SELECT COUNT(*) FROM `tabNPP Cong No` cn WHERE cn.`trang_thai` = 'overdue' AND {ve_no})""", {**ts.gia_tri, "p": p})[0]
+	no, qh = frappe.db.sql(f"""SELECT COALESCE(SUM(IFNULL(cn.`so_tien`, 0) - IFNULL(cn.`da_thu`, 0)), 0), COALESCE(SUM(cn.`trang_thai` = 'overdue'), 0)
+		FROM `tabNPP Cong No` cn WHERE cn.`trang_thai` <> 'paid' AND {ve_no}""", ts.gia_tri)[0]
 	return [{"period_revenue": _so(dt), "period_orders": int(don or 0), "open_receivables": _so(no), "overdue_count": int(qh or 0)}]
 
 
@@ -333,15 +320,9 @@ def _theo_kenh(p) -> list[dict]:
 	nc = hien_tai()
 	if not _la_nv(nc) or p is None:
 		return []
-	ts = BoThamSo()
-	ve = _ve_tong_quan(nc, ts, khach=True)
-	ds = frappe.db.sql(f"""SELECT c.`npp_tuyen`, SUM(x.`tien`) FROM (
-			SELECT si.`customer` AS kh, IFNULL(si.`grand_total`, 0) AS tien FROM `tabSales Invoice` si
-			WHERE {HD_DOANH_THU} AND si.`posting_date` >= %(p)s AND {ve['hd']}
-			UNION ALL
-			SELECT r.`khach_hang`, -IFNULL(r.`tien_tra`, 0) FROM `tabNPP Phieu Tra` r WHERE r.`ngay_tru_doanh_so` >= %(p)s AND {ve['pt']}) x
-		LEFT JOIN `tabCustomer` c ON c.`name` = x.`kh` AND {ve['kh']}
-		GROUP BY x.`kh`, c.`npp_tuyen`""", {**ts.gia_tri, "p": p})
+	noi = " LEFT JOIN <customers c> ON c.[id] = {kh} AND <ve c> WHERE {dk} GROUP BY {kh}, c.[channel]"
+	ds = _hoi("SELECT c.[channel], SUM(si.[total]) FROM <sales_invoices si>" + noi.format(kh="si.[customer_id]", dk=HD_TU_NGAY), nc, {"p": p}) \
+		+ _hoi("SELECT c.[channel], -SUM(r.[credit_note_amount]) FROM <returns r>" + noi.format(kh="r.[customer_id]", dk=TRA_TU_NGAY), nc, {"p": p})
 	gom: dict = {}
 	for tuyen, tien in ds:
 		kenh = KENH_KHAC if tuyen is None or tuyen == "" else tuyen  # COALESCE(NULLIF(c.channel, ''), 'Khác')
@@ -364,20 +345,19 @@ def _top_khach(p, lim: int) -> list[dict]:
 	nc = hien_tai()
 	if not _la_nv(nc) or p is None:
 		return []
-	ts = BoThamSo()
-	ve = _ve_tong_quan(nc, ts, khach=True)
-	ds = frappe.db.sql(f"""SELECT b.`kh`, c.`customer_name`, b.`tien` - IFNULL(t.`tien`, 0) AS `con`, b.`n`
-		FROM (SELECT si.`customer` AS kh, SUM(IFNULL(si.`grand_total`, 0)) AS tien, COUNT(DISTINCT NULLIF(si.`npp_don_hang`, '')) AS n
-			FROM `tabSales Invoice` si
-			WHERE {HD_DOANH_THU} AND si.`posting_date` >= %(p)s AND IFNULL(si.`customer`, '') <> '' AND {ve['hd']}
-			GROUP BY si.`customer`) b
-		LEFT JOIN (SELECT r.`khach_hang` AS kh, SUM(IFNULL(r.`tien_tra`, 0)) AS tien FROM `tabNPP Phieu Tra` r
-			WHERE r.`ngay_tru_doanh_so` >= %(p)s AND {ve['pt']} GROUP BY r.`khach_hang`) t ON t.`kh` = b.`kh`
-		LEFT JOIN `tabCustomer` c ON c.`name` = b.`kh` AND {ve['kh']}
-		ORDER BY `con` DESC, b.`kh`
-		LIMIT {int(lim)}""", {**ts.gia_tri, "p": p})
-	return [{"customer_id": kh, "store_name": ten if ten is not None else "N/A", "total": _so(con), "order_count": int(n or 0)}
-		for kh, ten, con, n in ds]
+	gom: dict = {}  # khách → [tiền, số đơn]
+	for kh, tien, n in _hoi("SELECT si.[customer_id], SUM(si.[total]), COUNT(DISTINCT NULLIF(si.[order_id], '')) FROM <sales_invoices si> WHERE "
+			+ HD_TU_NGAY + " AND IFNULL(si.[customer_id], '') <> '' GROUP BY 1", nc, {"p": p}):
+		g = gom.setdefault(kh, [Decimal(0), 0])
+		g[0] += d(tien)
+		g[1] += int(n or 0)
+	for kh, tien in _hoi("SELECT r.[customer_id], SUM(r.[credit_note_amount]) FROM <returns r> WHERE " + TRA_TU_NGAY + " GROUP BY 1", nc, {"p": p}):
+		if kh in gom:
+			gom[kh][0] -= d(tien)
+	ds = sorted(gom.items(), key=lambda x: (-x[1][0], x[0]))[:lim]
+	ten = dict(_hoi("SELECT c.[id], c.[store_name] FROM <customers c> WHERE c.[id] IN %(kh)s AND <ve c>", nc, {"kh": tuple(k for k, _ in ds)})) if ds else {}
+	return [{"customer_id": kh, "store_name": ten[kh] if ten.get(kh) is not None else "N/A", "total": _so(tien), "order_count": n}
+		for kh, (tien, n) in ds]
 
 
 # ================================================================================================ hang_khach_da_lay (§2.9 — mig 246)
@@ -393,9 +373,9 @@ KHONG_DU_QUYEN_VAI = "KHONG_DU_QUYEN: vai này không xem hàng khách đã lấ
 KHONG_TIM_THAY_NV = "KHONG_TIM_THAY_NV"
 CHUA_CO_TUYEN = "__chua_co_tuyen"  # nhóm "chưa có tuyến" (CHUA_CO_TUYEN của giao diện — src/lib/customers/ban-giao.ts)
 # hệ số về đơn vị cơ sở — dòng HĐ: chụp trên dòng (> 0) trước, rồi danh mục (cùng luật `heSoQuyDoi`); dòng trả: danh mục hiện tại (❓Q7)
-HE_SO_DONG_HD = ("CASE WHEN ii.`conversion_factor` > 0 THEN ii.`conversion_factor` WHEN IFNULL(ii.`uom`, '') = '' OR ii.`uom` = it.`stock_uom` THEN 1 "
+HE_SO_DONG_HD = ("CASE WHEN ii.[conversion_factor] > 0 THEN ii.[conversion_factor] WHEN IFNULL(ii.[unit_name], '') = '' OR ii.[unit_name] = it.`stock_uom` THEN 1 "
 	"ELSE COALESCE(NULLIF(u.`conversion_factor`, 0), 1) END")
-HE_SO_DONG_TRA = ("CASE WHEN IFNULL(d.`don_vi`, '') = '' OR d.`don_vi` = it.`stock_uom` THEN 1 ELSE COALESCE(NULLIF(u.`conversion_factor`, 0), 1) END")
+HE_SO_DONG_TRA = ("CASE WHEN IFNULL(d.[unit_name], '') = '' OR d.[unit_name] = it.`stock_uom` THEN 1 ELSE COALESCE(NULLIF(u.`conversion_factor`, 0), 1) END")
 
 
 def _mang(v, ten: str) -> list | None:
@@ -498,29 +478,27 @@ def _hang_theo_khach(K: list[str], nv, tu) -> list[dict]:
 	ve_sp = f"(%(nv)s IS NULL OR {ncc} IS NULL OR {ncc} IN (SELECT ct.`nha_cung_cap` FROM `tabNPP Nhan Vien Cong Ty` ct WHERE ct.`parent` = %(nv)s " \
 		"AND ct.`parenttype` = 'NPP Nhan Vien'))"
 	tham = {"K": tuple(K), "nv": nv, "tu": tu}
-	di = frappe.db.sql(f"""SELECT si.`customer`, ii.`item_code`, ROUND(SUM(IFNULL(ii.`qty`, 0) * {HE_SO_DONG_HD}), 3), COUNT(DISTINCT si.`name`),
-			MAX(si.`posting_date`)
-		FROM `tabSales Invoice` si
-		JOIN `tabSales Invoice Item` ii ON ii.`parent` = si.`name` AND ii.`parenttype` = 'Sales Invoice'
-		JOIN `tabItem` it ON it.`name` = ii.`item_code`
-		LEFT JOIN `tabUOM Conversion Detail` u ON u.`parent` = ii.`item_code` AND u.`parenttype` = 'Item' AND u.`uom` = ii.`uom`
-		WHERE {HD_DOANH_THU} AND IFNULL(ii.`npp_hang_doi`, 0) = 0 AND si.`customer` IN %(K)s AND {ve_sp}
-			AND (%(tu)s IS NULL OR si.`posting_date` >= %(tu)s)
-		GROUP BY si.`customer`, ii.`item_code`""", tham)
-	tra = frappe.db.sql(f"""SELECT r.`khach_hang`, d.`mat_hang`, ROUND(SUM(IFNULL(d.`so_luong`, 0) * {HE_SO_DONG_TRA}), 3)
-		FROM `tabNPP Phieu Tra` r
-		JOIN `tabNPP Phieu Tra Dong` d ON d.`parent` = r.`name` AND d.`parenttype` = 'NPP Phieu Tra'
-		JOIN `tabItem` it ON it.`name` = d.`mat_hang`
-		LEFT JOIN `tabUOM Conversion Detail` u ON u.`parent` = d.`mat_hang` AND u.`parenttype` = 'Item' AND u.`uom` = d.`don_vi`
-		WHERE r.`ngay_tru_doanh_so` IS NOT NULL AND (%(tu)s IS NULL OR r.`ngay_tru_doanh_so` >= %(tu)s) AND IFNULL(d.`hang_doi`, 0) = 0
-			AND r.`khach_hang` IN %(K)s AND {ve_sp}
-		GROUP BY r.`khach_hang`, d.`mat_hang`""", tham)
+	noi = """JOIN `tabItem` it ON it.`name` = {h} LEFT JOIN `tabUOM Conversion Detail` u ON u.`parent` = {h} AND u.`parenttype` = 'Item' AND u.`uom` = {dv}"""
+	di = _hoi(f"""SELECT si.[customer_id], ii.[product_id], ROUND(SUM(IFNULL(ii.[quantity], 0) * {HE_SO_DONG_HD}), 3), COUNT(DISTINCT si.[id]),
+			MAX(si.[invoice_date])
+		FROM <sales_invoices si> JOIN <sales_invoice_lines ii> ON ii.[invoice_id] = si.[id] {noi.format(h='ii.[product_id]', dv='ii.[unit_name]')}
+		WHERE si.[status] = 'posted' AND IFNULL(ii.[is_exchange], 0) = 0 AND si.[customer_id] IN %(K)s AND {ve_sp}
+			AND (%(tu)s IS NULL OR si.[invoice_date] >= %(tu)s)
+		GROUP BY 1, 2""", hien_tai(), tham, rls=False)
+	tra = _hoi(f"""SELECT r.[customer_id], d.[product_id], ROUND(SUM(IFNULL(d.[quantity], 0) * {HE_SO_DONG_TRA}), 3)
+		FROM <returns r> JOIN <return_lines d> ON d.[return_id] = r.[id] {noi.format(h='d.[product_id]', dv='d.[unit_name]')}
+		WHERE r.[revenue_date] IS NOT NULL AND (%(tu)s IS NULL OR r.[revenue_date] >= %(tu)s) AND IFNULL(d.[is_exchange], 0) = 0
+			AND r.[customer_id] IN %(K)s AND {ve_sp}
+		GROUP BY 1, 2""", hien_tai(), tham, rls=False)
 	gom: dict = {}
 	for k, p, sl, lan, cuoi in di:
-		gom[(k, p)] = {"k": k, "p": p, "di": d(sl), "tra": Decimal(0), "lan": int(lan or 0), "cuoi": cuoi}
+		g = gom.setdefault((k, p), {"k": k, "p": p, "di": Decimal(0), "tra": Decimal(0), "lan": 0, "cuoi": None})
+		g["di"] += d(sl)
+		g["lan"] += int(lan or 0)
+		g["cuoi"] = max(filter(None, (g["cuoi"], cuoi)), default=None)
 	for k, p, sl in tra:
 		g = gom.setdefault((k, p), {"k": k, "p": p, "di": Decimal(0), "tra": Decimal(0), "lan": 0, "cuoi": None})
-		g["tra"] = d(sl)
+		g["tra"] += d(sl)
 	ra = []
 	for g in gom.values():
 		con = g["di"] - g["tra"]

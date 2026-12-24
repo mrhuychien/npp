@@ -6,6 +6,7 @@ import frappe
 from frappe.model.document import Document
 
 from nppsale.npp_he_thong.doctype.npp_phien_danh_muc.npp_phien_danh_muc import tang_phien_khach
+from nppsale.thiet_lap.chi_muc import khoa_duy_nhat
 
 
 class NPPPhanCongKhach(Document):
@@ -17,4 +18,4 @@ class NPPPhanCongKhach(Document):
 
 
 def on_doctype_update():
-	frappe.db.add_unique("NPP Phan Cong Khach", ["khach", "nhan_vien"], "uq_phan_cong_khach_nv")
+	khoa_duy_nhat("NPP Phan Cong Khach", ["khach", "nhan_vien"], "uq_phan_cong_khach_nv")

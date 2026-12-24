@@ -142,8 +142,9 @@ def ghi_no_dau_ky(ds: list[dict], nc) -> list[str]:
 	return [x for x in ra if x]
 
 
-def _lap_dk(kh, so, han, ghi_chu, nv, giu, qua_han, cd, amend_tu: str | None = None, posting=None) -> str:
-	"""Tờ nợ đầu kỳ `DK-` (như Opening Invoice Creation Tool của lõi): một dòng không mã hàng, đối ứng TK tạm đầu kỳ, không kho, không thuế."""
+def _lap_dk(kh, so, han, ghi_chu, nv, giu, qua_han, cd, amend_tu: str | None = None, posting=None, ten: str | None = None) -> str:
+	"""Tờ nợ đầu kỳ `DK-` (như Opening Invoice Creation Tool của lõi): một dòng không mã hàng, đối ứng TK tạm đầu kỳ, không kho, không thuế.
+	Công cụ chuyển sổ gọi kèm `ten` (mã HĐ cũ); số âm = dư có của khách (tờ `is_return`)."""
 	if not cd.tk_tam_dau_ky:
 		frappe.throw("Chưa có TK tạm đầu kỳ (NPP Cai Dat.tk_tam_dau_ky)")
 	ngay = getdate(posting or nowdate())
@@ -154,7 +155,8 @@ def _lap_dk(kh, so, han, ghi_chu, nv, giu, qua_han, cd, amend_tu: str | None = N
 		"allocate_advances_automatically": 0, "taxes_and_charges": "", "payment_terms_template": None,
 		"npp_han_thanh_toan": han, "npp_ghi_chu": ghi_chu, "npp_nhan_vien": nv, "npp_nv_giu_no": giu.nv, "npp_ve_npp_luc": giu.ve_npp,
 		"npp_giao_tu_nv": giu.giao, "npp_qua_han_tay": 1 if qua_han else 0,
-		"items": [{"item_name": "Nợ đầu kỳ", "description": "Nợ đầu kỳ", "qty": 1, "rate": float(so), "conversion_factor": 1,
+		"is_return": 1 if so < 0 else 0,
+		"items": [{"item_name": "Nợ đầu kỳ", "description": "Nợ đầu kỳ", "qty": -1 if so < 0 else 1, "rate": abs(float(so)), "conversion_factor": 1,
 			"uom": frappe.db.get_single_value("Stock Settings", "stock_uom") or "Nos", "income_account": cd.tk_tam_dau_ky,
 			"cost_center": frappe.get_cached_value("Company", cd.cong_ty, "cost_center")}],
 	})
@@ -162,7 +164,7 @@ def _lap_dk(kh, so, han, ghi_chu, nv, giu, qua_han, cd, amend_tu: str | None = N
 		si.amended_from = amend_tu
 	si.set("taxes", [])
 	si.flags.ignore_permissions = True
-	si.insert()
+	si.insert(set_name=ten)
 	return si.name
 
 

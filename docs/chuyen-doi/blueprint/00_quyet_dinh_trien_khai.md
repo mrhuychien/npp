@@ -443,7 +443,7 @@ dưới ở `mong_frappe`. **In đậm** = cần anh chốt trước khi dựng 
 | Q10 — Thủ kho ở `/dashboard` | có `reports.dashboard` nhưng dưới RLS: kênh toàn "Khác", top khách "N/A", công nợ 0 | chép y (đọc qua vế cổng); anh muốn sửa thì là việc ngoài P6 |
 | Q11 — `dashboard_*` không cận trên ngày | HĐ / phiếu trả đề ngày tương lai vẫn vào "tháng này" (VB-B01) | chép y |
 | Q12 — "Giá vốn đang tạm" khi còn Repost Item Valuation (CFD-07) | (nppsale không tính lại giá vốn) | thêm khoá `tinh_lai_gia_von` (số việc Queued / In Progress) vào `bao_cao_so_ban` / `bao_cao_ton_kho` + cột phụ `finance_pnl`, lớp phủ hiện dải cảnh báo (giao diện cũ bỏ qua khoá lạ) — ⚠K so với "đúng bộ cột mig 256"; CHƯA dựng ở M0 (dựng cùng `bao_cao_so_ban`) |
-| Q13 — Lưu trữ H3: số luỹ kế / công nợ tại ngày cũ (M6) | một sổ | P8 chốt (một bảng số dư tiền tại ngày cắt + LS công nợ đầy đủ); tới đó `finance_balance_sheet.cash` / `bao_cao_cong_no(X trước ngày cắt)` chỉ đúng phần sau cắt |
+| Q13 — Lưu trữ H3: số luỹ kế / công nợ tại ngày cũ (M6) | một sổ | P8 chốt (một bảng số dư tiền tại ngày cắt + LS công nợ đầy đủ); tới đó `finance_balance_sheet.cash` / `bao_cao_cong_no(X trước ngày cắt)` chỉ đúng phần sau cắt — **P8 đã chốt**: báo cáo nối thẳng bảng lưu trữ đầy đủ (gồm công nợ, khoản thu / chi), không cần bảng số dư tiền; `finance_balance_sheet` / `bao_cao_cong_no` của kỳ trước ngày cắt ra đúng số cũ (bài `test_chuyen_so.test_bao_cao_theo_tung_vai`) |
 | Q14 — `finance_*` khi nguồn chưa đủ (M14) | (đủ nguồn) | đã đủ bảng cổng từ P6-5 (`expenses`, `payable_payments`, `payables`) — hàm chạy; chốt `_can_nguon` giữ lại để thiếu bảng thì báo `PGRST202` |
 | L11 — Câu báo cáo quá hạn | Postgres `57014` "canceling statement due to statement timeout" (statement_timeout 8 s của vai `authenticated`) | (🔧 M0) MariaDB `1969` → `57014` + đúng câu Postgres, HTTP 500, ở MỌI câu đọc / RPC của cổng (`cong/api.py::_loi`) — trước đây 500 "Lỗi máy chủ…" mà giao diện không dịch; `rpc/bao_cao._chay` hẹn 40 s cho `bao_cao_*` (đã bọc `bao_cao_ton_kho`, `bao_cao_cong_no`), 8 s cho `dashboard_*` / `finance_*`; không gửi lại (VB-E16) |
 | C1 — Lọc cột giờ bằng chuỗi CÓ múi giờ ở cổng | so đúng thời điểm | (🔧 M0) đổi sang giờ site trước khi so (`cong/sql.gio_loc`); trước đây 'Z' lệch 7 giờ ở `/reports` trang gộp và đếm khách mới `/analytics/customers/overview` (VB-E11) |
@@ -488,3 +488,22 @@ dưới ở `mong_frappe`. **In đậm** = cần anh chốt trước khi dựng 
 | Bậc KPI / thưởng số đơn riêng từng người — ai đọc (BP §7.1 điểm 22) | mọi vai cùng NPP, kể cả NVBH | giữ như nppsale — ❓ khoá lại cho chủ / QL / KT + của mình? |
 | Chuyến giao, bàn giao tài xế, gộp đơn, bảng lương đời đầu | bảng còn, luồng đã gỡ | đọc rỗng, mọi ghi → `LEGACY_FLOW_REMOVED` (`cong/bang/di_san.py`) |
 | Lịch đêm (`/api/cron/daily`) | Vercel cron 01:00 VN | scheduler Frappe 01:00: nhắc khách chưa có tuyến, đồng bộ + kéo ảnh chụp HĐĐT MISA, nhắc ảnh điểm bán thứ Hai — các route `…/sync`, `…/pull-snapshots`, `…-reminders` không còn (giao diện không gọi) |
+
+### P8 — lưu trữ và chuyển sổ
+
+Cách chạy: `docs/chuyen-doi/cat_chuyen.md`. Bộ thử: `test_luu_tru`, `test_chuyen_so` (site trống).
+
+| Chỗ | Blueprint / nppsale | Bản Frappe |
+|---|---|---|
+| Nhập lại | blueprint: công cụ tự xoá sạch rồi nhập lại | chỉ nhập vào site TRỐNG, một giao dịch, lệch là lui hết; nhập lại = khôi phục bản sao lưu lúc trống. Không có mã nào xoá sạch được một site |
+| Khoản nợ còn mở (khách, NCC) | một dòng, nhiều lần thu | tờ đầu kỳ mang mã cũ, số = phần CÒN LẠI (sổ cái chỉ nhận phần chưa thu); `da_thu_truoc` ở dòng lưu trữ cộng vào bản chiếu công nợ nên màn vẫn hiện số gốc + đã thu. Lần thu cũ trỏ sang khoản mới |
+| Dư có của khách | dòng công nợ âm | tờ ghi có đầu kỳ (`is_return` + `is_opening`), cấn trừ ở phiếu thu như dư có thường |
+| Trả trước NCC chưa dùng | dòng "Trả trước NCC" | phiếu chi mang mã cũ với phần còn lại + bút toán bù quỹ (tiền đã ra khỏi quỹ trước ngày cắt) |
+| Id khách / hàng / NCC / nhân viên | UUID | mã của site; link cũ mang UUID → 302 (`portal/link_cu.py`). Chứng từ lưu trữ giữ UUID |
+| `gv` / `gv_tra` của `bao_cao_so_ban` | giá vốn phiếu xuất | không cộng kỳ trước ngày cắt — giao diện không dùng (lợi nhuận = giá bán − giá nhập, mig 266) |
+| `payables_by_supplier.total_returned` | theo phiếu trả NCC | phiếu trả cũ còn mở cũng tính (nối qua `NPP LS Tra NCC`) |
+| Đơn vị / nhóm khách / mã trùng khi bỏ hoa thường và dấu | ba chuỗi khác nhau | đơn vị gộp làm một (báo ở "Cần biết"); SKU, mã lô, nhóm khách, mã hoá đơn trùng thì CHẶN tới khi sửa ở sổ cũ |
+| Mô tả nhóm khách, lúc tạo dòng quyền xem công ty / luật duyệt | có cột | không mang sang (không màn nào hiện) |
+| Mật khẩu, tài khoản MISA | — | không chuyển được / không chép: đăng nhập bằng QR cũ, tài khoản MISA nhập lại |
+| Số dư quỹ tiền mặt, ngân hàng | nppsale không có sổ quỹ | kế toán lập bút toán đầu kỳ |
+| Lô không ở trạng thái bán được mà còn tồn | trạng thái lô | nhập đủ tồn kèm khoá lô |

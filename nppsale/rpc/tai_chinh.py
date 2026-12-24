@@ -19,23 +19,12 @@ from nppsale.luat.phieu_chi import NHOM
 from nppsale.luat.so import d
 
 from . import rpc
-from .bao_cao import DK_HD, _can_nguon, _chay, _ky, _la_nv, _ngay, _so, _ve
+from .bao_cao import HD_TRONG_KY, TRA_TRONG_KY, _can_nguon, _chay, _hoi, _ky, _la_nv, _ngay, _so, _ve
 
 NGUON = ("expenses", "expense_categories", "payable_payments", "payables")
 COT_PNL = ("revenue", "order_count", "cogs", *(f"exp_{n}" for n in NHOM), "total_expenses", "revenue_gross", "returns_value", "returns_cogs")
 COT_DONG_TIEN = ("cash_from_customers", "cash_to_suppliers", "cash_to_expenses")
 COT_CAN_DOI = ("cash", "accounts_receivable", "inventory", "accounts_payable", "unpaid_expenses", "supplier_prepayments")
-# cấn trừ không phải tiền vào két (mig 121)
-KHONG_PHAI_TIEN = "COALESCE({m}, '') NOT IN ('return_credit', 'credit_applied')"
-
-
-def _bang(ten: str, nc: NguCanh, bd: str, ts: BoThamSo) -> tuple[str, str]:
-	"""(vế FROM của bảng cổng trên bí danh `bd`, vế RLS của người gọi)."""
-	return f"{lay(ten).nguon} {bd}", _ve(ten, nc, bd, ts)
-
-
-def _cot(bang: str, cot: str, bd: str) -> str:
-	return lay(bang).cot_def(cot).sql.replace("{t}", bd)
 
 
 def danh_muc_gia_nhap(hang: Iterable[str], nc: NguCanh | None = None) -> dict[str, HangNhap]:
@@ -78,52 +67,42 @@ def _pnl(tu, den) -> list[dict]:
 		ra["cogs"] = ra["returns_cogs"] = None
 	if not _la_nv(nc) or tu is None or den is None:
 		return [ra]
-	ts = BoThamSo()
-	ve_hd, ve_pt = _ve("sales_invoices", nc, "si", ts), _ve("returns", nc, "r", ts)
-	tu_cp, ve_cp = _bang("expenses", nc, "x", ts)
-	ve_dm = _ve("expense_categories", nc, "dm", ts)
-	tham = {**ts.gia_tri, "tu": tu, "den": den}
-	dk_pt = f"r.`ngay_tru_doanh_so` BETWEEN %(tu)s AND %(den)s AND {ve_pt}"
-	dt, don, tra = frappe.db.sql(f"""SELECT
-		(SELECT COALESCE(SUM(si.`grand_total`), 0) FROM `tabSales Invoice` si WHERE {DK_HD} AND {ve_hd}),
-		(SELECT COUNT(DISTINCT NULLIF(si.`npp_don_hang`, '')) FROM `tabSales Invoice` si WHERE {DK_HD} AND {ve_hd}),
-		(SELECT COALESCE(SUM(r.`tien_tra`), 0) FROM `tabNPP Phieu Tra` r WHERE {dk_pt})""", tham)[0]
-	ra.update({"revenue": _so(d(dt) - d(tra)), "order_count": int(don or 0), "revenue_gross": _so(dt), "returns_value": _so(tra)})
+	tham = {"tu": tu, "den": den}
+	dt, don = d(0), 0
+	for tien, n in _hoi(f"SELECT SUM(si.[total]), COUNT(DISTINCT NULLIF(si.[order_id], '')) FROM <sales_invoices si> WHERE {HD_TRONG_KY} AND <ve si>", nc, tham):
+		dt, don = dt + d(tien), don + n
+	tra = _tong(f"SELECT SUM(r.[credit_note_amount]) FROM <returns r> WHERE {TRA_TRONG_KY} AND <ve r>", nc, tham)
+	ra.update({"revenue": _so(dt - tra), "order_count": int(don), "revenue_gross": _so(dt), "returns_value": _so(tra)})
 	if xem_gia_von(nc):
-		c = {k: _cot("sales_invoice_lines", k, "ii") for k in ("product_id", "unit_name", "conversion_factor", "quantity", "is_exchange")}
-		ban = frappe.db.sql(f"""SELECT {c['product_id']}, {c['unit_name']}, {c['conversion_factor']}, SUM({c['quantity']})
-			FROM `tabSales Invoice Item` ii JOIN `tabSales Invoice` si ON si.`name` = ii.`parent`
-			WHERE ii.`parenttype` = 'Sales Invoice' AND {DK_HD} AND {ve_hd} AND NOT IFNULL({c['is_exchange']}, 0) GROUP BY 1, 2, 3""", tham)
-		c = {k: _cot("return_lines", k, "dt") for k in ("product_id", "unit_name", "quantity", "is_exchange")}
-		tra_dong = [(h, dv, None, sl) for h, dv, sl in frappe.db.sql(f"""SELECT {c['product_id']}, {c['unit_name']}, SUM({c['quantity']})
-			FROM `tabNPP Phieu Tra Dong` dt JOIN `tabNPP Phieu Tra` r ON r.`name` = dt.`parent`
-			WHERE dt.`parenttype` = 'NPP Phieu Tra' AND {dk_pt} AND NOT IFNULL({c['is_exchange']}, 0) GROUP BY 1, 2""", tham)]
+		ban = _hoi(f"""SELECT ii.[product_id], ii.[unit_name], ii.[conversion_factor], SUM(ii.[quantity])
+			FROM <sales_invoice_lines ii> JOIN <sales_invoices si> ON si.[id] = ii.[invoice_id]
+			WHERE {HD_TRONG_KY} AND <ve si> AND NOT IFNULL(ii.[is_exchange], 0) GROUP BY 1, 2, 3""", nc, tham)
+		tra_dong = [(h, dv, None, sl) for h, dv, sl in _hoi(f"""SELECT dt.[product_id], dt.[unit_name], SUM(dt.[quantity])
+			FROM <return_lines dt> JOIN <returns r> ON r.[id] = dt.[return_id]
+			WHERE {TRA_TRONG_KY} AND <ve r> AND NOT IFNULL(dt.[is_exchange], 0) GROUP BY 1, 2""", nc, tham)]
 		dm = danh_muc_gia_nhap([x[0] for x in (*ban, *tra_dong)], nc)
 		von_tra = gia_von_cac_dong(tra_dong, dm)
 		ra.update({"cogs": _so(gia_von_cac_dong(ban, dm) - von_tra), "returns_cogs": _so(von_tra)})
-	tong = d(0)
-	for nhom, tien in frappe.db.sql(f"""SELECT COALESCE(dm.`nhom`, 'other'), SUM(x.`so_tien`) FROM {tu_cp}
-			LEFT JOIN `tabNPP Danh Muc Chi Phi` dm ON dm.`name` = x.`danh_muc` AND {ve_dm}
-			WHERE x.`ngay_chi` BETWEEN %(tu)s AND %(den)s AND {ve_cp} GROUP BY 1""", tham):
-		ra[f"exp_{nhom}"] = _so(tien)
-		tong += d(tien)
+	chi = dict.fromkeys(NHOM, d(0))
+	for nhom, tien in _hoi("""SELECT COALESCE(dm.[bucket], 'other'), SUM(x.[amount]) FROM <expenses x>
+			LEFT JOIN <expense_categories dm> ON dm.[id] = x.[category_id] AND <ve dm>
+			WHERE x.[expense_date] BETWEEN %(tu)s AND %(den)s AND <ve x> GROUP BY 1""", nc, tham):
+		chi[nhom] += d(tien)
+	ra.update({f"exp_{n}": _so(v) for n, v in chi.items()})
+	tong = sum(chi.values(), d(0))
 	ra["total_expenses"] = _so(tong)
 	return [ra]
 
 
 # ================================================================================================ finance_cash_flow
-def _tien_khach(nc, ts: BoThamSo, dk: str) -> str:
-	"""Câu con: Σ tiền THẬT khách trả (`payments` ⋈ `receivables` thấy được) — `dk` là vế trên giờ thu `{luc}`."""
-	tu, ve = _bang("payments", nc, "p", ts)
-	luc, tien, m = (_cot("payments", k, "p") for k in ("collected_at", "amount", "method"))
-	return f"""(SELECT COALESCE(SUM({tien}), 0) FROM {tu} JOIN `tabNPP Cong No` cn ON cn.`name` = p.`cong_no`
-		WHERE {dk.format(luc=luc)} AND {KHONG_PHAI_TIEN.format(m=m)} AND {ve} AND {_ve('receivables', nc, 'cn', ts)})"""
+# vế trên lúc tiền vào / ra (`{luc}`) do nơi gọi đặt. Không nối bảng công nợ: vế lọc của `payments` / `payable_payments` đã buộc khoản nợ người gọi thấy được
+TIEN_KHACH = "SELECT SUM(p.[amount]) FROM <payments p> WHERE {dk} AND COALESCE(p.[method], '') NOT IN ('return_credit', 'credit_applied') AND <ve p>"
+TIEN_NCC = "SELECT SUM(pp.[amount]) FROM <payable_payments pp> WHERE {dk} AND pp.[payable_id] IS NOT NULL AND <ve pp>"
+CHI_PHI = "SELECT SUM(x.[amount]) FROM <expenses x> WHERE {dk} AND <ve x>"
 
 
-def _tien_ncc(nc, ts: BoThamSo, dk: str) -> str:
-	tu, ve = _bang("payable_payments", nc, "pp", ts)
-	return f"""(SELECT COALESCE(SUM(pp.`amount`), 0) FROM {tu} JOIN `tabNPP Cong No NCC` pa ON pa.`name` = pp.`payable_id`
-		WHERE {dk.format(luc='pp.`paid_at`')} AND {ve} AND {_ve('payables', nc, 'pa', ts)})"""
+def _tong(mau: str, nc, tham: dict):
+	return sum((d(r[0]) for r in _hoi(mau, nc, tham)), d(0))
 
 
 @rpc("finance_cash_flow", ghi=False)
@@ -138,12 +117,10 @@ def _dong_tien(tu, den) -> list[dict]:
 	nc, ky = hien_tai(), _ky(tu, den)
 	if not _la_nv(nc) or ky is None:
 		return [dict.fromkeys(COT_DONG_TIEN, 0)]
-	ts = BoThamSo()
-	dk = "{luc} >= %(luc_tu)s AND {luc} < %(luc_den)s"
-	tu_cp, ve_cp = _bang("expenses", nc, "x", ts)
-	cau = f"""SELECT {_tien_khach(nc, ts, dk)}, {_tien_ncc(nc, ts, dk)},
-		(SELECT COALESCE(SUM(x.`so_tien`), 0) FROM {tu_cp} WHERE x.`da_tra` = 1 AND {dk.format(luc='x.`tra_luc`')} AND {ve_cp})"""
-	return [dict(zip(COT_DONG_TIEN, (_so(v) for v in frappe.db.sql(cau, {**ts.gia_tri, "luc_tu": ky[0], "luc_den": ky[1]})[0]), strict=True))]
+	dk, tham = "{luc} >= %(luc_tu)s AND {luc} < %(luc_den)s", {"luc_tu": ky[0], "luc_den": ky[1]}
+	return [{"cash_from_customers": _so(_tong(TIEN_KHACH.format(dk=dk.format(luc="p.[collected_at]")), nc, tham)),
+		"cash_to_suppliers": _so(_tong(TIEN_NCC.format(dk=dk.format(luc="pp.[paid_at]")), nc, tham)),
+		"cash_to_expenses": _so(_tong(CHI_PHI.format(dk="x.[is_paid] = 1 AND " + dk.format(luc="x.[paid_at]")), nc, tham))}]
 
 
 # ================================================================================================ finance_balance_sheet
@@ -166,16 +143,13 @@ def _can_doi(ngay) -> list[dict]:
 		ra["inventory"] = None
 	if not _la_nv(nc):
 		return [ra]
-	ts = BoThamSo()
 	tham = {"ngay": ngay, "luc_den": L.moc_ky(ngay, ngay)[1] if ngay else None}  # NULL → mọi vế so ngày sai (0), như Postgres
-	tu_cp, ve_cp = _bang("expenses", nc, "x", ts)
-	dk = "{luc} < %(luc_den)s"
-	cau = f"""SELECT {_tien_khach(nc, ts, dk)}, {_tien_ncc(nc, ts, dk)},
-		(SELECT COALESCE(SUM(x.`so_tien`), 0) FROM {tu_cp} WHERE x.`da_tra` = 1 AND x.`ngay_chi` <= %(ngay)s AND {ve_cp}),
-		(SELECT COALESCE(SUM(x.`so_tien`), 0) FROM {tu_cp} WHERE x.`da_tra` = 0 AND x.`ngay_chi` <= %(ngay)s AND {ve_cp}),
-		(SELECT COALESCE(SUM(IFNULL(cn.`so_tien`, 0) - IFNULL(cn.`da_thu`, 0)), 0) FROM `tabNPP Cong No` cn
-			WHERE cn.`trang_thai` <> 'paid' AND {_ve('receivables', nc, 'cn', ts)})"""
-	thu, chi, cp_tra, cp_no, phai_thu = (d(v) for v in frappe.db.sql(cau, {**ts.gia_tri, **tham})[0])
+	thu = _tong(TIEN_KHACH.format(dk="p.[collected_at] < %(luc_den)s"), nc, tham)
+	chi = _tong(TIEN_NCC.format(dk="pp.[paid_at] < %(luc_den)s"), nc, tham)
+	cp_tra, cp_no = (_tong(CHI_PHI.format(dk=f"x.[is_paid] = {v} AND x.[expense_date] <= %(ngay)s"), nc, tham) for v in (1, 0))
+	ts = BoThamSo()
+	phai_thu = d(frappe.db.sql(f"""SELECT SUM(IFNULL(cn.`so_tien`, 0) - IFNULL(cn.`da_thu`, 0)) FROM `tabNPP Cong No` cn
+		WHERE cn.`trang_thai` <> 'paid' AND {_ve('receivables', nc, 'cn', ts)}""", ts.gia_tri)[0][0])
 	ts = BoThamSo()
 	ve = _ve("payables", nc, "pa", ts)
 	tra, truoc = frappe.db.sql(f"""SELECT COALESCE(SUM(GREATEST(n.`rong`, 0)), 0), COALESCE(SUM(GREATEST(-n.`rong`, 0)), 0) FROM

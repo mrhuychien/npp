@@ -153,8 +153,10 @@ class TestPhieuNhap(IntegrationTestCase):
 		frappe.db.set_value("Purchase Invoice", hai, {"posting_date": add_days(nowdate(), -2), "due_date": add_days(nowdate(), -2)})
 		frappe.db.set_value("Payment Schedule", {"parent": hai}, "due_date", add_days(nowdate(), -2))
 		self._rpc("TK", "complete_purchase_invoice", {"p_invoice_id": hai})
-		self.assertEqual([str(x) for x in frappe.db.get_value("Purchase Invoice", hai, ["docstatus", "posting_date", "due_date"])],
-			["1", nowdate(), nowdate()])
+		tt, ngay, han = (str(x) for x in frappe.db.get_value("Purchase Invoice", hai, ["docstatus", "posting_date", "due_date"]))
+		self.assertEqual((tt, ngay), ("1", nowdate()))
+		# hạn của lõi (app không dùng): lõi tới 16.53 lấy ngày ghi sổ, từ 16.64 lấy ngày HĐ NCC — miễn không còn là hạn cũ −2
+		self.assertIn(han, (nowdate(), add_days(nowdate(), -5)))
 
 	def test_dong_sai_chan_luc_luu(self):
 		"""§7.3 điểm 23: lõi không nhận PI nháp dòng SL 0 → cổng chặn bằng câu của sua_phieu_nhap; giá / giảm âm cũng chặn (nppsale không)."""

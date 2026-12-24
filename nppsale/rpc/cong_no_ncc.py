@@ -114,14 +114,14 @@ def _tk_tien(method: str, cd) -> str:
 
 
 def lap_pe(loai: str, ncc: str, tien, ngay, method: str, tham_chieu_pi: list[tuple[str, object]], ghi_chu: str | None, so_tham_chieu: str | None,
-		cd, tk_no: str | None = None) -> str:
+		cd, tk_no: str | None = None, ten: str | None = None) -> str:
 	"""Payment Entry Pay của NCC (`phieu_chi_ncc` → `PCNCC-`, `ghi_tra_ncc` → `GTN-`): tham chiếu PI = phần trừ nợ, phần dư = tiền trả trước
 	(`unallocated_amount`). TK ngân hàng bắt số tham chiếu (`payment_entry.py:1412–1418`) → người không gõ thì tự điền tên phiếu (cổng không trả lên)."""
 	from erpnext.accounts.party import get_party_account
 	from frappe.model.naming import make_autoname
 
 	tk_tien = _tk_tien(method, cd)
-	ten = make_autoname("PCNCC-.####" if loai == "phieu_chi_ncc" else "GTN-.####", "Payment Entry")
+	ten = ten or make_autoname("PCNCC-.####" if loai == "phieu_chi_ncc" else "GTN-.####", "Payment Entry")
 	ngan_hang = frappe.get_cached_value("Account", tk_tien, "account_type") == "Bank"
 	pe = frappe.new_doc("Payment Entry")
 	pe.update({"naming_series": "PCNCC-.####" if loai == "phieu_chi_ncc" else "GTN-.####", "payment_type": "Pay", "company": cd.cong_ty,
@@ -142,7 +142,9 @@ def _lap_bu_tru(r, tien: Decimal, ghi_chu: str | None, cd) -> str:
 	"""Bù trừ (`offset`) = bút toán Debit Note `CTN-` (§7.3 điểm 10): Nợ phải trả tham chiếu khoản được trả / Có phải trả tham chiếu các phiếu trả NCC
 	của chính NCC còn khoản giảm (cũ nhất trước). Trả tên dòng Nợ (= `payment_id`)."""
 	giam = []
-	for x in frappe.get_all(N.DT, filters={"nha_cung_cap": r.nha_cung_cap, "loai": "tra_ncc"}, fields=["name", "chung_tu", "tao_luc"]):
+	for x in frappe.get_all(N.DT, filters={"nha_cung_cap": r.nha_cung_cap, "loai": ("in", ("tra_ncc", "lap_tay"))}, fields=["name", "chung_tu", "tao_luc", "loai"]):
+		if x.loai == "lap_tay" and not frappe.db.get_value("Purchase Invoice", x.chung_tu, "is_return"):
+			continue  # khoản lập tay âm chỉ có ở sổ chuyển sang (phiếu trả NCC cũ chưa bù trừ hết)
 		gt = N.gia_tri_pi(x.chung_tu) if x.chung_tu else None
 		if gt and flt(gt["con_no"]) < -0.005:
 			giam.append((get_datetime(gt["tao_luc"]), x.chung_tu, _tien(-flt(gt["con_no"]))))
@@ -338,6 +340,8 @@ def payables_by_supplier():
 	if not ds:
 		return []
 	tra = set(frappe.get_all(N.DT, filters={"name": ("in", [r["id"] for r in ds]), "loai": "tra_ncc"}, pluck="name"))
+	tra |= {r[0] for r in frappe.db.sql("""SELECT n.`cong_no_moi` FROM `tabNPP LS Cong No NCC` n JOIN `tabNPP LS Tra NCC` t
+		ON t.`payable_credit_id` = n.`name` WHERE IFNULL(n.`cong_no_moi`, '') <> ''""")}  # phiếu trả từ sổ cũ mang sang
 	gom: dict = {}
 	for r in ds:
 		g = gom.setdefault(r["supplier_id"], {"n": 0, "no": Decimal(0), "tra": Decimal(0), "qh": 0, "lai": Decimal(0)})
@@ -387,22 +391,23 @@ def _loai_phieu_kho(ten: str | None) -> str | None:
 
 
 def lap_no(loai: str, ncc: str, so, so_hd, han, ghi_chu, qua_han: bool, phieu_kho, cd, *, amend_tu: str | None = None, posting=None,
-		luc=None) -> str:
+		luc=None, chuyen_so: bool = False) -> str:
 	"""Tờ nợ NCC không kho (như tờ `DK-` của nợ đầu kỳ khách): một dòng không mã hàng — nợ đầu kỳ `DKN-` (`is_opening`, TK tạm đầu kỳ), nợ lập tay
 	`NTN-` (TK `tk_no_ncc_lap_tay`). Lúc ghi nợ (`npp_hoan_thanh_luc` — `payables.created_at`, khoá thứ tự dồn) = bây giờ (amend: giữ của tờ gốc)."""
-	tk = cd.tk_tam_dau_ky if loai == "dau_ky" else tk_no_lap_tay(cd)
+	mo_dau = loai == "dau_ky" or chuyen_so  # `chuyen_so`: khoản còn lại của sổ cũ (nppsale.chuyen_doi) — đối ứng TK tạm đầu kỳ; số âm = NCC còn nợ lại mình
+	tk = cd.tk_tam_dau_ky if mo_dau else tk_no_lap_tay(cd)
 	if not tk:
 		frappe.throw("Chưa có TK cho nợ NCC (NPP Cai Dat.tk_tam_dau_ky / tk_no_ncc_lap_tay)")
 	ngay = getdate(posting or nowdate())
 	han = _ve_ngay(han)
 	pi = frappe.new_doc("Purchase Invoice")
 	pi.update({
-		"naming_series": DAY_SO[loai], "supplier": ncc, "company": cd.cong_ty, "is_opening": "Yes" if loai == "dau_ky" else "No",
+		"naming_series": DAY_SO[loai], "supplier": ncc, "company": cd.cong_ty, "is_opening": "Yes" if mo_dau else "No",
 		"posting_date": ngay, "set_posting_time": 1, "due_date": max(ngay, han) if han else ngay, "bill_no": so_hd, "update_stock": 0,
-		"is_return": 0, "disable_rounded_total": 1, "allocate_advances_automatically": 0, "taxes_and_charges": "", "npp_loai": loai,
+		"is_return": 1 if flt(so) < 0 else 0, "disable_rounded_total": 1, "allocate_advances_automatically": 0, "taxes_and_charges": "", "npp_loai": loai,
 		"npp_han_thanh_toan": han, "npp_ghi_chu_no": ghi_chu, "npp_qua_han_tay": 1 if qua_han else 0, "npp_hoan_thanh_luc": luc or now_datetime(),
 		"npp_phieu_kho_loai": _loai_phieu_kho(phieu_kho), "npp_phieu_kho": phieu_kho or None,
-		"items": [{"item_name": TEN_DONG[loai], "description": TEN_DONG[loai], "qty": 1, "rate": flt(so), "conversion_factor": 1,
+		"items": [{"item_name": TEN_DONG[loai], "description": TEN_DONG[loai], "qty": -1 if flt(so) < 0 else 1, "rate": abs(flt(so)), "conversion_factor": 1,
 			"uom": frappe.db.get_single_value("Stock Settings", "stock_uom") or "Nos", "expense_account": tk,
 			"cost_center": frappe.get_cached_value("Company", cd.cong_ty, "cost_center")}],
 	})
@@ -611,6 +616,8 @@ def xoa_no(ids: list[str], nc) -> list[str]:
 		# vế thứ hai chỉ giữ cho khớp trigger (thử phá: bỏ vế này không bài nào đỏ — tương đương)
 		if abs(flt(r.da_tra)) >= 0.005 or _co_dong_tien(ten):
 			raise NppLoi(L.KHOA_XOA)
+		if r.loai == "lap_tay" and frappe.db.exists("NPP LS Cong No NCC", {"cong_no_moi": ten}):
+			raise NppLoi(L.KHOA_XOA)  # nợ của chứng từ trước ngày chuyển sổ — nppsale chặn bằng khoá ngoại phiếu nhập / phiếu trả NCC
 		loi = L.loi_fk_xoa(r.loai, r.name)  # khoá ngoại NO ACTION của phiếu nhập / phiếu trả NCC (§7.3 điểm 38)
 		if loi is not None:
 			raise loi

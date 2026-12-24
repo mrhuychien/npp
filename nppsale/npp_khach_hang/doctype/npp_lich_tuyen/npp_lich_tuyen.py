@@ -4,6 +4,8 @@
 import frappe
 from frappe.model.document import Document
 
+from nppsale.thiet_lap.chi_muc import khoa_duy_nhat
+
 
 class NPPLichTuyen(Document):
 	def validate(self):
@@ -12,5 +14,5 @@ class NPPLichTuyen(Document):
 
 
 def on_doctype_update():
-	frappe.db.add_unique("NPP Lich Tuyen", ["nhan_vien", "thu", "khach"], "uq_lich_tuyen")
+	khoa_duy_nhat("NPP Lich Tuyen", ["nhan_vien", "thu", "khach"], "uq_lich_tuyen")
 	frappe.db.add_index("NPP Lich Tuyen", ["nhan_vien", "thu"], "idx_lich_tuyen_nv_thu")

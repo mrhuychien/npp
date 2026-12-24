@@ -35,7 +35,7 @@ from frappe.utils import flt, get_datetime, now_datetime
 from nppsale.luat.cong_no_ncc import KhoanNo, PhieuChiCon, phan_bo_tra_truoc
 from nppsale.luat.kho_mua import luc_chi
 from nppsale.luat.tim import khoa_tim_ds
-from nppsale.su_kien.cong_no import _con_no, trang_thai
+from nppsale.su_kien.cong_no import _con_no, thu_truoc, trang_thai
 
 DT = "NPP Cong No NCC"
 LOAI_PI = ("phieu_nhap", "tra_ncc", "dau_ky", "lap_tay")
@@ -92,7 +92,7 @@ def gia_tri_pi(ten: str) -> dict | None:
 	if not pi or pi.docstatus != 1:
 		return None
 	loai = loai_cua_pi(pi.get("npp_loai"), pi.name, pi.is_return, pi.get("is_opening"))
-	so_tien = flt(pi.grand_total) + _chenh_dcn(pi.name)
+	so_tien = flt(pi.grand_total) + _chenh_dcn(pi.name) + (thu_truoc(DT, f"Purchase Invoice:{ten}") if pi.get("is_opening") == "Yes" else 0)
 	con_no = _con_no([pi.name], "Purchase Invoice")
 	da_tra = so_tien - con_no
 	qua_han = bool(pi.get("npp_qua_han_tay"))

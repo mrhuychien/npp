@@ -70,7 +70,8 @@ def ghi(yc: dict, nc: D.NguCanh, truoc: dict | None = None) -> dict:
 		raise LoiCong("42501", f'new row violates row-level security policy for table "{bang.ten}"', http=403)
 	gt = yc.get("gia_tri")
 	if bang.luu_tru is not None and hd in ("insert", "upsert"):
-		chan_ghi(gt)  # dòng mới gắn vào chứng từ lưu trữ
+		# dòng mới gắn vào chứng từ lưu trữ
+		chan_ghi(gt, ". Khách trả hàng của hoá đơn cũ: lập phiếu trả KHÔNG gắn hoá đơn, tiền trả ghi có cho khách" if bang.ten == "returns" else "")
 	if hd == "insert":
 		ds = gt if isinstance(gt, list) else [gt]
 		ids = bo.them(ds, nc)

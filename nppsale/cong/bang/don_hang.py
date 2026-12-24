@@ -172,7 +172,12 @@ def _rls_lich_su(nc):
 	v = ve_don(nc, "so")
 	if v is None or v is False:
 		return v
-	return (f"{{t}}.`don` IN (SELECT so.`name` FROM `tabSales Order` so WHERE {v[0]})", v[1])
+	from ._luu_tru import co_du_lieu, ve_don as ve_don_cu
+
+	ve = f"{{t}}.`don` IN (SELECT so.`name` FROM `tabSales Order` so WHERE {v[0]})"
+	if co_du_lieu():  # nhật ký của đơn trước ngày cắt (id UUID cũ)
+		ve = f"({ve} OR {{t}}.`don` IN (SELECT ls.`name` FROM `tabNPP LS Don Hang` ls WHERE {ve_don_cu(nc, 'ls')[0]}))"
+	return (ve, v[1])
 
 
 def _nap_nhat_ky():

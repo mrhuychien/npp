@@ -567,6 +567,7 @@ từ `Version`).
 | tk_chi_phi_mac_dinh | TK chi phí mặc định | Link | Account | | | | phiếu chi không danh mục / danh mục chưa gắn tài khoản |
 | sb_chuyen_doi | Chuyển dữ liệu | Section Break | | | | | |
 | ngay_cat_chuyen | Ngày cắt chuyển | Date | | | | | **mới** (cần cho `NPP Luu Tru`): mốc chia nguồn lịch sử `NPP LS *` (§4.8.0) và chặn chứng từ mới ghi lùi trước mốc; đề xuất ngày 01 của tháng (§7.1 điểm 23); chốt rồi không đổi |
+| da_chot_chuyen | Đã chốt cắt chuyển | Check | | | | | **mới** (P8); RO — công cụ nhập đặt; đã chốt thì không nhập lại |
 
 `organizations.created_at`, `approval_rules.created_at / updated_at / updated_by`, `pricing_rules.updated_at / updated_by`: cổng trả **null**
 (`CotDef("NULL")` — `cong/bang/he_thong.py:104, 116, 131–132`): Single không giữ `creation` (dòng `creation` của `NPP Cai Dat` trong `tabSingles` là NULL; `modified`
@@ -2523,6 +2524,7 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
 | order_code | Mã đơn | Data |  |  | ✓ |  | `order_code` (mig 001); idx |
+| tim_kd | Khoá tìm (không dấu) | Small Text |  |  |  |  | `tim_kd` (mig 249); hidden; công cụ nhập tính lại bằng `khoa_tim` |
 | customer_id | Khách hàng | Link | Customer |  | ✓ | ✓ | `customer_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | sales_user_id | NV đứng tên | Link | NPP Nhan Vien |  | ✓ | ✓ | `sales_user_id` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu`; idx |
 | order_date | Ngày đặt | Date |  |  | ✓ | ✓ | `order_date` (mig 001); idx |
@@ -2608,6 +2610,7 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
 | invoice_code | Mã HĐ | Data |  |  | ✓ |  | `invoice_code` (mig 124); idx |
+| tim_kd | Khoá tìm (không dấu) | Small Text |  |  |  |  | `tim_kd` (mig 249); hidden; công cụ nhập tính lại bằng `khoa_tim` |
 | order_id | Đơn hàng | Link | NPP LS Don Hang |  |  | ✓ | `order_id` (mig 124); uuid cũ → Link uuid; idx |
 | customer_id | Khách hàng | Link | Customer |  | ✓ | ✓ | `customer_id` (mig 124); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | sales_user_id | NV đứng tên | Link | NPP Nhan Vien |  | ✓ | ✓ | `sales_user_id` (mig 124); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu`; idx |
@@ -2711,6 +2714,7 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 | revenue_date | Ngày trừ doanh số | Date |  |  | ✓ | ✓ | `revenue_date` (mig 192); luật một ngày cho doanh số và công nợ (mig 192); idx |
 | return_seq | Số thứ tự | Int |  |  |  |  | `return_seq` (mig 193) |
 | return_code | Mã phiếu trả | Data |  |  | ✓ |  | `return_code` (mig 193); idx |
+| tim_kd | Khoá tìm (không dấu) | Small Text |  |  |  |  | `tim_kd` (mig 249); hidden; công cụ nhập tính lại bằng `khoa_tim` |
 | updated_at | Sửa lần cuối lúc | Datetime |  |  |  |  | `updated_at` (mig 220) |
 
 #### Relationships
@@ -2774,6 +2778,8 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 | return_id | Phiếu trả | Link | NPP LS Phieu Tra |  |  | ✓ | `return_id` (mig 191); uuid cũ → Link uuid; idx |
 | ve_npp_luc | Về NPP lúc | Datetime |  |  |  |  | `ve_npp_luc` (mig 223) |
 | giao_tu_nv | Giao từ NV | Link | NPP Nhan Vien |  |  |  | `giao_tu_nv` (mig 246); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
+| cong_no_moi | Khoản nợ chuyển sang | Data |  |  |  |  | **mới**: tên dòng `NPP Cong No` mang phần còn nợ sang sổ thật (trống = đã tất toán — cổng đọc từ lưu trữ); idx |
+| da_thu_truoc | Đã thu trước ngày cắt | Currency |  |  |  |  | **mới**: cộng vào `amount` + `paid` của dòng mới khi đọc qua cổng, để số nợ gốc và lịch sử thu không đổi |
 
 #### Relationships
 - Links to: NPP LS Don Hang (`order_id`); Customer (`customer_id`); NPP Nhan Vien (`sales_user_id`); NPP LS Hoa Don (`invoice_id`); NPP LS Phieu Tra (`return_id`); NPP Nhan Vien (`giao_tu_nv`)
@@ -2820,6 +2826,7 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
 | receipt_code | Mã phiếu | Data |  |  | ✓ |  | `receipt_code` (mig 020); idx |
+| tim_kd | Khoá tìm (không dấu) | Small Text |  |  |  |  | `tim_kd` (mig 249); hidden; công cụ nhập tính lại bằng `khoa_tim` |
 | receipt_date | Ngày thu | Date |  |  | ✓ | ✓ | `receipt_date` (mig 020); idx |
 | source_type | Nguồn | Data |  |  |  |  | `source_type` (mig 020); delivery_settle / manual / standalone; source_id trỏ chuyến giao cũ → Data |
 | source_id | Mã nguồn (id cũ) | Data |  |  |  |  | `source_id` (mig 020); uuid cũ, không có bản ghi đích ở sổ mới |
@@ -2898,6 +2905,7 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 | completed_at | Hoàn thành lúc | Datetime |  |  |  |  | `completed_at` (mig 065) |
 | stock_entry_id | Phiếu nhập kho | Link | NPP LS Phieu Kho |  |  |  | `stock_entry_id` (mig 065); uuid cũ → Link uuid; idx |
 | receipt_code | Mã phiếu nhập | Data |  |  | ✓ |  | `receipt_code` (mig 142); idx |
+| tim_kd | Khoá tìm (không dấu) | Small Text |  |  |  |  | `tim_kd` (mig 249); hidden; công cụ nhập tính lại bằng `khoa_tim` |
 | discount | Giảm đầu phiếu | Currency |  |  |  |  | `discount` (mig 142); giảm đầu phiếu, trừ SAU thuế, không vào giá vốn (mig 145) |
 | warehouse_zone | Vùng kho | Data |  |  |  |  | `warehouse_zone` (mig 142) |
 | cancelled_at | Huỷ lúc | Datetime |  |  |  |  | `cancelled_at` (mig 142) |
@@ -2957,6 +2965,7 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 |---|---|---|---|---|---|---|---|
 | supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 068); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | return_code | Mã phiếu trả | Data |  |  | ✓ |  | `return_code` (mig 068); idx |
+| tim_kd | Khoá tìm (không dấu) | Small Text |  |  |  |  | `tim_kd` (mig 249); hidden; công cụ nhập tính lại bằng `khoa_tim` |
 | return_date | Ngày trả NCC | Date |  |  | ✓ | ✓ | `return_date` (mig 068); idx |
 | reason | Lý do | Small Text |  |  |  |  | `reason` (mig 068) |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 068) |
@@ -3030,6 +3039,7 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 | supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 010); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | stock_entry_id | Phiếu kho (luồng cũ) | Link | NPP LS Phieu Kho |  |  |  | `stock_entry_id` (mig 010); uuid cũ → Link uuid; idx |
 | invoice_number | Số HĐ của NCC | Data |  |  | ✓ |  | `invoice_number` (mig 010) |
+| tim_kd | Khoá tìm (không dấu) | Small Text |  |  |  |  | `tim_kd` (mig 249); hidden; công cụ nhập tính lại bằng `khoa_tim` |
 | amount | Số nợ NCC (âm = trả NCC) | Currency |  |  | ✓ |  | `amount` (mig 010); ÂM với trả NCC; 0 với dòng trả trước |
 | paid | Đã trả | Currency |  |  |  |  | `paid` (mig 010) |
 | due_date | Hạn nợ | Date |  |  |  |  | `due_date` (mig 010); idx |
@@ -3037,6 +3047,8 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 010) |
 | created_at | Tạo lúc | Datetime |  |  |  |  | `created_at` (mig 010) |
 | opening_balance | Nợ đầu kỳ | Check |  |  |  |  | `opening_balance` (mig 102) |
+| cong_no_moi | Khoản nợ chuyển sang | Data |  |  |  |  | **mới**: tên dòng `NPP Cong No NCC` mang phần còn nợ sang sổ thật; idx |
+| da_thu_truoc | Đã trả trước ngày cắt | Currency |  |  |  |  | **mới**: như `NPP LS Cong No.da_thu_truoc` |
 
 #### Relationships
 - Links to: Supplier (`supplier_id`); NPP LS Phieu Kho (`stock_entry_id`)
@@ -3065,6 +3077,7 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 | verified_at | Xác nhận lúc | Datetime |  |  |  |  | `verified_at` (mig 010) |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 010) |
 | supplier_payment_id | Phiếu chi NCC | Link | NPP LS Phieu Chi NCC |  |  |  | `supplier_payment_id` (mig 242); uuid cũ → Link uuid |
+| phieu_chi_moi | Phiếu chi chuyển sang | Data |  |  |  |  | **mới**: Payment Entry mang phần trả trước chưa dùng sang sổ thật (có → cổng đọc từ sổ thật); idx |
 
 #### Relationships
 - Links to: NPP LS Cong No NCC (`payable_id`); NPP Nhan Vien (`paid_by`); NPP Nhan Vien (`verified_by`); NPP LS Phieu Chi NCC (`supplier_payment_id`)
@@ -3119,6 +3132,7 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
 | entry_code | Mã phiếu kho | Data |  |  | ✓ |  | `entry_code` (mig 001); idx |
+| tim_kd | Khoá tìm (không dấu) | Small Text |  |  |  |  | `tim_kd` (mig 249); hidden; công cụ nhập tính lại bằng `khoa_tim` |
 | type | Loại phiếu | Data |  |  | ✓ | ✓ | `type` (mig 001); import / export / transfer / stocktake — Data; idx |
 | created_by | Người tạo | Link | NPP Nhan Vien |  |  |  | `created_by` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 001); giữ nguyên chữ ("Nhập lại từ phiếu trả <id>", "Đảo phiếu trả …") — cột suy ra ở dưới |
