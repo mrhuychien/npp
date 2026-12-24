@@ -259,7 +259,7 @@ class TestHddtDocType(IntegrationTestCase):
 		self.assertEqual(m.get_field("nguoi_mua").fieldtype, "Small Text")
 		self.assertEqual(frappe.get_meta("NPP MISA Snapshot").get_field("nguoi_mua").fieldtype, "Small Text")
 		self.assertTrue(m.get_field("misa_ref_id").unique)
-		self.assertEqual([m.get_field(f).fieldtype for f in ("hoa_don_ban_ls", "don_hang_ls") if m.get_field(f)], [])  # P8 — chưa dựng
+		self.assertEqual([m.get_field(f).options for f in ("hoa_don_ban_ls", "don_hang_ls")], ["NPP LS Hoa Don", "NPP LS Don Hang"])
 		sn = frappe.get_meta("NPP MISA Snapshot")
 		self.assertEqual((sn.get_field("co_tong_tien").fieldtype, sn.get_field("co_tong_tien").hidden), ("Check", 1))
 		self.assertEqual({sn.get_field(f).fieldtype for f in ("publish_status", "einvoice_status")}, {"Data"})

@@ -1,0 +1,194 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "po_id",
+  "supplier_id",
+  "invoice_number",
+  "invoice_date",
+  "subtotal",
+  "vat",
+  "total",
+  "status",
+  "payable_id",
+  "notes",
+  "created_at",
+  "created_by",
+  "completed_at",
+  "stock_entry_id",
+  "receipt_code",
+  "tim_kd",
+  "discount",
+  "warehouse_zone",
+  "cancelled_at",
+  "cancelled_by",
+  "cancel_reason",
+  "vat_override",
+  "co_vat_override"
+ ],
+ "fields": [
+  {
+   "fieldname": "po_id",
+   "fieldtype": "Data",
+   "label": "Đơn mua (id cũ, di sản)"
+  },
+  {
+   "fieldname": "supplier_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Nhà cung cấp",
+   "options": "Supplier",
+   "search_index": 1
+  },
+  {
+   "fieldname": "invoice_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Số HĐ của NCC"
+  },
+  {
+   "fieldname": "invoice_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Ngày nhập",
+   "search_index": 1
+  },
+  {
+   "fieldname": "subtotal",
+   "fieldtype": "Currency",
+   "label": "Tiền hàng"
+  },
+  {
+   "fieldname": "vat",
+   "fieldtype": "Currency",
+   "label": "Thuế GTGT"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Tổng tiền"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Trạng thái",
+   "search_index": 1
+  },
+  {
+   "fieldname": "payable_id",
+   "fieldtype": "Link",
+   "label": "Dòng nợ NCC",
+   "options": "NPP LS Cong No NCC",
+   "search_index": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Ghi chú"
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "Tạo lúc"
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Người tạo",
+   "options": "NPP Nhan Vien"
+  },
+  {
+   "fieldname": "completed_at",
+   "fieldtype": "Datetime",
+   "label": "Hoàn thành lúc"
+  },
+  {
+   "fieldname": "stock_entry_id",
+   "fieldtype": "Link",
+   "label": "Phiếu nhập kho",
+   "options": "NPP LS Phieu Kho",
+   "search_index": 1
+  },
+  {
+   "fieldname": "receipt_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mã phiếu nhập",
+   "search_index": 1
+  },
+  {
+   "fieldname": "tim_kd",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Khoá tìm (không dấu)"
+  },
+  {
+   "fieldname": "discount",
+   "fieldtype": "Currency",
+   "label": "Giảm đầu phiếu"
+  },
+  {
+   "fieldname": "warehouse_zone",
+   "fieldtype": "Data",
+   "label": "Vùng kho"
+  },
+  {
+   "fieldname": "cancelled_at",
+   "fieldtype": "Datetime",
+   "label": "Huỷ lúc"
+  },
+  {
+   "fieldname": "cancelled_by",
+   "fieldtype": "Link",
+   "label": "Người huỷ",
+   "options": "NPP Nhan Vien"
+  },
+  {
+   "fieldname": "cancel_reason",
+   "fieldtype": "Small Text",
+   "label": "Lý do huỷ"
+  },
+  {
+   "fieldname": "vat_override",
+   "fieldtype": "Currency",
+   "label": "Thuế gõ tay"
+  },
+  {
+   "fieldname": "co_vat_override",
+   "fieldtype": "Check",
+   "label": "Có thuế gõ tay"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP Luu Tru",
+ "name": "NPP LS Phieu Nhap",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "receipt_code,supplier_id,invoice_number,invoice_date",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "receipt_code"
+}

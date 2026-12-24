@@ -1,0 +1,257 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "order_code",
+  "tim_kd",
+  "customer_id",
+  "sales_user_id",
+  "order_date",
+  "expected_delivery",
+  "status",
+  "payment_terms",
+  "subtotal",
+  "discount",
+  "discount_pct",
+  "vat",
+  "total",
+  "merged_into",
+  "notes",
+  "approved_by",
+  "approved_at",
+  "created_at",
+  "approval_reason",
+  "current_workflow_stage",
+  "client_request_id",
+  "submitted_at",
+  "completed_at",
+  "completed_by",
+  "cancelled_at",
+  "cancelled_by",
+  "cancel_reason",
+  "closed_at",
+  "closed_by",
+  "order_seq",
+  "edit_no",
+  "created_by",
+  "updated_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "order_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mã đơn",
+   "search_index": 1
+  },
+  {
+   "fieldname": "tim_kd",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Khoá tìm (không dấu)"
+  },
+  {
+   "fieldname": "customer_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Khách hàng",
+   "options": "Customer",
+   "search_index": 1
+  },
+  {
+   "fieldname": "sales_user_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "NV đứng tên",
+   "options": "NPP Nhan Vien",
+   "search_index": 1
+  },
+  {
+   "fieldname": "order_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Ngày đặt",
+   "search_index": 1
+  },
+  {
+   "fieldname": "expected_delivery",
+   "fieldtype": "Date",
+   "label": "Ngày giao dự kiến"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Trạng thái",
+   "search_index": 1
+  },
+  {
+   "fieldname": "payment_terms",
+   "fieldtype": "Data",
+   "label": "Điều khoản TT"
+  },
+  {
+   "fieldname": "subtotal",
+   "fieldtype": "Currency",
+   "label": "Tiền hàng"
+  },
+  {
+   "fieldname": "discount",
+   "fieldtype": "Currency",
+   "label": "Giảm giá (cột cũ)"
+  },
+  {
+   "fieldname": "discount_pct",
+   "fieldtype": "Float",
+   "label": "% giảm cả đơn"
+  },
+  {
+   "fieldname": "vat",
+   "fieldtype": "Currency",
+   "label": "Thuế GTGT"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Tổng tiền"
+  },
+  {
+   "fieldname": "merged_into",
+   "fieldtype": "Link",
+   "label": "Gộp vào đơn (di sản)",
+   "options": "NPP LS Don Hang"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Ghi chú"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Người duyệt",
+   "options": "NPP Nhan Vien"
+  },
+  {
+   "fieldname": "approved_at",
+   "fieldtype": "Datetime",
+   "label": "Duyệt lúc"
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "Tạo lúc"
+  },
+  {
+   "fieldname": "approval_reason",
+   "fieldtype": "Small Text",
+   "label": "Lý do cảnh báo"
+  },
+  {
+   "fieldname": "current_workflow_stage",
+   "fieldtype": "Data",
+   "label": "Bước luồng cũ (di sản)"
+  },
+  {
+   "fieldname": "client_request_id",
+   "fieldtype": "Data",
+   "label": "Mã yêu cầu offline"
+  },
+  {
+   "fieldname": "submitted_at",
+   "fieldtype": "Datetime",
+   "label": "Gửi lúc"
+  },
+  {
+   "fieldname": "completed_at",
+   "fieldtype": "Datetime",
+   "label": "Hoàn thành lúc"
+  },
+  {
+   "fieldname": "completed_by",
+   "fieldtype": "Link",
+   "label": "Người hoàn thành",
+   "options": "NPP Nhan Vien"
+  },
+  {
+   "fieldname": "cancelled_at",
+   "fieldtype": "Datetime",
+   "label": "Huỷ lúc"
+  },
+  {
+   "fieldname": "cancelled_by",
+   "fieldtype": "Link",
+   "label": "Người huỷ",
+   "options": "NPP Nhan Vien"
+  },
+  {
+   "fieldname": "cancel_reason",
+   "fieldtype": "Small Text",
+   "label": "Lý do huỷ"
+  },
+  {
+   "fieldname": "closed_at",
+   "fieldtype": "Datetime",
+   "label": "Đóng lúc (di sản)"
+  },
+  {
+   "fieldname": "closed_by",
+   "fieldtype": "Link",
+   "label": "Người đóng (di sản)",
+   "options": "NPP Nhan Vien"
+  },
+  {
+   "fieldname": "order_seq",
+   "fieldtype": "Int",
+   "label": "Số thứ tự đơn"
+  },
+  {
+   "fieldname": "edit_no",
+   "fieldtype": "Int",
+   "label": "Lần sửa"
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Người tạo",
+   "options": "NPP Nhan Vien"
+  },
+  {
+   "fieldname": "updated_at",
+   "fieldtype": "Datetime",
+   "label": "Sửa lần cuối lúc"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP Luu Tru",
+ "name": "NPP LS Don Hang",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "order_code,customer_id,sales_user_id,order_date",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "order_code"
+}

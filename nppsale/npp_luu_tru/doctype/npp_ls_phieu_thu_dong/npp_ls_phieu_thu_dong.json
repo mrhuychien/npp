@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "receipt_id",
+  "order_id",
+  "receivable_id",
+  "payment_id",
+  "amount",
+  "notes",
+  "kind",
+  "return_id",
+  "invoice_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "receipt_id",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Phiếu thu",
+   "options": "NPP LS Phieu Thu",
+   "search_index": 1
+  },
+  {
+   "fieldname": "order_id",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Đơn hàng",
+   "options": "NPP LS Don Hang",
+   "search_index": 1
+  },
+  {
+   "fieldname": "receivable_id",
+   "fieldtype": "Link",
+   "label": "Khoản nợ",
+   "options": "NPP LS Cong No",
+   "search_index": 1
+  },
+  {
+   "fieldname": "payment_id",
+   "fieldtype": "Link",
+   "label": "Khoản thu",
+   "options": "NPP LS Khoan Thu"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Số tiền"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Ghi chú"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Data",
+   "label": "Loại dòng"
+  },
+  {
+   "fieldname": "return_id",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Phiếu trả",
+   "options": "NPP LS Phieu Tra",
+   "search_index": 1
+  },
+  {
+   "fieldname": "invoice_id",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Hoá đơn",
+   "options": "NPP LS Hoa Don",
+   "search_index": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP Luu Tru",
+ "name": "NPP LS Phieu Thu Dong",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "receipt_id,invoice_id,receivable_id",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "receipt_id"
+}

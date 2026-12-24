@@ -2,6 +2,8 @@
 
 Khai tạm vài bảng nppsale trỏ vào DocType lõi đang có dữ liệu PoC (Sales Order, Sales Order Item, Customer, User) — sổ đăng ký
 thật nằm ở nppsale/cong/bang/ và làm theo blueprint 02."""
+import unittest
+
 import frappe
 from frappe.tests import IntegrationTestCase
 
@@ -37,6 +39,8 @@ class TestCongTichHop(IntegrationTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
+		if frappe.db.count("Sales Order") <= 5:
+			raise unittest.SkipTest("cần site có sẵn đơn mẫu PoC (poc2.local)")
 		_khai_tam()
 
 	def test_dem_phan_trang_thu_tu(self):
@@ -131,6 +135,8 @@ class TestGopNhomLong(IntegrationTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
+		if frappe.db.count("Sales Order") <= 5:
+			raise unittest.SkipTest("cần site có sẵn đơn mẫu PoC (poc2.local)")
 		_khai_tam()
 
 	def test_dem_theo_cot_bang_long(self):

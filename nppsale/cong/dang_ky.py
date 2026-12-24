@@ -66,6 +66,11 @@ class Bang:
 	# (view `security_invoker` của nppsale — vd `v_hoa_don_con_lai.con_lai` chỉ trừ phiếu trả người gọi thấy được, mig 257). `nhin` thay vào.
 	cot_theo_nguoi: Callable[[NguCanh], dict] | None = None
 
+	# nguồn LƯU TRỮ (P8 — chứng từ nppsale trước ngày cắt, `NPP LS *`): hàm(bảng đã `nhin`, ngữ cảnh) → Bang nhánh lưu trữ (cùng tên cột, vế RLS riêng)
+	# hoặc None (site chưa có dữ liệu lưu trữ). Có nhánh → câu đọc của cổng là UNION ALL sổ thật + lưu trữ (nppsale.cong.sql — "nguồn gộp").
+	luu_tru: Callable[[Bang, NguCanh], Bang | None] | None = None
+	nhanh: tuple = ()  # chỉ ở bảng GỘP do bộ dựng tạo: (bảng sổ thật, bảng lưu trữ)
+
 	def cot_def(self, ten: str) -> CotDef | None:
 		return self.cot.get(ten)
 

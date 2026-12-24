@@ -32,6 +32,8 @@ def ve_khach(nc: NguCanh, cot_khach: str = "{t}.`name`"):
 	]
 	if co_cot("Sales Order", "npp_nhan_vien"):
 		phan.append(f"{cot_khach} IN (SELECT so.`customer` FROM `tabSales Order` so WHERE so.`npp_nhan_vien` = %(u)s)")
+	if co_cot("NPP LS Don Hang", "sales_user_id"):  # khách từng bán trước ngày cắt (`khach_toi_da_ban` — P8)
+		phan.append(f"{cot_khach} IN (SELECT lo.`customer_id` FROM `tabNPP LS Don Hang` lo WHERE lo.`sales_user_id` = %(u)s)")
 	return ("(" + " OR ".join(phan) + ")", {"u": nc.user})
 
 

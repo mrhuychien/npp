@@ -13,6 +13,7 @@ from __future__ import annotations
 import frappe
 
 from . import dang_ky as D
+from .bang._luu_tru import chan_ghi
 from .sql import LoiCong
 from .truy_van import doc
 
@@ -20,7 +21,10 @@ from .truy_van import doc
 def _ids_khop(bang: D.Bang, yc: dict, nc: D.NguCanh) -> list:
 	"""Các id dòng thoả bộ lọc + RLS của người gọi (update / delete chỉ chạm dòng người ấy thấy được)."""
 	ket = doc({"bang": bang.ten, "select": bang.khoa, "loc": yc.get("loc")}, nc)
-	return [r[bang.khoa] for r in (ket["data"] or [])]
+	ids = [r[bang.khoa] for r in (ket["data"] or [])]
+	if bang.luu_tru is not None:
+		chan_ghi(ids)
+	return ids
 
 
 _KHOA_XOA = "__khoa_xoa"
@@ -65,6 +69,8 @@ def ghi(yc: dict, nc: D.NguCanh, truoc: dict | None = None) -> dict:
 	if bo is None:
 		raise LoiCong("42501", f'new row violates row-level security policy for table "{bang.ten}"', http=403)
 	gt = yc.get("gia_tri")
+	if bang.luu_tru is not None and hd in ("insert", "upsert"):
+		chan_ghi(gt)  # dòng mới gắn vào chứng từ lưu trữ
 	if hd == "insert":
 		ds = gt if isinstance(gt, list) else [gt]
 		ids = bo.them(ds, nc)

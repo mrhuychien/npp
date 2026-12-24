@@ -163,6 +163,14 @@ def rpc(ten=None, tham_so=None, sau=None):
 			"status": 405}
 	diem = "npp_cong_rpc"
 	ts = _doc_json(tham_so)
+	if muc.ghi and not khach:
+		from .bang._luu_tru import chan_ghi
+
+		_bang.nap()
+		try:
+			chan_ghi(ts)  # P8: RPC ghi nhắc tới chứng từ lưu trữ (trước ngày cắt) → LUU_TRU
+		except NppLoi as e:
+			return _loi(e)
 	if muc.chuan_bi is not None:
 		return _goi_co_khoa(ten, muc, ts, sau, diem)
 	import time

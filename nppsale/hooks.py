@@ -249,6 +249,8 @@ scheduler_events = {
 		"0 1 * * *": ["nppsale.lich.nhac_khach.nhac_khach_chua_tuyen", "nppsale.kham_so.kham_so_cong_no", "nppsale.lich.misa.dong_bo",
 			"nppsale.rpc.lo_kho.ra_soat_kho_date"],
 		"0 1 * * 1": ["nppsale.lich.nhac_khach.nhac_anh_diem_ban"],
+		# 06:00: sau giờ sao lưu 02:00 (trien_khai/sao_luu.sh) — 26 giờ không có bản mới thì nhắc chủ NPP
+		"0 6 * * *": ["nppsale.lich.sao_luu.kiem"],
 	},
 }
 
@@ -354,8 +356,8 @@ before_request = ["nppsale.portal.chan.chan_cua_chung"]
 # Automatically update python controller files with type annotations for this app.
 # export_python_type_annotations = True
 
-# Log Settings của lõi dọn bảng nhật ký của app (blueprint 02 §4.1): lượt đo nạp màn giữ 30 ngày
-default_log_clearing_doctypes = {"NPP Do Nap": 30}
+# Log Settings của lõi dọn bảng nhật ký của app (blueprint 02 §4.1): lượt đo nạp màn giữ 30 ngày, lượt sao lưu 365 ngày
+default_log_clearing_doctypes = {"NPP Do Nap": 30, "NPP Sao Luu": 365}
 
 # Translation
 # ------------

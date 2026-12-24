@@ -1,7 +1,8 @@
 """Dựng câu SQL (MariaDB) cho một yêu cầu đọc của cổng. Thuần — không import frappe; tham số kiểu %(p0)s cho frappe.db.sql."""
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import re
+from dataclasses import dataclass, field, replace
 
 from . import chon as C
 from . import dang_ky as D
@@ -147,6 +148,65 @@ def vế_rls(bang: D.Bang, nc: D.NguCanh, bd: str, ts: BoThamSo) -> str:
 	return "(" + sql.replace("{t}", bd) + ")"
 
 
+# ------------------------------------------------------------------------------------------------ nguồn gộp sổ thật + lưu trữ (P8, blueprint §7.1 điểm 2)
+# Bảng có nhánh lưu trữ được thay bằng một Bang GỘP: mỗi cột là `{t}.`<tên cột nppsale>``, FROM là dấu chờ `⟦GOP:n⟧`. Dựng câu xong mới điền dấu chờ bằng
+# `(SELECT … sổ thật WHERE … UNION ALL SELECT … lưu trữ WHERE …)` — chỉ gồm cột câu ấy dùng, và bộ lọc + vế RLS (+ sắp / giới hạn trang) đẩy vào TỪNG nhánh nên
+# chỉ mục của mỗi bảng vẫn dùng được.
+COT_LUU_TRU = "luu_tru"
+
+
+def lay_gop(ten: str, nc: D.NguCanh) -> D.Bang | None:
+	"""Bảng như người gọi thấy (`nhin`), gộp thêm nhánh lưu trữ khi site có dữ liệu lưu trữ."""
+	bang = D.nhin(D.lay(ten), nc)
+	if bang is None or bang.luu_tru is None:
+		return bang
+	ls = bang.luu_tru(bang, nc)
+	if ls is None:
+		return bang
+	cot = {k: D.CotDef("{t}.`" + k + "`", cd.kieu) for k, cd in bang.cot.items()}
+	cot[COT_LUU_TRU] = D.CotDef("{t}.`" + COT_LUU_TRU + "`", "bool")
+	that = replace(bang, luu_tru=None, cot={**bang.cot, COT_LUU_TRU: D.CotDef("0", "bool")})
+	cu = replace(ls, luu_tru=None, cot={**ls.cot, COT_LUU_TRU: D.CotDef("1", "bool")})
+	return replace(bang, nguon="", cot=cot, rls=None, an_cot={}, cot_theo_nguoi=None, luu_tru=None, nhanh=(that, cu),
+		thu_tu_mac_dinh=[o for o in bang.thu_tu_mac_dinh if isinstance(o, dict)])
+
+
+def cac_nhanh(bang: D.Bang) -> tuple:
+	return bang.nhanh or (bang,)
+
+
+class BoGop:
+	"""Các dấu chờ nguồn gộp của MỘT câu: `cho(bang, ve, …)` trả chuỗi FROM; `dien(sql)` thay bằng câu UNION thật."""
+
+	def __init__(self, nc: D.NguCanh, ts: BoThamSo):
+		self.nc, self.ts, self.muc = nc, ts, []
+
+	def cho(self, bang: D.Bang, ve=(), thu_tu=None, toi_da: int | None = None) -> str:
+		"""`ve`: các hàm (bảng nhánh, bí danh) → vế WHERE đẩy vào từng nhánh. Bảng không gộp → nguồn của nó (vế do nơi gọi tự đặt)."""
+		if not bang.nhanh:
+			return bang.nguon
+		self.muc.append((bang, tuple(ve), thu_tu, toi_da))
+		return f"⟦GOP:{len(self.muc) - 1}⟧"
+
+	def dien(self, sql: str) -> str:
+		def thay(m):
+			i, bd = int(m.group(1)), m.group(2)
+			bang, ve, thu_tu, toi_da = self.muc[i]
+			dung = [k for k in dict.fromkeys(re.findall(rf"\b{re.escape(bd)}\.`(\w+)`", sql)) if k in bang.cot] or [bang.khoa]
+			phan = []
+			for j, n in enumerate(bang.nhanh):
+				b = f"q_g{i}_{j}"
+				chon = ", ".join(f"{n.cot[k].sql.replace('{t}', b)} AS `{k}`" for k in dung)
+				dk = [vế_rls(n, self.nc, b, self.ts)] + [f(n, b) for f in ve]
+				cau = f"SELECT {chon} FROM {n.nguon} {b} WHERE {' AND '.join(dk)}"
+				if toi_da is not None:
+					cau = f"({cau}{_sap_xep(n, thu_tu, b)} LIMIT {toi_da})"
+				phan.append(cau)
+			return f"({' UNION ALL '.join(phan)}) {bd}"
+
+		return re.sub(r"⟦GOP:(\d+)⟧ (\w+)", thay, sql)
+
+
 @dataclass(frozen=True)
 class SapXepNoiBo:
 	"""Mục sắp do MÃ dựng — biểu thức SQL thô (`{t}` = bí danh bảng): thứ tự mặc định trên cột NGUỒN không phải cột nppsale (dòng con theo `idx` —
@@ -262,21 +322,23 @@ def _thu_tu_long_mot(bang: D.Bang, thu_tu: list[dict], nut_long: list, nc: D.Ngu
 		if qh.nhieu:
 			raise LoiCong("PGRST118", f"A related order on '{ten}' is not possible",
 				f"'{bang.ten}' and '{qh.bang}' do not form a many-to-one or one-to-one relationship")
-		bang_dich = D.nhin(D.lay(qh.bang), nc)
+		bang_dich = lay_gop(qh.bang, nc)
 		if bang_dich is None:
 			raise LoiCong("42P01", f'relation "public.{qh.bang}" does not exist', http=404)
 		al = f"q_o{i}"
 		e_nay, _ = _bieu(bang, qh.cot_nay, bd)
-		e_kia, _ = _bieu(bang_dich, qh.cot_kia, al)
-		e_cot, _ = _bieu(bang_dich, con.strip(), al)
-		ra.append(SapXepNoiBo(f"(SELECT {e_cot} FROM {bang_dich.nguon} {al} WHERE {e_kia} = {e_nay} AND {vế_rls(bang_dich, nc, al, ts)} "
-			"LIMIT 1)", o.get("tang", True), o.get("null_dau")))
+		cau = []
+		for n in cac_nhanh(bang_dich):  # khoá nối chỉ khớp ở một nhánh
+			e_kia, _ = _bieu(n, qh.cot_kia, al)
+			e_cot, _ = _bieu(n, con.strip(), al)
+			cau.append(f"(SELECT {e_cot} FROM {n.nguon} {al} WHERE {e_kia} = {e_nay} AND {vế_rls(n, nc, al, ts)} LIMIT 1)")
+		ra.append(SapXepNoiBo(cau[0] if len(cau) == 1 else f"COALESCE({', '.join(cau)})", o.get("tang", True), o.get("null_dau")))
 	return ra
 
 
 def ke_hoach_doc(yc: dict, nc: D.NguCanh) -> tuple[KeHoach, D.Bang]:
 	"""yc: {"bang", "select", "loc", "thu_tu", "range": [tu, den], "limit", "count", "head"}."""
-	bang = D.nhin(D.lay(yc.get("bang") or ""), nc)
+	bang = lay_gop(yc.get("bang") or "", nc)
 	if bang is None:
 		raise LoiCong("42P01", f'relation "public.{yc.get("bang")}" does not exist', http=404)
 	try:
@@ -287,13 +349,13 @@ def ke_hoach_doc(yc: dict, nc: D.NguCanh) -> tuple[KeHoach, D.Bang]:
 	if bang.nguon_theo_loc is not None:
 		khac = bang.nguon_theo_loc(dieu_goc)
 		if khac:
-			from dataclasses import replace
-
 			bang = replace(bang, nguon=khac)
 	ts = BoThamSo()
+	gop = BoGop(nc, ts)
 	bd = "q_b"  # bí danh bảng gốc — đặt lạ để không đụng bí danh trong câu con của sổ đăng ký (b, d, l…)
 	cot, nut_long, nut_gop = _cot_chon(bang, nut_chon, bd)
-	where = [vế_rls(bang, nc, bd, ts)] + [dieu_kien(bang, d, bd, ts) for d in dieu_goc]
+	# vế của câu gốc viết dạng hàm (bảng, bí danh): bảng thường áp thẳng ở WHERE ngoài; bảng gộp đẩy vào từng nhánh
+	ve = [lambda b, a, d=d: dieu_kien(b, d, a, ts) for d in dieu_goc]
 
 	# Thứ tự: phần của bảng gốc và phần của bảng lồng — mục của yêu cầu dựng lại thành dict mới (chỉ cột đã khai — soát P4: tiêm SQL qua `thu_tu`)
 	thu_tu_yc = _thu_tu_vao(yc.get("thu_tu"))
@@ -304,7 +366,7 @@ def ke_hoach_doc(yc: dict, nc: D.NguCanh) -> tuple[KeHoach, D.Bang]:
 			thu_tu_long.setdefault(o["bang_ngoai"], []).append(o)
 
 	if nut_gop and nut_long:
-		return _ke_hoach_gop_long(bang, yc, nc, cot, nut_long, nut_gop, where, dieu_long, thu_tu_goc, ts, bd), bang
+		return _ke_hoach_gop_long(bang, yc, nc, cot, nut_long, nut_gop, ve, dieu_long, thu_tu_goc, ts, bd, gop), bang
 
 	ke_long = []
 	for i, nl in enumerate(nut_long):
@@ -313,7 +375,8 @@ def ke_hoach_doc(yc: dict, nc: D.NguCanh) -> tuple[KeHoach, D.Bang]:
 		e_nay, cd_nay = _bieu(bang, kl.quan_he.cot_nay, bd)
 		cot.append((e_nay, kl.khoa_an, None, cd_nay.kieu))
 		if nl.inner:
-			where.append(_exists_long(kl, e_nay, nc, ts, f"e{i}"))
+			ve.append(lambda b, a, kl=kl, i=i: _exists_long(kl, _bieu(b, kl.quan_he.cot_nay, a)[0], nc, ts, f"e{i}"))
+	where = ["1=1"] if bang.nhanh else [vế_rls(bang, nc, bd, ts)] + [f(bang, bd) for f in ve]
 
 	if nut_gop:
 		nhom = [c for c in cot]
@@ -329,39 +392,40 @@ def ke_hoach_doc(yc: dict, nc: D.NguCanh) -> tuple[KeHoach, D.Bang]:
 				kieu = "so" if g.ham == "count" else ("tien" if cd.kieu in ("tien", "so") else cd.kieu)
 			chon.append(f"{ex} AS `g__{j}`")
 			cot_ra.append((g.khoa_ra, f"g__{j}", kieu))
-		sql = f"SELECT {', '.join(chon)} FROM {bang.nguon} {bd} WHERE {' AND '.join(where)}"
+		sql = f"SELECT {', '.join(chon)} FROM {gop.cho(bang, ve)} {bd} WHERE {' AND '.join(where)}"
 		if nhom:
 			sql += " GROUP BY " + ", ".join(c[0] for c in nhom)
 		sql += _sap_xep(bang, thu_tu_goc, bd) if thu_tu_goc and all(bang.cot_def(o['cot']) for o in thu_tu_goc) else ""
-		return KeHoach(sql, ts.gia_tri, None, None, cot_ra, [], co_gop=True), bang
+		return KeHoach(gop.dien(sql), ts.gia_tri, None, None, cot_ra, [], co_gop=True), bang
 
 	thu_tu_goc = _thu_tu_long_mot(bang, thu_tu_goc, nut_long, nc, ts, bd)
 	if not cot:
 		cot.append((bang.cot[bang.khoa].sql.replace("{t}", bd), "c__" + bang.khoa, None, bang.cot[bang.khoa].kieu))
 	chon = [f"{c[0]} AS `{c[1]}`" for c in cot]
 	cot_ra = [(c[2], c[1], c[3]) for c in cot if c[2] is not None]
-	from_where = f" FROM {bang.nguon} {bd} WHERE {' AND '.join(where)}"
 	# không sắp → thứ tự mặc định của bảng (dòng con theo idx — Postgres trả theo thứ tự chèn), chỉ ở đường đọc thường (không gộp nhóm)
-	sql = "SELECT " + ", ".join(chon) + from_where + _sap_xep(bang, thu_tu_goc or list(bang.thu_tu_mac_dinh), bd)
-	tu, den = None, None
+	thu_tu = thu_tu_goc or list(bang.thu_tu_mac_dinh)
+	tu, so = None, None
 	if yc.get("range"):
 		tu, den = int(yc["range"][0]), int(yc["range"][1])
-	gioi_han = yc.get("limit")
-	if tu is not None:
 		so = max(0, den - tu + 1)
-		if gioi_han is not None:
-			so = min(so, int(gioi_han))
-		sql += f" LIMIT {so} OFFSET {tu}"
-	elif gioi_han is not None:
-		sql += f" LIMIT {int(gioi_han)}"
+	if yc.get("limit") is not None:
+		so = int(yc["limit"]) if so is None else min(so, int(yc["limit"]))
+	# bảng gộp có giới hạn trang: mỗi nhánh chỉ cần (bỏ qua + lấy) dòng đầu theo CÙNG thứ tự — sắp theo cột bảng lồng (biểu thức riêng) thì không đẩy
+	day = so is not None and all(isinstance(o, dict) for o in thu_tu)
+	noi = f" WHERE {' AND '.join(where)}"
+	sql = f"SELECT {', '.join(chon)} FROM {gop.cho(bang, ve, thu_tu, (tu or 0) + so if day else None)} {bd}" + noi + _sap_xep(bang, thu_tu, bd)
+	if so is not None:
+		sql += f" LIMIT {so}" + (f" OFFSET {tu}" if tu is not None else "")
 	sql_dem = tham_dem = None
 	if yc.get("count") in ("exact", "planned", "estimated"):
-		sql_dem = "SELECT COUNT(*) AS n" + from_where
+		sql_dem = gop.dien(f"SELECT COUNT(*) AS n FROM {gop.cho(bang, ve)} {bd}" + noi)
 		tham_dem = dict(ts.gia_tri)
+	sql = gop.dien(sql)
 	return KeHoach(sql, ts.gia_tri, sql_dem, tham_dem, cot_ra, ke_long), bang
 
 
-def _ke_hoach_gop_long(bang, yc, nc, cot, nut_long, nut_gop, where, dieu_long, thu_tu_goc, ts, bd) -> KeHoach:
+def _ke_hoach_gop_long(bang, yc, nc, cot, nut_long, nut_gop, ve, dieu_long, thu_tu_goc, ts, bd, gop) -> KeHoach:
 	"""Gộp nhóm theo cột của bảng lồng NHIỀU-MỘT (PostgREST: `count(), customer:customers!inner(channel)` → mỗi nhóm một dòng
 	{count, customer: {channel}}). Nối bảng lồng bằng JOIN (inner → INNER JOIN, còn lại LEFT JOIN) kèm vế RLS + bộ lọc của nó;
 	cột ra dạng (khoá lồng, cột) để dựng object lồng. Bảng lồng một-nhiều / lồng nhiều cấp / gộp bên trong bảng lồng: chưa hỗ trợ."""
@@ -373,7 +437,7 @@ def _ke_hoach_gop_long(bang, yc, nc, cot, nut_long, nut_gop, where, dieu_long, t
 			raise LoiCong("PGRST200", f"Could not find a relationship between '{bang.ten}' and '{nl.ten}' in the schema cache")
 		if qh.nhieu or any(isinstance(x, (C.Long, C.Gop)) for x in nl.con):
 			raise LoiCong("PGRST100", "gộp nhóm kèm bảng lồng một-nhiều / lồng nhiều cấp chưa hỗ trợ ở cổng — dùng đường lùi")
-		bang_dich = D.nhin(D.lay(qh.bang), nc)
+		bang_dich = lay_gop(qh.bang, nc)
 		if bang_dich is None:
 			raise LoiCong("42P01", f'relation "public.{qh.bang}" does not exist', http=404)
 		al = f"q_j{i}"
@@ -381,7 +445,7 @@ def _ke_hoach_gop_long(bang, yc, nc, cot, nut_long, nut_gop, where, dieu_long, t
 		e_kia, _ = _bieu(bang_dich, qh.cot_kia, al)
 		dk = dieu_long.get(nl.khoa_ra, []) + (dieu_long.get(nl.ten, []) if nl.khoa_ra != nl.ten else [])
 		on = [f"{e_kia} = {e_nay}", vế_rls(bang_dich, nc, al, ts)] + [dieu_kien(bang_dich, d, al, ts) for d in dk]
-		join.append(f"{'INNER' if nl.inner else 'LEFT'} JOIN {bang_dich.nguon} {al} ON {' AND '.join(on)}")
+		join.append(f"{'INNER' if nl.inner else 'LEFT'} JOIN {gop.cho(bang_dich)} {al} ON {' AND '.join(on)}")
 		con = nl.con or [C.TatCa()]
 		for x in con:
 			ten_cot = list(bang_dich.cot) if isinstance(x, C.TatCa) else [x.ten]
@@ -400,18 +464,19 @@ def _ke_hoach_gop_long(bang, yc, nc, cot, nut_long, nut_gop, where, dieu_long, t
 			kieu = "so" if g.ham == "count" else ("tien" if cd.kieu in ("tien", "so") else cd.kieu)
 		chon.append(f"{ex} AS `g__{j}`")
 		cot_ra.append((g.khoa_ra, f"g__{j}", kieu))
-	sql = f"SELECT {', '.join(chon)} FROM {bang.nguon} {bd} {' '.join(join)} WHERE {' AND '.join(where)}"
+	where = ["1=1"] if bang.nhanh else [vế_rls(bang, nc, bd, ts)] + [f(bang, bd) for f in ve]
+	sql = f"SELECT {', '.join(chon)} FROM {gop.cho(bang, ve)} {bd} {' '.join(join)} WHERE {' AND '.join(where)}"
 	if nhom:
 		sql += " GROUP BY " + ", ".join(c[0] for c in nhom)
 	sql += _sap_xep(bang, thu_tu_goc, bd) if thu_tu_goc and all(bang.cot_def(o['cot']) for o in thu_tu_goc) else ""
-	return KeHoach(sql, ts.gia_tri, None, None, cot_ra, [], co_gop=True)
+	return KeHoach(gop.dien(sql), ts.gia_tri, None, None, cot_ra, [], co_gop=True)
 
 
 def _ke_hoach_long(bang_cha: D.Bang, nl: C.Long, khoa_an: str, dieu_long: dict, thu_tu_long: dict, nc) -> KeHoachLong:
 	qh = D.tim_quan_he(bang_cha, nl.ten, nl.goi_y)
 	if qh is None:
 		raise LoiCong("PGRST200", f"Could not find a relationship between '{bang_cha.ten}' and '{nl.ten}' in the schema cache")
-	bang_dich = D.nhin(D.lay(qh.bang), nc)
+	bang_dich = lay_gop(qh.bang, nc)
 	if bang_dich is None:
 		raise LoiCong("42P01", f'relation "public.{qh.bang}" does not exist', http=404)
 	dk = dieu_long.get(nl.khoa_ra, []) + (dieu_long.get(nl.ten, []) if nl.khoa_ra != nl.ten else [])
@@ -424,9 +489,12 @@ def _ke_hoach_long(bang_cha: D.Bang, nl: C.Long, khoa_an: str, dieu_long: dict, 
 
 
 def _exists_long(kl: KeHoachLong, e_cha: str, nc, ts: BoThamSo, bd: str) -> str:
-	e_kia, _ = _bieu(kl.bang, kl.quan_he.cot_kia, bd)
-	phan = [f"{e_kia} = {e_cha}", vế_rls(kl.bang, nc, bd, ts)] + [dieu_kien(kl.bang, d, bd, ts) for d in kl.dieu]
-	return f"EXISTS (SELECT 1 FROM {kl.bang.nguon} {bd} WHERE {' AND '.join(phan)})"
+	co = []
+	for n in cac_nhanh(kl.bang):
+		e_kia, _ = _bieu(n, kl.quan_he.cot_kia, bd)
+		phan = [f"{e_kia} = {e_cha}", vế_rls(n, nc, bd, ts)] + [dieu_kien(n, d, bd, ts) for d in kl.dieu]
+		co.append(f"EXISTS (SELECT 1 FROM {n.nguon} {bd} WHERE {' AND '.join(phan)})")
+	return co[0] if len(co) == 1 else f"({' OR '.join(co)})"
 
 
 def cau_long(kl: KeHoachLong, khoa: list, nc) -> tuple[str, dict, list]:
@@ -442,9 +510,11 @@ def cau_long(kl: KeHoachLong, khoa: list, nc) -> tuple[str, dict, list]:
 	for c in kl.con:
 		e_nay, cd_nay = _bieu(kl.bang, c.quan_he.cot_nay, bd)
 		cot.append((e_nay, c.khoa_an, None, cd_nay.kieu))
-	where = [vế_rls(kl.bang, nc, bd, ts), f"{e_kia} IN (" + ", ".join(ts.them(k) for k in khoa) + ")"]
-	where += [dieu_kien(kl.bang, d, bd, ts) for d in kl.dieu]
-	sql = ("SELECT " + ", ".join(f"{c[0]} AS `{c[1]}`" for c in cot) + f" FROM {kl.bang.nguon} {bd} WHERE "
+	gop = BoGop(nc, ts)
+	ve = [lambda b, a: f"{_bieu(b, kl.quan_he.cot_kia, a)[0]} IN (" + ", ".join(ts.them(k) for k in khoa) + ")"]
+	ve += [lambda b, a, d=d: dieu_kien(b, d, a, ts) for d in kl.dieu]
+	where = ["1=1"] if kl.bang.nhanh else [vế_rls(kl.bang, nc, bd, ts)] + [f(kl.bang, bd) for f in ve]
+	sql = gop.dien("SELECT " + ", ".join(f"{c[0]} AS `{c[1]}`" for c in cot) + f" FROM {gop.cho(kl.bang, ve)} {bd} WHERE "
 		+ " AND ".join(where) + _sap_xep(kl.bang, kl.thu_tu or list(kl.bang.thu_tu_mac_dinh), bd))
 	cot_ra = [(c[2], c[1], c[3]) for c in cot if c[2] is not None]
 	return sql, ts.gia_tri, cot_ra

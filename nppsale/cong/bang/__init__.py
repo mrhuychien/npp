@@ -14,4 +14,5 @@ def nap():
 	for m in pkgutil.iter_modules(__path__):
 		if not m.name.startswith("_"):
 			importlib.import_module(f"{__name__}.{m.name}")
+	importlib.import_module(f"{__name__}._luu_tru").gan()  # nhánh chứng từ cũ của các bảng đã khai (P8)
 	_DA_NAP = True

@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "invoice_id",
+  "order_line_id",
+  "product_id",
+  "unit_name",
+  "conversion_factor",
+  "quantity",
+  "unit_price",
+  "line_discount",
+  "discount_pct",
+  "gross_unit_price",
+  "line_total",
+  "vat_rate",
+  "is_exchange",
+  "sort_order",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "invoice_id",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Hoá đơn",
+   "options": "NPP LS Hoa Don",
+   "search_index": 1
+  },
+  {
+   "fieldname": "order_line_id",
+   "fieldtype": "Link",
+   "label": "Dòng đơn",
+   "options": "NPP LS Don Hang Dong"
+  },
+  {
+   "fieldname": "product_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Mặt hàng",
+   "options": "Item",
+   "search_index": 1
+  },
+  {
+   "fieldname": "unit_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Đơn vị"
+  },
+  {
+   "fieldname": "conversion_factor",
+   "fieldtype": "Float",
+   "label": "Hệ số quy đổi"
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Số lượng"
+  },
+  {
+   "fieldname": "unit_price",
+   "fieldtype": "Currency",
+   "label": "Đơn giá"
+  },
+  {
+   "fieldname": "line_discount",
+   "fieldtype": "Currency",
+   "label": "Giảm dòng"
+  },
+  {
+   "fieldname": "discount_pct",
+   "fieldtype": "Float",
+   "label": "% giảm dòng"
+  },
+  {
+   "fieldname": "gross_unit_price",
+   "fieldtype": "Currency",
+   "label": "Đơn giá trước giảm"
+  },
+  {
+   "fieldname": "line_total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Thành tiền"
+  },
+  {
+   "fieldname": "vat_rate",
+   "fieldtype": "Float",
+   "label": "Thuế suất (0..1)"
+  },
+  {
+   "fieldname": "is_exchange",
+   "fieldtype": "Check",
+   "label": "Hàng đổi"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Thứ tự dòng"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Ghi chú"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP Luu Tru",
+ "name": "NPP LS Hoa Don Dong",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "invoice_id,product_id",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "product_id"
+}

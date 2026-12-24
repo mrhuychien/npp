@@ -1,0 +1,143 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "entry_code",
+  "tim_kd",
+  "type",
+  "created_by",
+  "notes",
+  "created_at",
+  "supplier_id",
+  "status",
+  "posted_at",
+  "ref_order_ids",
+  "issue_reason",
+  "warehouse_zone",
+  "dest_warehouse_zone",
+  "phieu_tra_nhap_lai",
+  "la_dao_phieu_tra"
+ ],
+ "fields": [
+  {
+   "fieldname": "entry_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mã phiếu kho",
+   "search_index": 1
+  },
+  {
+   "fieldname": "tim_kd",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Khoá tìm (không dấu)"
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Loại phiếu",
+   "search_index": 1
+  },
+  {
+   "fieldname": "created_by",
+   "fieldtype": "Link",
+   "label": "Người tạo",
+   "options": "NPP Nhan Vien"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Ghi chú"
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "Tạo lúc"
+  },
+  {
+   "fieldname": "supplier_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Nhà cung cấp",
+   "options": "Supplier",
+   "search_index": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Trạng thái",
+   "search_index": 1
+  },
+  {
+   "fieldname": "posted_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Ghi sổ lúc",
+   "search_index": 1
+  },
+  {
+   "fieldname": "ref_order_ids",
+   "fieldtype": "JSON",
+   "label": "Đơn liên quan (id cũ)"
+  },
+  {
+   "fieldname": "issue_reason",
+   "fieldtype": "Data",
+   "label": "Lý do xuất lẻ"
+  },
+  {
+   "fieldname": "warehouse_zone",
+   "fieldtype": "Data",
+   "label": "Vùng kho"
+  },
+  {
+   "fieldname": "dest_warehouse_zone",
+   "fieldtype": "Data",
+   "label": "Vùng kho đích"
+  },
+  {
+   "fieldname": "phieu_tra_nhap_lai",
+   "fieldtype": "Link",
+   "label": "Nhập lại từ phiếu trả",
+   "options": "NPP LS Phieu Tra",
+   "search_index": 1
+  },
+  {
+   "fieldname": "la_dao_phieu_tra",
+   "fieldtype": "Check",
+   "label": "Phiếu đảo của phiếu trả"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP Luu Tru",
+ "name": "NPP LS Phieu Kho",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "entry_code,type,posted_at",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "entry_code"
+}

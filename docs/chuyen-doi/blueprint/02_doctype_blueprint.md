@@ -1971,9 +1971,9 @@ của lõi xoá rồi tạo lại mỗi lần DocType đổi: `frappe/database/s
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
 | hoa_don_ban | Hoá đơn bán | Link | Sales Invoice |  | ✓ | ✓ | `sales_invoice_id` (mig 124). idx — **không** duy nhất (như nppsale); method lập dòng khoá dòng HĐ bán (`SELECT … FOR UPDATE`) rồi mới tìm / tạo → hai lượt bấm không đẻ hai dòng (nppsale đẻ được — chú thích ở `sales-invoices/[id]/page.tsx:143`). Khoá `LOCKED_EINVOICE` dò theo cột này (§4.6.0) |
-| ~hoa_don_ban_ls | Hoá đơn bán (lưu trữ) | Link | NPP LS Hoa Don |  |  |  | **chưa dựng** (dấu `~`: công cụ sinh DocType bỏ dòng — DocType đích `NPP LS Hoa Don` thuộc P8, Link tới DocType chưa có thì lõi từ chối lưu DocType). Dựng cùng bảng lưu trữ: luôn điền ở dòng chuyển sang (HĐ bán cũ nằm ở lưu trữ). HĐ còn nợ ở ngày cắt có thêm tờ đầu kỳ **cùng mã HĐ cũ** (PoC 10) → điền cả `hoa_don_ban` để khoá Sửa / Huỷ tờ đầu kỳ thấy HĐĐT. Cổng trả `sales_invoice_id` = `hoa_don_ban` ∥ `hoa_don_ban_ls` (cột `uuid` ép về chữ — §6.1 `invoices`); tới lúc ấy cổng chỉ đọc `hoa_don_ban` |
+| hoa_don_ban_ls | Hoá đơn bán (lưu trữ) | Link | NPP LS Hoa Don |  |  |  | dựng ở P8. Luôn điền ở dòng chuyển sang (HĐ bán cũ nằm ở lưu trữ). HĐ còn nợ ở ngày cắt có thêm tờ đầu kỳ **cùng mã HĐ cũ** (PoC 10) → điền cả `hoa_don_ban` để khoá Sửa / Huỷ tờ đầu kỳ thấy HĐĐT. Cổng trả `sales_invoice_id` = `hoa_don_ban` ∥ `hoa_don_ban_ls` (cột `uuid` ép về chữ — §6.1 `invoices`); tới lúc ấy cổng chỉ đọc `hoa_don_ban` |
 | don_hang | Đơn hàng | Link | Sales Order |  |  | ✓ | `order_id` (mig 001). Vế lọc NVBH đi qua cột này (RLS 084). idx. Dòng mới luôn kèm HĐ bán (H1) — xoá đơn (`xoa_don`, `force=True`) an toàn nhờ đơn đã có HĐ bị chặn trước |
-| ~don_hang_ls | Đơn hàng (lưu trữ) | Link | NPP LS Don Hang |  |  |  | **chưa dựng** (như `~hoa_don_ban_ls` — DocType đích `NPP LS Don Hang` thuộc P8). Dựng cùng bảng lưu trữ: luôn điền ở dòng chuyển sang (mọi đơn trước ngày cắt nằm ở lưu trữ); cổng trả `order_id` = `don_hang` ∥ `don_hang_ls` (cột `uuid` ép về chữ — §6.1 `invoices`) |
+| don_hang_ls | Đơn hàng (lưu trữ) | Link | NPP LS Don Hang |  |  |  | dựng ở P8. Luôn điền ở dòng chuyển sang (mọi đơn trước ngày cắt nằm ở lưu trữ); cổng trả `order_id` = `don_hang` ∥ `don_hang_ls` (cột `uuid` ép về chữ — §6.1 `invoices`) |
 | so_hd_go_tay | Số HĐ gõ tay | Data |  |  | ✓ | ✓ | `invoice_number` (mig 001) — số người gõ ở màn Tạo HĐĐT (dòng Dựng từ snapshot: = số MISA — dưới); đồng bộ MISA không bao giờ ghi; khác `misa_inv_no` (so `chuan_so`) thì luồng kéo về **thêm** một dòng vào `misa_note` ("sổ ghi X, MISA cấp Y" — H17), không đổi trạng thái (số gõ tay ở nppsale là số nội bộ, nâng "lệch" sẽ báo động giả cả loạt). Sửa tay theo luật H24 (dưới) |
 | nguoi_mua | Người mua | Small Text |  | ✓ | ✓ |  | `customer_name` NOT NULL (mig 001); lúc lập = tên xuất HĐ của khách ∥ tên cửa hàng. **Small Text** [ĐX — bản trước ghi Data]: Data = varchar(140), tên xuất HĐ của nppsale là `text` không giới hạn, `AccountObjectName` của MISA cũng vậy ⇒ nhập / Dựng có thể nổ "Data too long"; `title_field` không giới hạn kiểu (`frappe/core/doctype/doctype/doctype.py:1554–1582`). Sau strip rỗng ⇒ validate từ chối `23502` (`null value in column "customer_name" of relation "invoices" violates not-null constraint` — nppsale nhận `''` vì cột chỉ NOT NULL [≠ nhỏ]) |
 | dia_chi_nguoi_mua | Địa chỉ người mua | Small Text |  |  |  |  | `customer_address` (mig 001) |
@@ -2455,6 +2455,11 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 
 ### 4.8.0 Nguyên tắc chung cho mọi `NPP LS *`
 
+> **Đổi khi dựng P8**: tên bản ghi đặt bằng `prompt` (= id cũ, cột `name` và mọi Link tới nó là `varchar(140)` như bảng thường), KHÔNG dùng `autoname = UUID`. Mọi đoạn dưới
+> về kiểu cột `uuid` / `ALTER … MODIFY uuid` / `CAST(… AS CHAR(36))` ở nhánh lưu trữ vì thế hết tác dụng (nối, UNION, COALESCE như bảng thường). `precision` để trống
+> (`decimal(21,9)`) cho mọi cột số — không làm tròn lặng lẽ, không phải đo trước.
+
+
 - **Là gì**: bản chép **chỉ đọc** chứng từ nppsale tạo **trước ngày cắt chuyển** (`NPP Cai Dat.ngay_cat_chuyen`), để báo cáo nhiều kỳ, "hàng
   khách đã lấy 12 tháng", lương tháng chứa ngày cắt, công nợ lùi về ngày cũ vẫn chạy (bàn bạc mục 8, câu 8 = H3). Không đụng sổ kho / sổ cái
   ERPNext. Nợ còn ở ngày cắt **cũng** là tờ đầu kỳ (Sales / Purchase Invoice `is_opening`, giữ mã HĐ cũ — PoC 10) + dòng `NPP Cong No` — báo
@@ -2512,22 +2517,23 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
   dòng thô (như chỉ mục mig 204).
 
 ### DocType: NPP LS Don Hang (npp_ls_don_hang)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `sales_orders.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: order_code · **Search Fields**: order_code,customer_id,sales_user_id,order_date · **Thay cho bảng nppsale**: `sales_orders` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `sales_orders.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: order_code · **Search Fields**: order_code,customer_id,sales_user_id,order_date · **Thay cho bảng nppsale**: `sales_orders` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| order_code | Mã đơn | Data |  |  | ✓ |  | `order_code` (mig 001); chỉ mục |
-| customer_id | Khách hàng | Link | Customer |  | ✓ | ✓ | `customer_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
-| sales_user_id | NV đứng tên | Link | NPP Nhan Vien |  | ✓ | ✓ | `sales_user_id` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu`; chỉ mục |
-| order_date | Ngày đặt | Date |  |  | ✓ | ✓ | `order_date` (mig 001); chỉ mục |
+| order_code | Mã đơn | Data |  |  | ✓ |  | `order_code` (mig 001); idx |
+| customer_id | Khách hàng | Link | Customer |  | ✓ | ✓ | `customer_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
+| sales_user_id | NV đứng tên | Link | NPP Nhan Vien |  | ✓ | ✓ | `sales_user_id` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu`; idx |
+| order_date | Ngày đặt | Date |  |  | ✓ | ✓ | `order_date` (mig 001); idx |
 | expected_delivery | Ngày giao dự kiến | Date |  |  |  |  | `expected_delivery` (mig 001) |
-| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 001); giá trị nppsale nguyên văn (draft / submitted / completed / cancelled; dữ liệu cũ có thể còn partially_invoiced / closed / confirmed…) — Data, không Select để không từ chối giá trị cũ; chỉ mục |
+| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 001); giá trị nppsale nguyên văn (draft / submitted / completed / cancelled; dữ liệu cũ có thể còn partially_invoiced / closed / confirmed…) — Data, không Select để không từ chối giá trị cũ; idx |
 | payment_terms | Điều khoản TT | Data |  |  |  |  | `payment_terms` (mig 001) |
-| subtotal | Tiền hàng | Currency | precision 2 |  |  |  | `subtotal` (mig 001); sau giảm đơn, trước thuế |
-| discount | Giảm giá (cột cũ) | Currency | precision 2 |  |  |  | `discount` (mig 001); cột cũ, không dùng từ khi giảm đơn = Σ dòng − subtotal |
-| vat | Thuế GTGT | Currency | precision 2 |  |  |  | `vat` (mig 001) |
-| total | Tổng tiền | Currency | precision 2 |  | ✓ |  | `total` (mig 001); chỉ số liệu HOẠT ĐỘNG — không cộng làm doanh thu (CLAUDE.md) |
+| subtotal | Tiền hàng | Currency |  |  |  |  | `subtotal` (mig 001); sau giảm đơn, trước thuế |
+| discount | Giảm giá (cột cũ) | Currency |  |  |  |  | `discount` (mig 001); cột cũ, không dùng từ khi giảm đơn = Σ dòng − subtotal |
+| discount_pct | % giảm cả đơn | Float |  |  |  |  | `discount_pct` (mig 268); 0 = NULL ở nppsale (gõ bằng tiền / không giảm) |
+| vat | Thuế GTGT | Currency |  |  |  |  | `vat` (mig 001) |
+| total | Tổng tiền | Currency |  |  | ✓ |  | `total` (mig 001); chỉ số liệu HOẠT ĐỘNG — không cộng làm doanh thu (CLAUDE.md) |
 | merged_into | Gộp vào đơn (di sản) | Link | NPP LS Don Hang |  |  |  | `merged_into` (mig 001); uuid cũ → Link uuid |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 001) |
 | approved_by | Người duyệt | Link | NPP Nhan Vien |  |  |  | `approved_by` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
@@ -2562,23 +2568,25 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Don Hang Dong (npp_ls_don_hang_dong)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `sales_order_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: order_id,product_id · **Thay cho bảng nppsale**: `sales_order_lines` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `sales_order_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: order_id,product_id · **Thay cho bảng nppsale**: `sales_order_lines` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| order_id | Đơn hàng | Link | NPP LS Don Hang |  |  | ✓ | `order_id` (mig 001); uuid cũ → Link uuid; chỉ mục |
-| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
+| order_id | Đơn hàng | Link | NPP LS Don Hang |  |  | ✓ | `order_id` (mig 001); uuid cũ → Link uuid; idx |
+| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | unit_name | Đơn vị | Data |  |  | ✓ |  | `unit_name` (mig 001) |
-| quantity | Số lượng | Float | precision 6 |  | ✓ |  | `quantity` (mig 001) |
-| unit_price | Đơn giá | Currency | precision 2 |  |  |  | `unit_price` (mig 001); đơn giá SAU giảm dòng (precision 2: dữ liệu đổi quy cách có 2 số lẻ, mig 181) |
-| line_discount | Giảm dòng | Currency | precision 2 |  |  |  | `line_discount` (mig 001); chỉ ghi nhớ — không trừ lần hai |
-| line_total | Thành tiền | Currency | precision 2 |  | ✓ |  | `line_total` (mig 001) |
+| quantity | Số lượng | Float |  |  | ✓ |  | `quantity` (mig 001) |
+| unit_price | Đơn giá | Currency |  |  |  |  | `unit_price` (mig 001); đơn giá SAU giảm dòng (precision 2: dữ liệu đổi quy cách có 2 số lẻ, mig 181) |
+| line_discount | Giảm dòng | Currency |  |  |  |  | `line_discount` (mig 001); chỉ ghi nhớ — không trừ lần hai |
+| discount_pct | % giảm dòng | Float |  |  |  |  | `discount_pct` (mig 268); 0 = NULL ở nppsale |
+| gross_unit_price | Đơn giá trước giảm | Currency |  |  |  |  | `gross_unit_price` (mig 268); 0 = NULL ở nppsale |
+| line_total | Thành tiền | Currency |  |  | ✓ |  | `line_total` (mig 001) |
 | batch_id | Lô (id cũ) | Data |  |  |  |  | `batch_id` (mig 001); uuid cũ, không có bản ghi đích ở sổ mới |
 | note | Ghi chú | Small Text |  |  |  |  | `note` (mig 029) |
-| conversion_factor | Hệ số quy đổi | Float | precision 6 |  |  |  | `conversion_factor` (mig 039) |
-| invoiced_qty | SL đã xuất | Float | precision 6 |  |  |  | `invoiced_qty` (mig 124); theo đơn vị dòng đơn (mig 179) |
-| vat_rate | Thuế suất (0..1) | Float | precision 4 |  |  |  | `vat_rate` (mig 183); NULL ở nppsale = theo mặt hàng → nhập 0 kèm `vat_rate_theo_sp` = 1 (Float bị ép NOT NULL) |
+| conversion_factor | Hệ số quy đổi | Float |  |  |  |  | `conversion_factor` (mig 039) |
+| invoiced_qty | SL đã xuất | Float |  |  |  |  | `invoiced_qty` (mig 124); theo đơn vị dòng đơn (mig 179) |
+| vat_rate | Thuế suất (0..1) | Float |  |  |  |  | `vat_rate` (mig 183); NULL ở nppsale = theo mặt hàng → nhập 0 kèm `vat_rate_theo_sp` = 1 (Float bị ép NOT NULL) |
 | vat_rate_theo_sp | Thuế suất theo mặt hàng | Check |  |  |  |  | thêm (không có ở nppsale): 1 khi `vat_rate` ở nppsale là NULL (§2.7) |
 
 #### Relationships
@@ -2594,27 +2602,28 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Hoa Don (npp_ls_hoa_don)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `sales_invoices.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: invoice_code · **Search Fields**: invoice_code,customer_id,sales_user_id,invoice_date · **Thay cho bảng nppsale**: `sales_invoices` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `sales_invoices.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: invoice_code · **Search Fields**: invoice_code,customer_id,sales_user_id,invoice_date · **Thay cho bảng nppsale**: `sales_invoices` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| invoice_code | Mã HĐ | Data |  |  | ✓ |  | `invoice_code` (mig 124); chỉ mục |
-| order_id | Đơn hàng | Link | NPP LS Don Hang |  |  | ✓ | `order_id` (mig 124); uuid cũ → Link uuid; chỉ mục |
-| customer_id | Khách hàng | Link | Customer |  | ✓ | ✓ | `customer_id` (mig 124); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
-| sales_user_id | NV đứng tên | Link | NPP Nhan Vien |  | ✓ | ✓ | `sales_user_id` (mig 124); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu`; chỉ mục |
-| invoice_date | Ngày HĐ | Date |  |  | ✓ | ✓ | `invoice_date` (mig 124); DATE giờ VN — mốc doanh thu; chỉ mục |
-| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 124); posted / cancelled — Data; chỉ mục |
-| subtotal | Tiền hàng | Currency | precision 2 |  |  |  | `subtotal` (mig 124) |
-| vat | Thuế GTGT | Currency | precision 2 |  |  |  | `vat` (mig 124) |
-| total | Tổng tiền | Currency | precision 2 |  | ✓ |  | `total` (mig 124); tiền HĐ (gồm VAT, sau giảm đơn, đã làm tròn) = nguồn doanh thu / công nợ |
+| invoice_code | Mã HĐ | Data |  |  | ✓ |  | `invoice_code` (mig 124); idx |
+| order_id | Đơn hàng | Link | NPP LS Don Hang |  |  | ✓ | `order_id` (mig 124); uuid cũ → Link uuid; idx |
+| customer_id | Khách hàng | Link | Customer |  | ✓ | ✓ | `customer_id` (mig 124); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
+| sales_user_id | NV đứng tên | Link | NPP Nhan Vien |  | ✓ | ✓ | `sales_user_id` (mig 124); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu`; idx |
+| invoice_date | Ngày HĐ | Date |  |  | ✓ | ✓ | `invoice_date` (mig 124); DATE giờ VN — mốc doanh thu; idx |
+| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 124); posted / cancelled — Data; idx |
+| subtotal | Tiền hàng | Currency |  |  |  |  | `subtotal` (mig 124) |
+| discount_pct | % giảm cả đơn | Float |  |  |  |  | `discount_pct` (mig 268); 0 = NULL ở nppsale (gõ bằng tiền / không giảm) |
+| vat | Thuế GTGT | Currency |  |  |  |  | `vat` (mig 124) |
+| total | Tổng tiền | Currency |  |  | ✓ |  | `total` (mig 124); tiền HĐ (gồm VAT, sau giảm đơn, đã làm tròn) = nguồn doanh thu / công nợ |
 | payment_terms | Điều khoản TT | Data |  |  |  |  | `payment_terms` (mig 124) |
-| due_date | Hạn nợ | Date |  |  |  |  | `due_date` (mig 124); chỉ mục |
-| stock_entry_id | Phiếu xuất kho | Link | NPP LS Phieu Kho |  |  |  | `stock_entry_id` (mig 124); uuid cũ → Link uuid; chỉ mục |
+| due_date | Hạn nợ | Date |  |  |  |  | `due_date` (mig 124); idx |
+| stock_entry_id | Phiếu xuất kho | Link | NPP LS Phieu Kho |  |  |  | `stock_entry_id` (mig 124); uuid cũ → Link uuid; idx |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 124) |
 | replaced_from | Lập lại từ HĐ | Link | NPP LS Hoa Don |  |  |  | `replaced_from` (mig 124); uuid cũ → Link uuid |
 | replaced_by | Thay bằng HĐ | Link | NPP LS Hoa Don |  |  |  | `replaced_by` (mig 124); uuid cũ → Link uuid |
-| posted_at | Ghi sổ lúc | Datetime |  |  | ✓ |  | `posted_at` (mig 124); chỉ mục |
+| posted_at | Ghi sổ lúc | Datetime |  |  | ✓ |  | `posted_at` (mig 124); idx |
 | posted_by | Người xuất / ghi sổ | Link | NPP Nhan Vien |  |  |  | `posted_by` (mig 124); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | cancelled_at | Huỷ lúc | Datetime |  |  |  |  | `cancelled_at` (mig 124) |
 | cancelled_by | Người huỷ | Link | NPP Nhan Vien |  |  |  | `cancelled_by` (mig 124); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
@@ -2639,21 +2648,23 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Hoa Don Dong (npp_ls_hoa_don_dong)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `sales_invoice_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: invoice_id,product_id · **Thay cho bảng nppsale**: `sales_invoice_lines` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `sales_invoice_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: invoice_id,product_id · **Thay cho bảng nppsale**: `sales_invoice_lines` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| invoice_id | Hoá đơn | Link | NPP LS Hoa Don |  |  | ✓ | `invoice_id` (mig 124); uuid cũ → Link uuid; chỉ mục |
+| invoice_id | Hoá đơn | Link | NPP LS Hoa Don |  |  | ✓ | `invoice_id` (mig 124); uuid cũ → Link uuid; idx |
 | order_line_id | Dòng đơn | Link | NPP LS Don Hang Dong |  |  |  | `order_line_id` (mig 124); uuid cũ → Link uuid |
-| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 124); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
+| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 124); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | unit_name | Đơn vị | Data |  |  | ✓ |  | `unit_name` (mig 124) |
-| conversion_factor | Hệ số quy đổi | Float | precision 6 |  |  |  | `conversion_factor` (mig 124); hệ số CHỤP trên dòng (ưu tiên khi quy đơn vị cơ sở) |
-| quantity | Số lượng | Float | precision 6 |  | ✓ |  | `quantity` (mig 124) |
-| unit_price | Đơn giá | Currency | precision 2 |  |  |  | `unit_price` (mig 124) |
-| line_discount | Giảm dòng | Currency | precision 2 |  |  |  | `line_discount` (mig 124) |
-| line_total | Thành tiền | Currency | precision 2 |  | ✓ |  | `line_total` (mig 124); = SL × đơn giá, KHÔNG làm tròn từng dòng (SL lẻ có ,5) |
-| vat_rate | Thuế suất (0..1) | Float | precision 4 |  |  |  | `vat_rate` (mig 124) |
+| conversion_factor | Hệ số quy đổi | Float |  |  |  |  | `conversion_factor` (mig 124); hệ số CHỤP trên dòng (ưu tiên khi quy đơn vị cơ sở) |
+| quantity | Số lượng | Float |  |  | ✓ |  | `quantity` (mig 124) |
+| unit_price | Đơn giá | Currency |  |  |  |  | `unit_price` (mig 124) |
+| line_discount | Giảm dòng | Currency |  |  |  |  | `line_discount` (mig 124) |
+| discount_pct | % giảm dòng | Float |  |  |  |  | `discount_pct` (mig 268); 0 = NULL ở nppsale |
+| gross_unit_price | Đơn giá trước giảm | Currency |  |  |  |  | `gross_unit_price` (mig 268); 0 = NULL ở nppsale |
+| line_total | Thành tiền | Currency |  |  | ✓ |  | `line_total` (mig 124); = SL × đơn giá, KHÔNG làm tròn từng dòng (SL lẻ có ,5) |
+| vat_rate | Thuế suất (0..1) | Float |  |  |  |  | `vat_rate` (mig 124) |
 | is_exchange | Hàng đổi | Check |  |  |  |  | `is_exchange` (mig 124); hàng đổi xuất đi 0 đ — báo cáo bỏ |
 | sort_order | Thứ tự dòng | Int |  |  |  |  | `sort_order` (mig 124) |
 | note | Ghi chú | Small Text |  |  |  |  | `note` (mig 124) |
@@ -2671,18 +2682,18 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Phieu Tra (npp_ls_phieu_tra)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `returns.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: return_code · **Search Fields**: return_code,customer_id,invoice_id,revenue_date · **Thay cho bảng nppsale**: `returns` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `returns.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: return_code · **Search Fields**: return_code,customer_id,invoice_id,revenue_date · **Thay cho bảng nppsale**: `returns` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| order_id | Đơn hàng | Link | NPP LS Don Hang |  |  | ✓ | `order_id` (mig 001); uuid cũ → Link uuid; chỉ mục |
-| customer_id | Khách hàng | Link | Customer |  | ✓ | ✓ | `customer_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
+| order_id | Đơn hàng | Link | NPP LS Don Hang |  |  | ✓ | `order_id` (mig 001); uuid cũ → Link uuid; idx |
+| customer_id | Khách hàng | Link | Customer |  | ✓ | ✓ | `customer_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | requested_by | Người lập | Link | NPP Nhan Vien |  |  |  | `requested_by` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | reason | Lý do | Small Text |  |  |  |  | `reason` (mig 001) |
-| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 001); draft / submitted (Chờ xử lý) / completed / cancelled — Data; chỉ mục |
+| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 001); draft / submitted (Chờ xử lý) / completed / cancelled — Data; idx |
 | approved_by | Người duyệt | Link | NPP Nhan Vien |  |  |  | `approved_by` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
-| credit_note_amount | Tiền ghi có | Currency | precision 2 |  | ✓ |  | `credit_note_amount` (mig 001); Σ dòng không phải hàng đổi; nguồn "hàng trả" của doanh số thuần |
+| credit_note_amount | Tiền ghi có | Currency |  |  | ✓ |  | `credit_note_amount` (mig 001); Σ dòng không phải hàng đổi; nguồn "hàng trả" của doanh số thuần |
 | photo_url | Ảnh (đường dẫn cũ) | Data |  |  |  |  | `photo_url` (mig 001); URL Storage Supabase — chết sau khi tắt Supabase; ảnh không chuyển |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 001) |
 | created_at | Tạo lúc | Datetime |  |  |  |  | `created_at` (mig 001) |
@@ -2693,13 +2704,13 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 | cancelled_at | Huỷ lúc | Datetime |  |  |  |  | `cancelled_at` (mig 119) |
 | applied_receipt_id | Phiếu thu cấn (kiểu cũ) | Link | NPP LS Phieu Thu |  |  |  | `applied_receipt_id` (mig 119); uuid cũ → Link uuid |
 | cancel_reason | Lý do huỷ | Small Text |  |  |  |  | `cancel_reason` (mig 120) |
-| invoice_id | Hoá đơn | Link | NPP LS Hoa Don |  |  | ✓ | `invoice_id` (mig 124); uuid cũ → Link uuid; chỉ mục |
+| invoice_id | Hoá đơn | Link | NPP LS Hoa Don |  |  | ✓ | `invoice_id` (mig 124); uuid cũ → Link uuid; idx |
 | credit_with_invoice | Tự sinh theo HĐ | Check |  |  |  |  | `credit_with_invoice` (mig 133) |
-| sales_user_id | NV đứng tên | Link | NPP Nhan Vien |  | ✓ | ✓ | `sales_user_id` (mig 160); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu`; chỉ mục |
-| return_date | Ngày phiếu trả | Date |  |  | ✓ | ✓ | `return_date` (mig 188); chỉ mục |
-| revenue_date | Ngày trừ doanh số | Date |  |  | ✓ | ✓ | `revenue_date` (mig 192); luật một ngày cho doanh số và công nợ (mig 192); chỉ mục |
+| sales_user_id | NV đứng tên | Link | NPP Nhan Vien |  | ✓ | ✓ | `sales_user_id` (mig 160); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu`; idx |
+| return_date | Ngày phiếu trả | Date |  |  | ✓ | ✓ | `return_date` (mig 188); idx |
+| revenue_date | Ngày trừ doanh số | Date |  |  | ✓ | ✓ | `revenue_date` (mig 192); luật một ngày cho doanh số và công nợ (mig 192); idx |
 | return_seq | Số thứ tự | Int |  |  |  |  | `return_seq` (mig 193) |
-| return_code | Mã phiếu trả | Data |  |  | ✓ |  | `return_code` (mig 193); chỉ mục |
+| return_code | Mã phiếu trả | Data |  |  | ✓ |  | `return_code` (mig 193); idx |
 | updated_at | Sửa lần cuối lúc | Datetime |  |  |  |  | `updated_at` (mig 220) |
 
 #### Relationships
@@ -2715,20 +2726,20 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Phieu Tra Dong (npp_ls_phieu_tra_dong)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `return_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: return_id,product_id · **Thay cho bảng nppsale**: `return_lines` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `return_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: return_id,product_id · **Thay cho bảng nppsale**: `return_lines` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| return_id | Phiếu trả | Link | NPP LS Phieu Tra |  |  | ✓ | `return_id` (mig 001); uuid cũ → Link uuid; chỉ mục |
-| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
+| return_id | Phiếu trả | Link | NPP LS Phieu Tra |  |  | ✓ | `return_id` (mig 001); uuid cũ → Link uuid; idx |
+| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | unit_name | Đơn vị | Data |  |  | ✓ |  | `unit_name` (mig 001) |
-| quantity | Số lượng | Float | precision 6 |  | ✓ |  | `quantity` (mig 001) |
-| unit_price | Đơn giá | Currency | precision 2 |  |  |  | `unit_price` (mig 001); precision 2 |
-| line_total | Thành tiền | Currency | precision 2 |  | ✓ |  | `line_total` (mig 001) |
+| quantity | Số lượng | Float |  |  | ✓ |  | `quantity` (mig 001) |
+| unit_price | Đơn giá | Currency |  |  |  |  | `unit_price` (mig 001); precision 2 |
+| line_total | Thành tiền | Currency |  |  | ✓ |  | `line_total` (mig 001) |
 | note | Ghi chú | Small Text |  |  |  |  | `note` (mig 029) |
 | is_exchange | Hàng đổi | Check |  |  |  |  | `is_exchange` (mig 035) |
-| vat_rate | Thuế suất (0..1) | Float | precision 4 |  |  |  | `vat_rate` (mig 069) |
+| vat_rate | Thuế suất (0..1) | Float |  |  |  |  | `vat_rate` (mig 069) |
 | reason | Lý do | Small Text |  |  |  |  | `reason` (mig 159) |
 
 #### Relationships
@@ -2744,23 +2755,23 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Cong No (npp_ls_cong_no)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `receivables.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: customer_id · **Search Fields**: customer_id,invoice_id,sales_user_id · **Thay cho bảng nppsale**: `receivables` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `receivables.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: customer_id · **Search Fields**: customer_id,invoice_id,sales_user_id · **Thay cho bảng nppsale**: `receivables` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| order_id | Đơn hàng | Link | NPP LS Don Hang |  |  | ✓ | `order_id` (mig 001); uuid cũ → Link uuid; chỉ mục |
-| customer_id | Khách hàng | Link | Customer |  | ✓ | ✓ | `customer_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
-| sales_user_id | NV đứng tên | Link | NPP Nhan Vien |  | ✓ | ✓ | `sales_user_id` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu`; chỉ mục |
-| amount | Số nợ (âm = dư có) | Currency | precision 2 |  | ✓ |  | `amount` (mig 001); CÓ THỂ ÂM (mig 186) — không kẹp 0 khi cộng |
-| paid | Đã thu | Currency | precision 2 |  |  |  | `paid` (mig 001) |
-| due_date | Hạn nợ | Date |  |  |  |  | `due_date` (mig 001); chỉ mục |
-| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 001); open / partial / paid / overdue — Data; chỉ mục |
+| order_id | Đơn hàng | Link | NPP LS Don Hang |  |  | ✓ | `order_id` (mig 001); uuid cũ → Link uuid; idx |
+| customer_id | Khách hàng | Link | Customer |  | ✓ | ✓ | `customer_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
+| sales_user_id | NV đứng tên | Link | NPP Nhan Vien |  | ✓ | ✓ | `sales_user_id` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu`; idx |
+| amount | Số nợ (âm = dư có) | Currency |  |  | ✓ |  | `amount` (mig 001); CÓ THỂ ÂM (mig 186) — không kẹp 0 khi cộng |
+| paid | Đã thu | Currency |  |  |  |  | `paid` (mig 001) |
+| due_date | Hạn nợ | Date |  |  |  |  | `due_date` (mig 001); idx |
+| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 001); open / partial / paid / overdue — Data; idx |
 | created_at | Tạo lúc | Datetime |  |  |  |  | `created_at` (mig 001) |
 | opening_balance | Nợ đầu kỳ | Check |  |  |  |  | `opening_balance` (mig 102) |
 | note | Ghi chú | Small Text |  |  |  |  | `note` (mig 102) |
-| invoice_id | Hoá đơn | Link | NPP LS Hoa Don |  |  | ✓ | `invoice_id` (mig 124); uuid cũ → Link uuid; chỉ mục |
-| return_id | Phiếu trả | Link | NPP LS Phieu Tra |  |  | ✓ | `return_id` (mig 191); uuid cũ → Link uuid; chỉ mục |
+| invoice_id | Hoá đơn | Link | NPP LS Hoa Don |  |  | ✓ | `invoice_id` (mig 124); uuid cũ → Link uuid; idx |
+| return_id | Phiếu trả | Link | NPP LS Phieu Tra |  |  | ✓ | `return_id` (mig 191); uuid cũ → Link uuid; idx |
 | ve_npp_luc | Về NPP lúc | Datetime |  |  |  |  | `ve_npp_luc` (mig 223) |
 | giao_tu_nv | Giao từ NV | Link | NPP Nhan Vien |  |  |  | `giao_tu_nv` (mig 246); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 
@@ -2777,16 +2788,16 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Khoan Thu (npp_ls_khoan_thu)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `payments.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: receivable_id · **Search Fields**: receivable_id,collected_by,collected_at · **Thay cho bảng nppsale**: `payments` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `payments.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: receivable_id · **Search Fields**: receivable_id,collected_by,collected_at · **Thay cho bảng nppsale**: `payments` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| receivable_id | Khoản nợ | Link | NPP LS Cong No |  |  |  | `receivable_id` (mig 001); uuid cũ → Link uuid; chỉ mục |
+| receivable_id | Khoản nợ | Link | NPP LS Cong No |  |  |  | `receivable_id` (mig 001); uuid cũ → Link uuid; idx |
 | collected_by | Người thu | Link | NPP Nhan Vien |  |  | ✓ | `collected_by` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
-| amount | Số tiền | Currency | precision 2 |  | ✓ |  | `amount` (mig 001) |
+| amount | Số tiền | Currency |  |  | ✓ |  | `amount` (mig 001) |
 | method | Hình thức | Data |  |  |  |  | `method` (mig 001); cash / transfer / ewallet / return_credit / credit_applied — Data |
-| collected_at | Thu lúc | Datetime |  |  | ✓ |  | `collected_at` (mig 001); chỉ mục |
+| collected_at | Thu lúc | Datetime |  |  | ✓ |  | `collected_at` (mig 001); idx |
 | verified_by | Người xác nhận | Link | NPP Nhan Vien |  |  |  | `verified_by` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | verified_at | Xác nhận lúc | Datetime |  |  |  |  | `verified_at` (mig 001) |
 
@@ -2803,20 +2814,20 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Phieu Thu (npp_ls_phieu_thu)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `cash_receipts.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: receipt_code · **Search Fields**: receipt_code,receipt_date,collected_by · **Thay cho bảng nppsale**: `cash_receipts` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `cash_receipts.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: receipt_code · **Search Fields**: receipt_code,receipt_date,collected_by · **Thay cho bảng nppsale**: `cash_receipts` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| receipt_code | Mã phiếu | Data |  |  | ✓ |  | `receipt_code` (mig 020); chỉ mục |
-| receipt_date | Ngày thu | Date |  |  | ✓ | ✓ | `receipt_date` (mig 020); chỉ mục |
+| receipt_code | Mã phiếu | Data |  |  | ✓ |  | `receipt_code` (mig 020); idx |
+| receipt_date | Ngày thu | Date |  |  | ✓ | ✓ | `receipt_date` (mig 020); idx |
 | source_type | Nguồn | Data |  |  |  |  | `source_type` (mig 020); delivery_settle / manual / standalone; source_id trỏ chuyến giao cũ → Data |
 | source_id | Mã nguồn (id cũ) | Data |  |  |  |  | `source_id` (mig 020); uuid cũ, không có bản ghi đích ở sổ mới |
 | collected_by | Người thu | Link | NPP Nhan Vien |  |  | ✓ | `collected_by` (mig 020); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
-| submitted_amount | Tiền nộp | Currency | precision 2 |  |  |  | `submitted_amount` (mig 020) |
-| expected_amount | Tiền phải thu | Currency | precision 2 |  |  |  | `expected_amount` (mig 020) |
+| submitted_amount | Tiền nộp | Currency |  |  |  |  | `submitted_amount` (mig 020) |
+| expected_amount | Tiền phải thu | Currency |  |  |  |  | `expected_amount` (mig 020) |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 020) |
-| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 020); pending / received / voided — Data; chỉ mục |
+| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 020); pending / received / voided — Data; idx |
 | received_by | Người nhận | Link | NPP Nhan Vien |  |  |  | `received_by` (mig 020); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | received_at | Nhận lúc | Datetime |  |  |  |  | `received_at` (mig 020) |
 | created_by | Người lập | Link | NPP Nhan Vien |  |  |  | `created_by` (mig 020); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
@@ -2839,20 +2850,20 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Phieu Thu Dong (npp_ls_phieu_thu_dong)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `cash_receipt_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: receipt_id · **Search Fields**: receipt_id,invoice_id,receivable_id · **Thay cho bảng nppsale**: `cash_receipt_lines` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `cash_receipt_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: receipt_id · **Search Fields**: receipt_id,invoice_id,receivable_id · **Thay cho bảng nppsale**: `cash_receipt_lines` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| receipt_id | Phiếu thu | Link | NPP LS Phieu Thu |  |  | ✓ | `receipt_id` (mig 020); uuid cũ → Link uuid; chỉ mục |
-| order_id | Đơn hàng | Link | NPP LS Don Hang |  |  | ✓ | `order_id` (mig 020); uuid cũ → Link uuid; chỉ mục |
-| receivable_id | Khoản nợ | Link | NPP LS Cong No |  |  |  | `receivable_id` (mig 020); uuid cũ → Link uuid; chỉ mục |
+| receipt_id | Phiếu thu | Link | NPP LS Phieu Thu |  |  | ✓ | `receipt_id` (mig 020); uuid cũ → Link uuid; idx |
+| order_id | Đơn hàng | Link | NPP LS Don Hang |  |  | ✓ | `order_id` (mig 020); uuid cũ → Link uuid; idx |
+| receivable_id | Khoản nợ | Link | NPP LS Cong No |  |  |  | `receivable_id` (mig 020); uuid cũ → Link uuid; idx |
 | payment_id | Khoản thu | Link | NPP LS Khoan Thu |  |  |  | `payment_id` (mig 020); uuid cũ → Link uuid |
-| amount | Số tiền | Currency | precision 2 |  | ✓ |  | `amount` (mig 020) |
+| amount | Số tiền | Currency |  |  | ✓ |  | `amount` (mig 020) |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 020) |
 | kind | Loại dòng | Data |  |  |  |  | `kind` (mig 119); payment / return_credit / credit_applied — Data |
-| return_id | Phiếu trả | Link | NPP LS Phieu Tra |  |  | ✓ | `return_id` (mig 119); uuid cũ → Link uuid; chỉ mục |
-| invoice_id | Hoá đơn | Link | NPP LS Hoa Don |  |  | ✓ | `invoice_id` (mig 124); uuid cũ → Link uuid; chỉ mục |
+| return_id | Phiếu trả | Link | NPP LS Phieu Tra |  |  | ✓ | `return_id` (mig 119); uuid cũ → Link uuid; idx |
+| invoice_id | Hoá đơn | Link | NPP LS Hoa Don |  |  | ✓ | `invoice_id` (mig 124); uuid cũ → Link uuid; idx |
 
 #### Relationships
 - Links to: NPP LS Phieu Thu (`receipt_id`); NPP LS Don Hang (`order_id`); NPP LS Cong No (`receivable_id`); NPP LS Khoan Thu (`payment_id`); NPP LS Phieu Tra (`return_id`); NPP LS Hoa Don (`invoice_id`)
@@ -2867,32 +2878,32 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Phieu Nhap (npp_ls_phieu_nhap)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `purchase_invoices.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: receipt_code · **Search Fields**: receipt_code,supplier_id,invoice_number,invoice_date · **Thay cho bảng nppsale**: `purchase_invoices` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `purchase_invoices.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: receipt_code · **Search Fields**: receipt_code,supplier_id,invoice_number,invoice_date · **Thay cho bảng nppsale**: `purchase_invoices` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
 | po_id | Đơn mua (id cũ, di sản) | Data |  |  |  |  | `po_id` (mig 012); uuid cũ, không có bản ghi đích ở sổ mới |
-| supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 012); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
+| supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 012); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | invoice_number | Số HĐ của NCC | Data |  |  | ✓ |  | `invoice_number` (mig 012) |
-| invoice_date | Ngày nhập | Date |  |  | ✓ | ✓ | `invoice_date` (mig 012); chỉ mục |
-| subtotal | Tiền hàng | Currency | precision 2 |  |  |  | `subtotal` (mig 012) |
-| vat | Thuế GTGT | Currency | precision 2 |  |  |  | `vat` (mig 012) |
-| total | Tổng tiền | Currency | precision 2 |  | ✓ |  | `total` (mig 012) |
-| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 012); draft / completed / cancelled (cũ: confirmed / paid) — Data; chỉ mục |
-| payable_id | Dòng nợ NCC | Link | NPP LS Cong No NCC |  |  |  | `payable_id` (mig 012); uuid cũ → Link uuid; chỉ mục |
+| invoice_date | Ngày nhập | Date |  |  | ✓ | ✓ | `invoice_date` (mig 012); idx |
+| subtotal | Tiền hàng | Currency |  |  |  |  | `subtotal` (mig 012) |
+| vat | Thuế GTGT | Currency |  |  |  |  | `vat` (mig 012) |
+| total | Tổng tiền | Currency |  |  | ✓ |  | `total` (mig 012) |
+| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 012); draft / completed / cancelled (cũ: confirmed / paid) — Data; idx |
+| payable_id | Dòng nợ NCC | Link | NPP LS Cong No NCC |  |  |  | `payable_id` (mig 012); uuid cũ → Link uuid; idx |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 012) |
 | created_at | Tạo lúc | Datetime |  |  |  |  | `created_at` (mig 012) |
 | created_by | Người tạo | Link | NPP Nhan Vien |  |  |  | `created_by` (mig 065); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | completed_at | Hoàn thành lúc | Datetime |  |  |  |  | `completed_at` (mig 065) |
-| stock_entry_id | Phiếu nhập kho | Link | NPP LS Phieu Kho |  |  |  | `stock_entry_id` (mig 065); uuid cũ → Link uuid; chỉ mục |
-| receipt_code | Mã phiếu nhập | Data |  |  | ✓ |  | `receipt_code` (mig 142); chỉ mục |
-| discount | Giảm đầu phiếu | Currency | precision 2 |  |  |  | `discount` (mig 142); giảm đầu phiếu, trừ SAU thuế, không vào giá vốn (mig 145) |
+| stock_entry_id | Phiếu nhập kho | Link | NPP LS Phieu Kho |  |  |  | `stock_entry_id` (mig 065); uuid cũ → Link uuid; idx |
+| receipt_code | Mã phiếu nhập | Data |  |  | ✓ |  | `receipt_code` (mig 142); idx |
+| discount | Giảm đầu phiếu | Currency |  |  |  |  | `discount` (mig 142); giảm đầu phiếu, trừ SAU thuế, không vào giá vốn (mig 145) |
 | warehouse_zone | Vùng kho | Data |  |  |  |  | `warehouse_zone` (mig 142) |
 | cancelled_at | Huỷ lúc | Datetime |  |  |  |  | `cancelled_at` (mig 142) |
 | cancelled_by | Người huỷ | Link | NPP Nhan Vien |  |  |  | `cancelled_by` (mig 142); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | cancel_reason | Lý do huỷ | Small Text |  |  |  |  | `cancel_reason` (mig 142) |
-| vat_override | Thuế gõ tay | Currency | precision 2 |  |  |  | `vat_override` (mig 145); NULL = không gõ tay → nhập 0 kèm `co_vat_override` = 0 |
+| vat_override | Thuế gõ tay | Currency |  |  |  |  | `vat_override` (mig 145); NULL = không gõ tay → nhập 0 kèm `co_vat_override` = 0 |
 | co_vat_override | Có thuế gõ tay | Check |  |  |  |  | thêm (không có ở nppsale): 1 khi `vat_override` ở nppsale có giá trị (kể cả 0) |
 
 #### Relationships
@@ -2908,22 +2919,22 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Phieu Nhap Dong (npp_ls_phieu_nhap_dong)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `purchase_invoice_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: invoice_id,product_id · **Thay cho bảng nppsale**: `purchase_invoice_lines` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `purchase_invoice_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: invoice_id,product_id · **Thay cho bảng nppsale**: `purchase_invoice_lines` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| invoice_id | Phiếu nhập | Link | NPP LS Phieu Nhap |  |  | ✓ | `invoice_id` (mig 065); uuid cũ → Link uuid; chỉ mục |
-| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 065); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
+| invoice_id | Phiếu nhập | Link | NPP LS Phieu Nhap |  |  | ✓ | `invoice_id` (mig 065); uuid cũ → Link uuid; idx |
+| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 065); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | unit_name | Đơn vị | Data |  |  | ✓ |  | `unit_name` (mig 065) |
-| quantity | Số lượng | Float | precision 6 |  | ✓ |  | `quantity` (mig 065) |
-| unit_price | Đơn giá | Currency | precision 2 |  |  |  | `unit_price` (mig 065) |
-| vat_rate | Thuế suất (0..1) | Float | precision 4 |  |  |  | `vat_rate` (mig 065) |
-| conversion_factor | Hệ số quy đổi | Float | precision 6 |  |  |  | `conversion_factor` (mig 065) |
-| line_total | Thành tiền | Currency | precision 2 |  | ✓ |  | `line_total` (mig 065); = SL × giá − giảm dòng (giảm TRỪ THẬT) |
+| quantity | Số lượng | Float |  |  | ✓ |  | `quantity` (mig 065) |
+| unit_price | Đơn giá | Currency |  |  |  |  | `unit_price` (mig 065) |
+| vat_rate | Thuế suất (0..1) | Float |  |  |  |  | `vat_rate` (mig 065) |
+| conversion_factor | Hệ số quy đổi | Float |  |  |  |  | `conversion_factor` (mig 065) |
+| line_total | Thành tiền | Currency |  |  | ✓ |  | `line_total` (mig 065); = SL × giá − giảm dòng (giảm TRỪ THẬT) |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 065) |
 | created_at | Tạo lúc | Datetime |  |  |  |  | `created_at` (mig 065) |
-| line_discount | Giảm dòng | Currency | precision 2 |  |  |  | `line_discount` (mig 142) |
+| line_discount | Giảm dòng | Currency |  |  |  |  | `line_discount` (mig 142) |
 | sort_order | Thứ tự dòng | Int |  |  |  |  | `sort_order` (mig 142) |
 
 #### Relationships
@@ -2939,30 +2950,30 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Tra NCC (npp_ls_tra_ncc)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `supplier_returns.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: return_code · **Search Fields**: return_code,supplier_id,return_date · **Thay cho bảng nppsale**: `supplier_returns` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `supplier_returns.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: return_code · **Search Fields**: return_code,supplier_id,return_date · **Thay cho bảng nppsale**: `supplier_returns` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 068); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
-| return_code | Mã phiếu trả | Data |  |  | ✓ |  | `return_code` (mig 068); chỉ mục |
-| return_date | Ngày trả NCC | Date |  |  | ✓ | ✓ | `return_date` (mig 068); chỉ mục |
+| supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 068); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
+| return_code | Mã phiếu trả | Data |  |  | ✓ |  | `return_code` (mig 068); idx |
+| return_date | Ngày trả NCC | Date |  |  | ✓ | ✓ | `return_date` (mig 068); idx |
 | reason | Lý do | Small Text |  |  |  |  | `reason` (mig 068) |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 068) |
-| subtotal | Tiền hàng | Currency | precision 2 |  |  |  | `subtotal` (mig 068) |
-| vat | Thuế GTGT | Currency | precision 2 |  |  |  | `vat` (mig 068) |
-| total | Tổng tiền | Currency | precision 2 |  | ✓ |  | `total` (mig 068) |
-| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 068); draft / completed / cancelled — Data; chỉ mục |
+| subtotal | Tiền hàng | Currency |  |  |  |  | `subtotal` (mig 068) |
+| vat | Thuế GTGT | Currency |  |  |  |  | `vat` (mig 068) |
+| total | Tổng tiền | Currency |  |  | ✓ |  | `total` (mig 068) |
+| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 068); draft / completed / cancelled — Data; idx |
 | warehouse_zone | Vùng kho | Data |  |  |  |  | `warehouse_zone` (mig 068) |
-| stock_entry_id | Phiếu xuất trả | Link | NPP LS Phieu Kho |  |  |  | `stock_entry_id` (mig 068); uuid cũ → Link uuid; chỉ mục |
+| stock_entry_id | Phiếu xuất trả | Link | NPP LS Phieu Kho |  |  |  | `stock_entry_id` (mig 068); uuid cũ → Link uuid; idx |
 | payable_credit_id | Dòng nợ NCC âm | Link | NPP LS Cong No NCC |  |  |  | `payable_credit_id` (mig 068); uuid cũ → Link uuid |
 | completed_at | Hoàn thành lúc | Datetime |  |  |  |  | `completed_at` (mig 068) |
 | completed_by | Người hoàn thành | Link | NPP Nhan Vien |  |  |  | `completed_by` (mig 068); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | created_by | Người tạo | Link | NPP Nhan Vien |  |  |  | `created_by` (mig 068); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | created_at | Tạo lúc | Datetime |  |  |  |  | `created_at` (mig 068) |
 | cancel_reason | Lý do huỷ | Small Text |  |  |  |  | `cancel_reason` (mig 143) |
-| discount | Giảm đầu phiếu | Currency | precision 2 |  |  |  | `discount` (mig 146) |
-| vat_override | Thuế gõ tay | Currency | precision 2 |  |  |  | `vat_override` (mig 146); NULL = không gõ tay → nhập 0 kèm `co_vat_override` = 0 |
+| discount | Giảm đầu phiếu | Currency |  |  |  |  | `discount` (mig 146) |
+| vat_override | Thuế gõ tay | Currency |  |  |  |  | `vat_override` (mig 146); NULL = không gõ tay → nhập 0 kèm `co_vat_override` = 0 |
 | return_seq | Số thứ tự | Int |  |  |  |  | `return_seq` (mig 240) |
 | return_code_cu | Mã cũ (trước mig 240) | Data |  |  |  |  | `return_code_cu` (mig 240) |
 | co_vat_override | Có thuế gõ tay | Check |  |  |  |  | thêm (không có ở nppsale): 1 khi `vat_override` ở nppsale có giá trị (kể cả 0) |
@@ -2980,22 +2991,22 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Tra NCC Dong (npp_ls_tra_ncc_dong)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `supplier_return_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: return_id,product_id · **Thay cho bảng nppsale**: `supplier_return_lines` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `supplier_return_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: return_id,product_id · **Thay cho bảng nppsale**: `supplier_return_lines` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| return_id | Phiếu trả NCC | Link | NPP LS Tra NCC |  |  | ✓ | `return_id` (mig 068); uuid cũ → Link uuid; chỉ mục |
-| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 068); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
+| return_id | Phiếu trả NCC | Link | NPP LS Tra NCC |  |  | ✓ | `return_id` (mig 068); uuid cũ → Link uuid; idx |
+| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 068); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | unit_name | Đơn vị | Data |  |  | ✓ |  | `unit_name` (mig 068) |
-| quantity | Số lượng | Float | precision 6 |  | ✓ |  | `quantity` (mig 068) |
-| unit_price | Đơn giá | Currency | precision 2 |  |  |  | `unit_price` (mig 068) |
-| vat_rate | Thuế suất (0..1) | Float | precision 4 |  |  |  | `vat_rate` (mig 068) |
-| conversion_factor | Hệ số quy đổi | Float | precision 6 |  |  |  | `conversion_factor` (mig 068) |
-| line_total | Thành tiền | Currency | precision 2 |  | ✓ |  | `line_total` (mig 068) |
+| quantity | Số lượng | Float |  |  | ✓ |  | `quantity` (mig 068) |
+| unit_price | Đơn giá | Currency |  |  |  |  | `unit_price` (mig 068) |
+| vat_rate | Thuế suất (0..1) | Float |  |  |  |  | `vat_rate` (mig 068) |
+| conversion_factor | Hệ số quy đổi | Float |  |  |  |  | `conversion_factor` (mig 068) |
+| line_total | Thành tiền | Currency |  |  | ✓ |  | `line_total` (mig 068) |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 068) |
 | created_at | Tạo lúc | Datetime |  |  |  |  | `created_at` (mig 068) |
-| line_discount | Giảm dòng | Currency | precision 2 |  |  |  | `line_discount` (mig 146) |
+| line_discount | Giảm dòng | Currency |  |  |  |  | `line_discount` (mig 146) |
 | sort_order | Thứ tự dòng | Int |  |  |  |  | `sort_order` (mig 146) |
 
 #### Relationships
@@ -3011,18 +3022,18 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Cong No NCC (npp_ls_cong_no_ncc)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `payables.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: invoice_number · **Search Fields**: supplier_id,invoice_number · **Thay cho bảng nppsale**: `payables` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `payables.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: invoice_number · **Search Fields**: supplier_id,invoice_number · **Thay cho bảng nppsale**: `payables` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 010); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
-| stock_entry_id | Phiếu kho (luồng cũ) | Link | NPP LS Phieu Kho |  |  |  | `stock_entry_id` (mig 010); uuid cũ → Link uuid; chỉ mục |
+| supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 010); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
+| stock_entry_id | Phiếu kho (luồng cũ) | Link | NPP LS Phieu Kho |  |  |  | `stock_entry_id` (mig 010); uuid cũ → Link uuid; idx |
 | invoice_number | Số HĐ của NCC | Data |  |  | ✓ |  | `invoice_number` (mig 010) |
-| amount | Số nợ NCC (âm = trả NCC) | Currency | precision 2 |  | ✓ |  | `amount` (mig 010); ÂM với trả NCC; 0 với dòng trả trước |
-| paid | Đã trả | Currency | precision 2 |  |  |  | `paid` (mig 010) |
-| due_date | Hạn nợ | Date |  |  |  |  | `due_date` (mig 010); chỉ mục |
-| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 010); chỉ mục |
+| amount | Số nợ NCC (âm = trả NCC) | Currency |  |  | ✓ |  | `amount` (mig 010); ÂM với trả NCC; 0 với dòng trả trước |
+| paid | Đã trả | Currency |  |  |  |  | `paid` (mig 010) |
+| due_date | Hạn nợ | Date |  |  |  |  | `due_date` (mig 010); idx |
+| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 010); idx |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 010) |
 | created_at | Tạo lúc | Datetime |  |  |  |  | `created_at` (mig 010) |
 | opening_balance | Nợ đầu kỳ | Check |  |  |  |  | `opening_balance` (mig 102) |
@@ -3040,16 +3051,16 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Khoan Chi NCC (npp_ls_khoan_chi_ncc)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `payable_payments.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: payable_id · **Search Fields**: payable_id,supplier_payment_id,paid_at · **Thay cho bảng nppsale**: `payable_payments` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `payable_payments.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: payable_id · **Search Fields**: payable_id,supplier_payment_id,paid_at · **Thay cho bảng nppsale**: `payable_payments` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| payable_id | Dòng nợ NCC | Link | NPP LS Cong No NCC |  |  |  | `payable_id` (mig 010); uuid cũ → Link uuid; chỉ mục |
-| amount | Số tiền chi | Currency | precision 2 |  | ✓ |  | `amount` (mig 010) |
+| payable_id | Dòng nợ NCC | Link | NPP LS Cong No NCC |  |  |  | `payable_id` (mig 010); uuid cũ → Link uuid; idx |
+| amount | Số tiền chi | Currency |  |  | ✓ |  | `amount` (mig 010) |
 | method | Hình thức | Data |  |  |  |  | `method` (mig 010) |
 | paid_by | Người chi | Link | NPP Nhan Vien |  |  |  | `paid_by` (mig 010); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
-| paid_at | Chi lúc | Datetime |  |  | ✓ |  | `paid_at` (mig 010); chỉ mục |
+| paid_at | Chi lúc | Datetime |  |  | ✓ |  | `paid_at` (mig 010); idx |
 | verified_by | Người xác nhận | Link | NPP Nhan Vien |  |  |  | `verified_by` (mig 010); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | verified_at | Xác nhận lúc | Datetime |  |  |  |  | `verified_at` (mig 010) |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 010) |
@@ -3068,20 +3079,20 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Phieu Chi NCC (npp_ls_phieu_chi_ncc)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `supplier_payments.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: code · **Search Fields**: code,supplier_id,paid_date · **Thay cho bảng nppsale**: `supplier_payments` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `supplier_payments.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: code · **Search Fields**: code,supplier_id,paid_date · **Thay cho bảng nppsale**: `supplier_payments` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
 | seq | Số thứ tự | Int |  |  |  |  | `seq` (mig 242) |
-| code | Mã phiếu chi | Data |  |  | ✓ |  | `code` (mig 242); chỉ mục |
-| supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 242); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
-| paid_date | Ngày chi | Date |  |  | ✓ | ✓ | `paid_date` (mig 242); chỉ mục |
-| amount | Số tiền chi | Currency | precision 2 |  | ✓ |  | `amount` (mig 242) |
+| code | Mã phiếu chi | Data |  |  | ✓ |  | `code` (mig 242); idx |
+| supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 242); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
+| paid_date | Ngày chi | Date |  |  | ✓ | ✓ | `paid_date` (mig 242); idx |
+| amount | Số tiền chi | Currency |  |  | ✓ |  | `amount` (mig 242) |
 | method | Hình thức | Data |  |  |  |  | `method` (mig 242) |
 | reference_code | Số tham chiếu | Data |  |  |  |  | `reference_code` (mig 242) |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 242) |
-| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 242); chỉ mục |
+| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 242); idx |
 | prepay_payable_id | Dòng trả trước | Link | NPP LS Cong No NCC |  |  |  | `prepay_payable_id` (mig 242); uuid cũ → Link uuid |
 | created_by | Người tạo | Link | NPP Nhan Vien |  |  |  | `created_by` (mig 242); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | created_at | Tạo lúc | Datetime |  |  |  |  | `created_at` (mig 242) |
@@ -3102,24 +3113,24 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Phieu Kho (npp_ls_phieu_kho)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `stock_entries.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: entry_code · **Search Fields**: entry_code,type,posted_at · **Thay cho bảng nppsale**: `stock_entries` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `stock_entries.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: entry_code · **Search Fields**: entry_code,type,posted_at · **Thay cho bảng nppsale**: `stock_entries` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| entry_code | Mã phiếu kho | Data |  |  | ✓ |  | `entry_code` (mig 001); chỉ mục |
-| type | Loại phiếu | Data |  |  | ✓ | ✓ | `type` (mig 001); import / export / transfer / stocktake — Data; chỉ mục |
+| entry_code | Mã phiếu kho | Data |  |  | ✓ |  | `entry_code` (mig 001); idx |
+| type | Loại phiếu | Data |  |  | ✓ | ✓ | `type` (mig 001); import / export / transfer / stocktake — Data; idx |
 | created_by | Người tạo | Link | NPP Nhan Vien |  |  |  | `created_by` (mig 001); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 001); giữ nguyên chữ ("Nhập lại từ phiếu trả <id>", "Đảo phiếu trả …") — cột suy ra ở dưới |
 | created_at | Tạo lúc | Datetime |  |  |  |  | `created_at` (mig 001) |
-| supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 006); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
-| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 016); draft / posted / cancelled — Data; chỉ mục |
-| posted_at | Ghi sổ lúc | Datetime |  |  | ✓ |  | `posted_at` (mig 016); chỉ mục |
+| supplier_id | Nhà cung cấp | Link | Supplier |  | ✓ | ✓ | `supplier_id` (mig 006); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
+| status | Trạng thái | Data |  |  | ✓ | ✓ | `status` (mig 016); draft / posted / cancelled — Data; idx |
+| posted_at | Ghi sổ lúc | Datetime |  |  | ✓ |  | `posted_at` (mig 016); idx |
 | ref_order_ids | Đơn liên quan (id cũ) | JSON |  |  |  |  | `ref_order_ids` (mig 017) jsonb mảng uuid cũ — công cụ nhập ghi chuỗi `json.dumps(...)` (gán `list` vào trường JSON thì lưu ném lỗi — luật ở §4.7 `NPP Thuong Thang.thuong_kpi`) |
 | issue_reason | Lý do xuất lẻ | Data |  |  |  |  | `issue_reason` (mig 144) |
 | warehouse_zone | Vùng kho | Data |  |  |  |  | `warehouse_zone` (mig 144) |
 | dest_warehouse_zone | Vùng kho đích | Data |  |  |  |  | `dest_warehouse_zone` (mig 148) |
-| phieu_tra_nhap_lai | Nhập lại từ phiếu trả | Link | NPP LS Phieu Tra |  |  |  | thêm (không có ở nppsale): suy lúc nhập từ `notes` = "Nhập lại từ phiếu trả <id>" — thay phép nối theo chữ của `bao_cao_so_ban` (gv_tra) bằng nối có chỉ mục |
+| phieu_tra_nhap_lai | Nhập lại từ phiếu trả | Link | NPP LS Phieu Tra |  |  |  | thêm (không có ở nppsale): suy lúc nhập từ `notes` = "Nhập lại từ phiếu trả <id>" — thay phép nối theo chữ của `bao_cao_so_ban` (gv_tra) bằng nối có idx |
 | la_dao_phieu_tra | Phiếu đảo của phiếu trả | Check |  |  |  |  | thêm (không có ở nppsale): suy lúc nhập: `notes` LIKE "Đảo phiếu trả %" — hàm dòng thô bỏ khỏi giá vốn xuất (mig 228) |
 
 #### Relationships
@@ -3135,23 +3146,23 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Phieu Kho Dong (npp_ls_phieu_kho_dong)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `stock_entry_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: entry_id,product_id,batch_code · **Thay cho bảng nppsale**: `stock_entry_lines` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `stock_entry_lines.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: product_id · **Search Fields**: entry_id,product_id,batch_code · **Thay cho bảng nppsale**: `stock_entry_lines` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
-| entry_id | Phiếu kho | Link | NPP LS Phieu Kho |  |  | ✓ | `entry_id` (mig 001); uuid cũ → Link uuid; chỉ mục |
-| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; chỉ mục |
+| entry_id | Phiếu kho | Link | NPP LS Phieu Kho |  |  | ✓ | `entry_id` (mig 001); uuid cũ → Link uuid; idx |
+| product_id | Mặt hàng | Link | Item |  | ✓ | ✓ | `product_id` (mig 001); ánh xạ id cũ → bản ghi mới qua `npp_id_cu`; idx |
 | batch_id | Lô (id cũ) | Data |  |  |  |  | `batch_id` (mig 001); uuid cũ, không có bản ghi đích ở sổ mới |
 | unit_name | Đơn vị | Data |  |  | ✓ |  | `unit_name` (mig 001) |
-| quantity | Số lượng | Float | precision 6 |  | ✓ |  | `quantity` (mig 001); numeric từ mig 228; kiểm kê = chênh lệch CÓ DẤU |
+| quantity | Số lượng | Float |  |  | ✓ |  | `quantity` (mig 001); numeric từ mig 228; kiểm kê = chênh lệch CÓ DẤU |
 | notes | Ghi chú | Small Text |  |  |  |  | `notes` (mig 001) |
-| unit_cost | Giá vốn / ĐV cơ sở | Currency | precision 6 |  |  |  | `unit_cost` (mig 016); giá vốn mỗi ĐƠN VỊ CƠ SỞ (precision 6) |
-| qty_in_base_uom | SL đơn vị cơ sở | Float | precision 6 |  |  |  | `qty_in_base_uom` numeric(18,6) (mig 039); NOT NULL từ mig 039 (dòng cũ đã được điền = `quantity` × `conversion_factor_snapshot` ngay trong mig 039) nên sổ thật không có dòng trống — nhập nguyên giá trị; luật lùi chỉ là phòng hờ (gặp NULL): \|`quantity`\| × `conversion_factor_snapshot` (≤ 0 → 1) — đúng luật đọc của `bao_cao_so_ban` / `soLuongCoSoDongKho` |
-| qty_in_transaction_uom | SL đơn vị giao dịch | Float | precision 6 |  |  |  | `qty_in_transaction_uom` (mig 039) |
+| unit_cost | Giá vốn / ĐV cơ sở | Currency |  |  |  |  | `unit_cost` (mig 016); giá vốn mỗi ĐƠN VỊ CƠ SỞ (precision 6) |
+| qty_in_base_uom | SL đơn vị cơ sở | Float |  |  |  |  | `qty_in_base_uom` numeric(18,6) (mig 039); NOT NULL từ mig 039 (dòng cũ đã được điền = `quantity` × `conversion_factor_snapshot` ngay trong mig 039) nên sổ thật không có dòng trống — nhập nguyên giá trị; luật lùi chỉ là phòng hờ (gặp NULL): \|`quantity`\| × `conversion_factor_snapshot` (≤ 0 → 1) — đúng luật đọc của `bao_cao_so_ban` / `soLuongCoSoDongKho` |
+| qty_in_transaction_uom | SL đơn vị giao dịch | Float |  |  |  |  | `qty_in_transaction_uom` (mig 039) |
 | transaction_uom | Đơn vị giao dịch | Data |  |  |  |  | `transaction_uom` (mig 039) |
-| conversion_factor_snapshot | Hệ số (chụp) | Float | precision 6 |  |  |  | `conversion_factor_snapshot` (mig 039) |
-| batch_code | Mã lô (chụp) | Data |  |  | ✓ | ✓ | thêm (không có ở nppsale): chép `batches.batch_code` lúc nhập (lô đã hết không còn ở sổ mới) — chỉ mục |
+| conversion_factor_snapshot | Hệ số (chụp) | Float |  |  |  |  | `conversion_factor_snapshot` (mig 039) |
+| batch_code | Mã lô (chụp) | Data |  |  | ✓ | ✓ | thêm (không có ở nppsale): chép `batches.batch_code` lúc nhập (lô đã hết không còn ở sổ mới) — idx |
 
 #### Relationships
 - Links to: NPP LS Phieu Kho (`entry_id`); Item (`product_id`)
@@ -3166,20 +3177,20 @@ hôm nay. Dữ liệu không nhập (nằm trong bản dump Supabase cuối — 
 ---
 
 ### DocType: NPP LS Chi Phi (npp_ls_chi_phi)
-- **Module**: NPP Luu Tru · **Naming**: `UUID` — `name` = `expenses.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: description · **Search Fields**: reference_code,expense_date,category_id · **Thay cho bảng nppsale**: `expenses` (chứng từ trước ngày cắt chuyển)
+- **Module**: NPP Luu Tru · **Naming**: `prompt` — `name` = `expenses.id` cũ (không sinh bản ghi mới) · **Is Submittable**: No · **Is Single / Is Child Table**: No / No · **Track Changes**: No · **Title Field**: description · **Search Fields**: reference_code,expense_date,category_id · **Thay cho bảng nppsale**: `expenses` (chứng từ trước ngày cắt chuyển)
 
 #### Fields
 | Fieldname | Label | Type | Options | Reqd | InList | InStandard | Notes |
 |---|---|---|---|---|---|---|---|
 | category_id | Danh mục chi | Link | NPP Danh Muc Chi Phi |  | ✓ | ✓ | `category_id` (mig 016); UUID giữ nguyên (danh mục chi giữ id cũ — §4.5) |
-| expense_date | Ngày chi | Date |  |  | ✓ | ✓ | `expense_date` (mig 016); chỉ mục |
-| amount | Số tiền chi | Currency | precision 2 |  | ✓ |  | `amount` (mig 016) |
+| expense_date | Ngày chi | Date |  |  | ✓ | ✓ | `expense_date` (mig 016); idx |
+| amount | Số tiền chi | Currency |  |  | ✓ |  | `amount` (mig 016) |
 | description | Diễn giải | Small Text |  |  |  |  | `description` (mig 016) |
 | reference_code | Số tham chiếu | Data |  |  |  |  | `reference_code` (mig 016) |
 | source_type | Nguồn | Data |  |  |  |  | `source_type` (mig 016); vd "stocktake" (hao hụt kiểm kê) |
 | source_id | Mã nguồn (id cũ) | Data |  |  |  |  | `source_id` (mig 016); uuid cũ, không có bản ghi đích ở sổ mới |
 | is_paid | Đã trả | Check |  |  |  |  | `is_paid` (mig 016) |
-| paid_at | Trả lúc | Datetime |  |  | ✓ |  | `paid_at` (mig 016); chỉ mục |
+| paid_at | Trả lúc | Datetime |  |  | ✓ |  | `paid_at` (mig 016); idx |
 | payment_method | Hình thức trả | Data |  |  |  |  | `payment_method` (mig 016) |
 | created_by | Người tạo | Link | NPP Nhan Vien |  |  |  | `created_by` (mig 016); ánh xạ `users.id` → email qua `NPP Nhan Vien.id_cu` |
 | created_at | Tạo lúc | Datetime |  |  |  |  | `created_at` (mig 016) |

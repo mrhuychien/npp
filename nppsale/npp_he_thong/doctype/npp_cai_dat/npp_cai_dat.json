@@ -54,7 +54,8 @@
   "tk_chi_phi_phai_tra",
   "tk_chi_phi_mac_dinh",
   "sb_chuyen_doi",
-  "ngay_cat_chuyen"
+  "ngay_cat_chuyen",
+  "da_chot_chuyen"
  ],
  "fields": [
   {
@@ -351,12 +352,19 @@
    "fieldname": "ngay_cat_chuyen",
    "fieldtype": "Date",
    "label": "Ngày cắt chuyển"
+  },
+  {
+   "fieldname": "da_chot_chuyen",
+   "fieldtype": "Check",
+   "label": "Đã chốt cắt chuyển",
+   "read_only": 1,
+   "description": "Công cụ chuyển dữ liệu đặt khi chốt: từ đó không nhập lại lưu trữ, không nhập lại số đầu kỳ được nữa."
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-11-11 00:00:00.000000",
+ "modified": "2026-12-24 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "NPP He Thong",
  "name": "NPP Cai Dat",

@@ -1,0 +1,234 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "invoice_code",
+  "tim_kd",
+  "order_id",
+  "customer_id",
+  "sales_user_id",
+  "invoice_date",
+  "status",
+  "subtotal",
+  "discount_pct",
+  "vat",
+  "total",
+  "payment_terms",
+  "due_date",
+  "stock_entry_id",
+  "notes",
+  "replaced_from",
+  "replaced_by",
+  "posted_at",
+  "posted_by",
+  "cancelled_at",
+  "cancelled_by",
+  "cancel_reason",
+  "created_at",
+  "invoice_seq",
+  "reissue_no",
+  "updated_at",
+  "soan_luc",
+  "soan_boi"
+ ],
+ "fields": [
+  {
+   "fieldname": "invoice_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mã HĐ",
+   "search_index": 1
+  },
+  {
+   "fieldname": "tim_kd",
+   "fieldtype": "Small Text",
+   "hidden": 1,
+   "label": "Khoá tìm (không dấu)"
+  },
+  {
+   "fieldname": "order_id",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Đơn hàng",
+   "options": "NPP LS Don Hang",
+   "search_index": 1
+  },
+  {
+   "fieldname": "customer_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Khách hàng",
+   "options": "Customer",
+   "search_index": 1
+  },
+  {
+   "fieldname": "sales_user_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "NV đứng tên",
+   "options": "NPP Nhan Vien",
+   "search_index": 1
+  },
+  {
+   "fieldname": "invoice_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Ngày HĐ",
+   "search_index": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Trạng thái",
+   "search_index": 1
+  },
+  {
+   "fieldname": "subtotal",
+   "fieldtype": "Currency",
+   "label": "Tiền hàng"
+  },
+  {
+   "fieldname": "discount_pct",
+   "fieldtype": "Float",
+   "label": "% giảm cả đơn"
+  },
+  {
+   "fieldname": "vat",
+   "fieldtype": "Currency",
+   "label": "Thuế GTGT"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Tổng tiền"
+  },
+  {
+   "fieldname": "payment_terms",
+   "fieldtype": "Data",
+   "label": "Điều khoản TT"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Hạn nợ",
+   "search_index": 1
+  },
+  {
+   "fieldname": "stock_entry_id",
+   "fieldtype": "Link",
+   "label": "Phiếu xuất kho",
+   "options": "NPP LS Phieu Kho",
+   "search_index": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Ghi chú"
+  },
+  {
+   "fieldname": "replaced_from",
+   "fieldtype": "Link",
+   "label": "Lập lại từ HĐ",
+   "options": "NPP LS Hoa Don"
+  },
+  {
+   "fieldname": "replaced_by",
+   "fieldtype": "Link",
+   "label": "Thay bằng HĐ",
+   "options": "NPP LS Hoa Don"
+  },
+  {
+   "fieldname": "posted_at",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Ghi sổ lúc",
+   "search_index": 1
+  },
+  {
+   "fieldname": "posted_by",
+   "fieldtype": "Link",
+   "label": "Người xuất / ghi sổ",
+   "options": "NPP Nhan Vien"
+  },
+  {
+   "fieldname": "cancelled_at",
+   "fieldtype": "Datetime",
+   "label": "Huỷ lúc"
+  },
+  {
+   "fieldname": "cancelled_by",
+   "fieldtype": "Link",
+   "label": "Người huỷ",
+   "options": "NPP Nhan Vien"
+  },
+  {
+   "fieldname": "cancel_reason",
+   "fieldtype": "Small Text",
+   "label": "Lý do huỷ"
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "Tạo lúc"
+  },
+  {
+   "fieldname": "invoice_seq",
+   "fieldtype": "Int",
+   "label": "Số gốc HĐ"
+  },
+  {
+   "fieldname": "reissue_no",
+   "fieldtype": "Int",
+   "label": "Lần lập lại"
+  },
+  {
+   "fieldname": "updated_at",
+   "fieldtype": "Datetime",
+   "label": "Sửa lần cuối lúc"
+  },
+  {
+   "fieldname": "soan_luc",
+   "fieldtype": "Datetime",
+   "label": "Soạn hàng lúc"
+  },
+  {
+   "fieldname": "soan_boi",
+   "fieldtype": "Link",
+   "label": "Người soạn",
+   "options": "NPP Nhan Vien"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP Luu Tru",
+ "name": "NPP LS Hoa Don",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "invoice_code,customer_id,sales_user_id,invoice_date",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "invoice_code"
+}

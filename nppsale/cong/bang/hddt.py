@@ -218,12 +218,12 @@ class GhiHddt:
 
 # ------------------------------------------------------------------------------------------------ đăng ký
 def _cot_hddt(luu_tru: bool) -> dict:
-	"""33 cột `invoices` theo thứ tự `\\d invoices`. Bản lưu trữ (P8 — `don_hang_ls` / `hoa_don_ban_ls`, cột `uuid`): ép về chữ trước khi
-	COALESCE với cột varchar (COALESCE giữa varchar và `uuid` ra kiểu `uuid`, mã đơn / HĐ thật thành NULL kèm cảnh báo 1292 — blueprint §6.1)."""
+	"""33 cột `invoices` theo thứ tự `\\d invoices`. Tờ của chứng từ trước ngày cắt trỏ `don_hang_ls` / `hoa_don_ban_ls` (P8 — varchar
+	chứa UUID cũ, blueprint §4.8.0): cổng trả UUID ấy, khớp `sales_invoices.id` / `sales_orders.id` của nhánh lưu trữ."""
 	don, hd = "NULLIF({t}.`don_hang`, '')", "NULLIF({t}.`hoa_don_ban`, '')"
 	if luu_tru:
-		don = "COALESCE(" + don + ", CAST({t}.`don_hang_ls` AS CHAR(36)) COLLATE utf8mb4_unicode_ci)"
-		hd = "COALESCE(" + hd + ", CAST({t}.`hoa_don_ban_ls` AS CHAR(36)) COLLATE utf8mb4_unicode_ci)"
+		don = "COALESCE(" + don + ", NULLIF({t}.`don_hang_ls`, ''))"
+		hd = "COALESCE(" + hd + ", NULLIF({t}.`hoa_don_ban_ls`, ''))"
 	gio = lambda truong: c("{t}.`" + truong + "`", "gio")  # noqa: E731
 	return {
 		"id": c("{t}.`name`"), "org_id": org(), "order_id": c(don), "invoice_number": _n("so_hd_go_tay"), "customer_name": _n("nguoi_mua"),

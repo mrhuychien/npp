@@ -6,7 +6,9 @@
  "engine": "InnoDB",
  "field_order": [
   "hoa_don_ban",
+  "hoa_don_ban_ls",
   "don_hang",
+  "don_hang_ls",
   "so_hd_go_tay",
   "nguoi_mua",
   "dia_chi_nguoi_mua",
@@ -47,11 +49,27 @@
    "search_index": 1
   },
   {
+   "fieldname": "hoa_don_ban_ls",
+   "fieldtype": "Link",
+   "label": "Hoá đơn bán (lưu trữ)",
+   "options": "NPP LS Hoa Don",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
    "fieldname": "don_hang",
    "fieldtype": "Link",
    "in_standard_filter": 1,
    "label": "Đơn hàng",
    "options": "Sales Order",
+   "search_index": 1
+  },
+  {
+   "fieldname": "don_hang_ls",
+   "fieldtype": "Link",
+   "label": "Đơn hàng (lưu trữ)",
+   "options": "NPP LS Don Hang",
+   "read_only": 1,
    "search_index": 1
   },
   {
@@ -235,7 +253,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-11 00:00:00.000000",
+ "modified": "2026-12-24 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "NPP HDDT",
  "name": "NPP HDDT",

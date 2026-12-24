@@ -221,10 +221,16 @@ class TestCongHddtDoc(_NenCong):
 		self.assertIsNone(self._doc("owner", select="id", loc=[{"op": "eq", "cot": "sales_invoice_id", "gt": "HD-KHONG-CO"}], mot="maybe"))
 
 	def test_luu_tru_p8(self):
-		"""`.eq('sales_invoice_id', <uuid LS>)` khớp dòng lưu trữ (KV-49) — chỉ thử được khi đã dựng `hoa_don_ban_ls` (P8)."""
-		if not co_cot("NPP HDDT", "hoa_don_ban_ls"):
-			self.skipTest("P8 chưa dựng NPP LS Hoa Don / hoa_don_ban_ls — viết bài khi dựng bảng lưu trữ")
-		self.fail("đã có hoa_don_ban_ls: viết bài lọc sales_invoice_id / order_id theo dòng lưu trữ (so từng cột riêng — BP §6.1)")
+		"""`.eq('sales_invoice_id' | 'order_id', <uuid cũ>)` khớp dòng của chứng từ lưu trữ (KV-49); dòng của sổ thật không lẫn."""
+		from nppsale.tests.test_luu_tru import chen
+
+		don = chen("NPP LS Don Hang", {"order_code": "DH-CU", "status": "completed"})
+		hd = chen("NPP LS Hoa Don", {"invoice_code": "HD-CU", "order_id": don, "status": "posted", "total": 5})
+		ten = dong_hddt(hoa_don_ban_ls=hd, don_hang_ls=don, misa_inv_no="00000789")
+		self._them_dong_hd(self.hd, don_hang=self.don)
+		for cot, id_ in (("sales_invoice_id", hd), ("order_id", don)):
+			ds = self._doc("owner", select="id, sales_invoice_id, order_id", loc=[{"op": "eq", "cot": cot, "gt": id_}])
+			self.assertEqual(ds, [{"id": ten, "sales_invoice_id": hd, "order_id": don}])
 
 	def test_cot_cua_cac_man(self):
 		"""`select('*')` = đúng 33 cột `\\d invoices` (thứ tự); câu của danh sách (15) / chi tiết (28) / đơn (30) / tờ in (14) chạy được, đúng khoá."""

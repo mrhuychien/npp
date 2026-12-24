@@ -1,0 +1,128 @@
+{
+ "actions": [],
+ "autoname": "UUID",
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bat_dau",
+  "ket_thuc",
+  "ket_qua",
+  "loai",
+  "tep_csdl",
+  "tep_files",
+  "co_site_config",
+  "ma_hoa",
+  "kich_thuoc_mb",
+  "dich",
+  "thu_khoi_phuc",
+  "loi",
+  "may_chu"
+ ],
+ "fields": [
+  {
+   "fieldname": "bat_dau",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Bắt đầu",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "ket_thuc",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Kết thúc"
+  },
+  {
+   "fieldname": "ket_qua",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Kết quả",
+   "options": "dang_chay\nthanh_cong\nthat_bai",
+   "reqd": 1
+  },
+  {
+   "fieldname": "loai",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Loại",
+   "options": "hang_ngay\ntay\ntruoc_nang_cap"
+  },
+  {
+   "fieldname": "tep_csdl",
+   "fieldtype": "Data",
+   "label": "Tệp CSDL"
+  },
+  {
+   "fieldname": "tep_files",
+   "fieldtype": "Data",
+   "label": "Tệp đính kèm"
+  },
+  {
+   "fieldname": "co_site_config",
+   "fieldtype": "Check",
+   "label": "Kèm site_config"
+  },
+  {
+   "fieldname": "ma_hoa",
+   "fieldtype": "Check",
+   "label": "Đã mã hoá (age)"
+  },
+  {
+   "fieldname": "kich_thuoc_mb",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Dung lượng (MB)"
+  },
+  {
+   "fieldname": "dich",
+   "fieldtype": "Data",
+   "label": "Nơi lưu"
+  },
+  {
+   "fieldname": "thu_khoi_phuc",
+   "fieldtype": "Select",
+   "label": "Thử khôi phục",
+   "options": "chua\ndat\nhong"
+  },
+  {
+   "fieldname": "loi",
+   "fieldtype": "Text",
+   "label": "Lỗi"
+  },
+  {
+   "fieldname": "may_chu",
+   "fieldtype": "Data",
+   "label": "Máy chủ"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP He Thong",
+ "name": "NPP Sao Luu",
+ "naming_rule": "UUID",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "ket_qua,bat_dau",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "ket_qua",
+ "in_create": 1
+}

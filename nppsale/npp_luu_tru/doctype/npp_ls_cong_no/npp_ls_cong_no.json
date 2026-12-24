@@ -1,0 +1,142 @@
+{
+ "actions": [],
+ "autoname": "prompt",
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "order_id",
+  "customer_id",
+  "sales_user_id",
+  "amount",
+  "paid",
+  "due_date",
+  "status",
+  "created_at",
+  "opening_balance",
+  "note",
+  "invoice_id",
+  "return_id",
+  "ve_npp_luc",
+  "giao_tu_nv"
+ ],
+ "fields": [
+  {
+   "fieldname": "order_id",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Đơn hàng",
+   "options": "NPP LS Don Hang",
+   "search_index": 1
+  },
+  {
+   "fieldname": "customer_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Khách hàng",
+   "options": "Customer",
+   "search_index": 1
+  },
+  {
+   "fieldname": "sales_user_id",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "NV đứng tên",
+   "options": "NPP Nhan Vien",
+   "search_index": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Số nợ (âm = dư có)"
+  },
+  {
+   "fieldname": "paid",
+   "fieldtype": "Currency",
+   "label": "Đã thu"
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Hạn nợ",
+   "search_index": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Trạng thái",
+   "search_index": 1
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "Tạo lúc"
+  },
+  {
+   "fieldname": "opening_balance",
+   "fieldtype": "Check",
+   "label": "Nợ đầu kỳ"
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Ghi chú"
+  },
+  {
+   "fieldname": "invoice_id",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Hoá đơn",
+   "options": "NPP LS Hoa Don",
+   "search_index": 1
+  },
+  {
+   "fieldname": "return_id",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Phiếu trả",
+   "options": "NPP LS Phieu Tra",
+   "search_index": 1
+  },
+  {
+   "fieldname": "ve_npp_luc",
+   "fieldtype": "Datetime",
+   "label": "Về NPP lúc"
+  },
+  {
+   "fieldname": "giao_tu_nv",
+   "fieldtype": "Link",
+   "label": "Giao từ NV",
+   "options": "NPP Nhan Vien"
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP Luu Tru",
+ "name": "NPP LS Cong No",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "customer_id,invoice_id,sales_user_id",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "customer_id"
+}
