@@ -17,6 +17,7 @@ import { beforeAll, describe, expect, it } from "vitest"
 import { createClient } from "@/lib/supabase/cong"
 import { napSoBan, type SoBan } from "@/lib/bao-cao/nap-ban-hang"
 import { napDanhMuc } from "@/lib/bao-cao/nap-danh-muc"
+import { napHangDaLay } from "@/lib/customers/ban-giao"
 
 const GOC = process.env.NPP_CONG_THAT || ""
 let nguoi = ""
@@ -90,4 +91,47 @@ describe.skipIf(!GOC)("Báo cáo tổng hợp — hai đường đọc số bán
       expect(tungBang).toEqual(motLuot)
     })
   }
+})
+
+/**
+ * P6 M2 — ba câu của màn `/dashboard` (đúng cách gọi: GET `{ get: true }`, `.maybeSingle()` gỡ dòng đơn) và `napHangDaLay` (`/customers/hang-da-lay`,
+ * POST) qua client cổng tới cổng thật. Số = VB-B05 / VB-C01 / VB-C03 của bài vàng; chỉ dùng người bị RLS giới hạn trong bộ S1 (hàm của Chủ cộng TOÀN SỔ
+ * site dùng chung — số của Chủ kiểm ở bài site).
+ */
+describe.skipIf(!GOC)("Tổng quan + hàng khách đã lấy qua cổng thật (P6 M2)", () => {
+  const P = { p_period_start: "2026-11-01" }
+  beforeAll(async () => {
+    nen = await (await fetch(`${GOC}/__nen`)).json()
+  })
+
+  it("/dashboard dưới NVBH: bốn thẻ, kênh, top khách chỉ của mình (VB-B05)", async () => {
+    nguoi = nen.S1.nguoi.NV_AN
+    const tq = await sb.rpc("dashboard_summary", P, { get: true }).maybeSingle()
+    expect(tq.error).toBeNull()
+    expect(tq.data).toEqual({ period_revenue: 484000, period_orders: 2, open_receivables: 524000, overdue_count: 1 })
+    const kenh = await sb.rpc("dashboard_channel_revenue", P, { get: true })
+    expect(kenh.data).toEqual([{ channel: "GT", total: 504000 }, { channel: "Khác", total: -20000 }])
+    const top = await sb.rpc("dashboard_top_customers", { ...P, p_limit: 5 }, { get: true })
+    expect(top.data).toEqual([
+      { customer_id: nen.S1.khach["0911000001"], store_name: "Tap hoa Hai", total: 504000, order_count: 1 },
+      { customer_id: nen.S1.khach["0911000003"], store_name: "Quan Tu", total: -20000, order_count: 1 },
+    ])
+    const mucTieu = await sb.rpc("my_sales_target")
+    expect([mucTieu.error, mucTieu.data]).toEqual([null, 0]) // P7 chưa có cấu hình lương
+  })
+
+  it("hàng khách đã lấy: NVBH chỉ khách mình, `nv` gửi lên bị bỏ qua; thủ kho nhận đúng câu từ chối (VB-C01 / C03)", async () => {
+    const k1 = nen.S1.khach["0911000001"]
+    const k3 = nen.S1.khach["0911000003"]
+    nguoi = nen.S1.nguoi.NV_AN
+    const cua = await napHangDaLay(sb, { nv: nen.S1.nguoi.NV_BINH })
+    expect(cua?.nv).toBe(nen.S1.nguoi.NV_AN)
+    expect(cua?.khach.map((k) => k.id)).toEqual([k3, k1]) // Quan Tu < Tap hoa Hai
+    const sl = Object.fromEntries((cua?.hang ?? []).map((h) => [h.k, [h.di, h.tra, h.sl, h.lan, h.cuoi]]))
+    expect(sl).toEqual({ [k1]: [72, 3, 69, 2, "2026-11-03"], [k3]: [24, 26, -2, 1, "2026-11-20"] })
+    const tuNgay = await napHangDaLay(sb, { tu: "2026-11-15", tuyen: ["__chua_co_tuyen"] })
+    expect(tuNgay?.hang.map((h) => [h.k, h.sl])).toEqual([[k3, 22]])
+    nguoi = nen.S1.nguoi.TK
+    await expect(napHangDaLay(sb, { khach: [k1] })).rejects.toThrow("vai này không xem hàng khách đã lấy")
+  })
 })

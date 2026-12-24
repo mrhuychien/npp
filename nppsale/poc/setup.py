@@ -215,7 +215,9 @@ def _khach_ncc():
 			frappe.get_doc({"doctype": "Customer", "customer_name": ten, "customer_group": "VIP" if i % 4 == 0 else "Thuong",
 				"territory": "All Territories", "customer_type": "Individual", "mobile_no": f"09{i:08d}",
 				"payment_terms": "NET30" if i % 2 else "COD"}).insert()
+	# nhóm LÁ: ERPNext từ 16.6x từ chối nhóm cha ("Cannot select a Group type Supplier Group")
+	nhom = frappe.db.get_value("Supplier Group", {"is_group": 0}, "name")
 	for i in range(1, 4):
 		ten = f"NCC {i}"
 		if not frappe.db.exists("Supplier", {"supplier_name": ten}):
-			frappe.get_doc({"doctype": "Supplier", "supplier_name": ten, "supplier_group": "All Supplier Groups", "supplier_type": "Company"}).insert()
+			frappe.get_doc({"doctype": "Supplier", "supplier_name": ten, "supplier_group": nhom, "supplier_type": "Company"}).insert()

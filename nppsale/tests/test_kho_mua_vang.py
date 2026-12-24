@@ -632,12 +632,20 @@ def _v84(t, mong):
 
 
 # ------------------------------------------------------------------------------------------------ M9 — báo cáo, đầu-cuối
+def lo_v74_theo_nhan(t):
+	"""Bước kiểm kê KK của V74 trỏ lô của P2 bằng mã nppsale `PN-0002-001` → mã Frappe của P2 (dãy `PN-` của site — như `_v59`): site đã có phiếu nhập trước
+	bài thì `PN-0002-001` không phải lô của P2 (không tìm ra → thừa kiểm kê rơi vào lô cũ nhất)."""
+	kk = next(b for b in t["buoc"] if b["buoc"] == "pk" and b["nhan"] == "KK")
+	kk["dong"][0]["batch_id"] = "@lo:<pn:P2>-001"
+
+
 def _v74(t, mong):
 	"""⚠K (một luật với M4 V53 / M6 V60): cột "nhập" của cổng `batches` = Σ phần VÀO kho của lô → L2 (`PN-0002-001`) 50 + 2 thừa kiểm kê (`DCK-`) + 1 hàng
 	khách trả nhập lại (`NL-`) = 53; nppsale giữ `qty_initial` 50. Giá lô L2 vẫn 9.000 ở cả hai (thừa kiểm kê nhập theo giá vốn HIỆN TẠI của lô — M6;
 	phiếu nhập lại hàng trả theo giá lô — P3) nên ⚠K "bình quân lại" của đặc tả §6.9 V74 / §7.1 #1 KHÔNG xảy ra — kiểm thêm ở
 	nppsale.tests.test_bao_cao_kho (giá vốn HĐ 250.000, kho giảm 45.000 khi trả NCC, chênh 5.000 vào TK chi phí mặc định)."""
 	_nhap_lo(mong, "PN-0002-001", 53.0)
+	lo_v74_theo_nhan(t)
 
 
 def _v75(t, mong):

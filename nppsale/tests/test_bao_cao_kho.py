@@ -341,6 +341,7 @@ class TestBaoCaoKho(V.TestKhoMuaVang):
 		8.500) + hàng khách trả 1 (12.000) vào L2 → giá lô L2 GIỮ 9.000 (thừa theo giá vốn hiện tại của lô — M6; nhập lại hàng trả theo giá lô — P3):
 		⚠K "bình quân lại" của đặc tả không xảy ra."""
 		t = next(x for x in self.vang["tinh_huong"] if x["ma"] == "V74")
+		V.lo_v74_theo_nhan(t)
 		st = {"ma": "V74", "nhan": {}}
 		for b in t["buoc"]:
 			ket, _ = self._buoc(b, st)

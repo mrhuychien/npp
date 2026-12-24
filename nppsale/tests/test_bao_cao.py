@@ -575,6 +575,13 @@ class TestBaoCaoTongQuan(_TrenSoBC):
 			for pt in ("GET", "POST"):
 				ma, than = self._rest("CHU", ham, P11, pt)
 				self.assertEqual((ma, json.loads(json.dumps(than["data"]))), (200, mong), (ham, pt))
+		# dòng nợ `paid` còn chênh (dữ liệu cũ: đánh dấu xong mà tiền chưa đủ) không cộng — trạng thái quyết, không phải phép trừ (mig 212)
+		no = frappe.db.get_value("NPP Cong No", {"khach_hang": ("in", list(self.sd.sdt)), "trang_thai": "open", "so_tien": (">", 0)},
+			["name", "so_tien", "da_thu"], as_dict=True)
+		self.assertTrue(no and no.so_tien != no.da_thu, no)
+		frappe.db.set_value("NPP Cong No", no.name, "trang_thai", "paid", update_modified=False)
+		self.assertEqual(self._rpc("CHU", "dashboard_summary", P11)["data"][0]["open_receivables"], 830960 - (no.so_tien - no.da_thu))
+		frappe.db.set_value("NPP Cong No", no.name, "trang_thai", "open", update_modified=False)
 		# NV bị khoá / người ngoài NPP: rỗng đúng dạng, không lỗi; Guest: PGRST301 401
 		rong = {"dashboard_summary": [{"period_revenue": 0, "period_orders": 0, "open_receivables": 0, "overdue_count": 0}],
 			"dashboard_channel_revenue": [], "dashboard_top_customers": []}
@@ -817,3 +824,6 @@ class TestHangKhachDaLay(_TrenSoBC):
 		self.assertEqual(kq, {"0911000001": "NV An, Ánh NV", "0911000003": "NV An"})  # unicode_ci sẽ xếp 'Ánh NV' trước
 		frappe.db.sql("UPDATE `tabNPP Phan Cong Khach` SET `trang_thai` = 'inactive' WHERE `khach` = %s", k3)
 		self.assertIsNone(next(x for x in self._hang("CHU", {"p_khach": [k3]})["khach"])["nv_chinh"])
+		# phân công đã thôi: khách rời danh sách của NV (tự xem lẫn chủ xem theo NV)
+		self.assertEqual([x["id"] for x in self._hang("NV_AN", {})["khach"]], ["0911000001"])
+		self.assertEqual([x["id"] for x in self._hang("CHU", {"p_nv": self.sd.ma["k:NV_AN"]})["khach"]], ["0911000001"])
