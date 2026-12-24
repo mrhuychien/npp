@@ -35,6 +35,10 @@ sudo env "PATH=$PATH" bench setup lets-encrypt <site>
 Kiểm: `bench doctor` phải thấy worker và "Scheduler" đang bật; mở `https://<site>/nppsale` ra trang đăng nhập.
 **Bắt buộc HTTPS**: thiếu nó thì điện thoại không cho quét mã vạch, lấy vị trí, cài app ra màn hình chính.
 
+Phần đã chạy thật trong buổi diễn tập: cài mã, dựng site, build, nginx + gunicorn + worker + lịch nền, khôi phục bản sao lưu lúc trống rồi nhập lại
+2.700 hoá đơn giả lập (hơn 4 phút, số khớp), gửi đơn → xuất hàng → in từ POS. nginx và supervisor được dựng từng bước (`bench setup nginx`,
+`bench setup supervisor`); lệnh gộp `bench setup production` và `bench setup lets-encrypt` thì chưa chạy.
+
 ## 1. Dựng site
 
 ```bash
