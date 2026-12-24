@@ -479,13 +479,13 @@ dưới ở `mong_frappe`. **In đậm** = cần anh chốt trước khi dựng 
 
 | Chỗ | nppsale | Bản Frappe |
 |---|---|---|
-| Thưởng số đơn trong lương (câu 7, BP §7.1 điểm 21) | đếm ĐƠN hoàn thành theo `order_date` | đếm **hoá đơn ghi sổ** theo ngày HĐ; ngưỡng "giá trị tối thiểu" so tiền HĐ gốc (chưa trừ hàng trả) — ❓ anh chốt nếu muốn so sau hàng trả; tuần thứ Hai – Chủ nhật. Dòng lương ghi `oc_nguon = hoa_don` |
+| Thưởng số đơn trong lương (câu 7, BP §7.1 điểm 21) | đếm ĐƠN hoàn thành theo `order_date` | đếm **hoá đơn ghi sổ** theo ngày HĐ; ngưỡng "giá trị tối thiểu" so tiền HĐ gốc (chưa trừ hàng trả) — **chủ nhà chốt 24/12/2026: tính trước hàng trả**; tuần thứ Hai – Chủ nhật. Dòng lương ghi `oc_nguon = hoa_don` |
 | Khoá kỳ lương | `status = 'locked'`, trigger chặn | submit `NPP Ky Luong` — không huỷ, không mở khoá, không xoá (nppsale cũng không có đường mở khoá) |
 | Sửa dòng lương từ trình duyệt | RLS cho ghi mọi cột (thực nhận bị trigger tính lại) | chỉ điều chỉnh tay, BHXH, tăng ca, khấu trừ, ghi chú; cột máy tính → `42501`. Thực nhận gửi lên bị bỏ |
 | Sửa / xoá `payroll_runs` từ trình duyệt | RLS cho (đổi `status` là mở khoá được) | cấm — tính và khoá chỉ qua hai RPC |
 | Thứ tự dòng trong kỳ lương | `created_at` từng dòng | theo tên NV; lõi chép mốc của kỳ xuống mọi dòng nên `created_at` = mốc kỳ + số thứ tự (phần triệu giây) |
 | Cấu hình lương | nhiều dòng `hr_salary_config`, lấy MAX các dòng đang dùng | một bản (Single); chưa lưu lần nào → 0 dòng như NPP mới |
-| Bậc KPI / thưởng số đơn riêng từng người — ai đọc (BP §7.1 điểm 22) | mọi vai cùng NPP, kể cả NVBH | giữ như nppsale — ❓ khoá lại cho chủ / QL / KT + của mình? |
+| Bậc KPI / thưởng số đơn riêng từng người — ai đọc (BP §7.1 điểm 22) | mọi vai cùng NPP, kể cả NVBH | **chủ nhà chốt 24/12/2026: không xem được của người khác** — chủ / QL / KT xem hết, người khác chỉ dòng của mình (cả bậc KPI lẫn thưởng số đơn) |
 | Chuyến giao, bàn giao tài xế, gộp đơn, bảng lương đời đầu | bảng còn, luồng đã gỡ | đọc rỗng, mọi ghi → `LEGACY_FLOW_REMOVED` (`cong/bang/di_san.py`) |
 | Lịch đêm (`/api/cron/daily`) | Vercel cron 01:00 VN | scheduler Frappe 01:00: nhắc khách chưa có tuyến, đồng bộ + kéo ảnh chụp HĐĐT MISA, nhắc ảnh điểm bán thứ Hai — các route `…/sync`, `…/pull-snapshots`, `…-reminders` không còn (giao diện không gọi) |
 

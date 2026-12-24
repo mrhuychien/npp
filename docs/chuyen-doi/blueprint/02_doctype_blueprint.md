@@ -4050,7 +4050,7 @@ khi tiện (bàn bạc mục 1) — cổng rỗng chỉ là lưới an toàn cho
 21. **Thưởng số HĐ (câu 7)**: ngưỡng "giá trị tối thiểu" so với **tiền HĐ gốc** hay **tiền HĐ sau hàng trả**; tuần tính theo ngày HĐ, thứ Hai – Chủ nhật.
     *Đề xuất*: tiền HĐ gốc (như nppsale so tổng đơn, không trừ trả), tuần thứ Hai – Chủ nhật như `date_trunc('week')` hôm nay.
 22. **NVBH đọc được bậc KPI và cấu hình thưởng số đơn của mọi người** (chính sách mig 043 cho mọi vai cùng NPP; mig 197 khoá ba bảng nhân sự khác nhưng sót hai
-    bảng này). *Đề xuất*: cổng chỉ trả dòng của chính mình cho NVBH (màn của NVBH không đọc hai bảng này — không vỡ gì).
+    bảng này). **Đã chốt 24/12/2026**: cổng chỉ trả dòng của chính mình cho NVBH (màn của NVBH không đọc hai bảng này — không vỡ gì).
 
 **Chuyển đổi + vận hành**
 

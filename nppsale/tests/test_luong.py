@@ -158,7 +158,13 @@ class TestLuong(_TrenSoBC):
 		self._ma(self._ghi("KT", "salary_kpi_tiers", "insert", {**b, "min_revenue": None}), "23502")
 		self._ma(self._ghi("QL", "salary_kpi_tiers", "insert", b), "42501")
 		self.assertEqual(self._ghi("QL", "salary_kpi_tiers", "delete", loc=[("id", "eq", r["id"])])["data"], [])
-		self.assertEqual(len(self._ok(self._q("NV_BINH", "salary_kpi_tiers"))), 1)  # §7.1 điểm 22: như nppsale, mọi vai đọc được
+		sd = self._ok(self._ghi("KT", "salary_order_count_bonus_configs", "insert", {"user_id": self._e("NV_AN"), "period": "month", "min_order_count": 1,
+			"min_order_value": 1, "bonus_per_order": 1, "effective_from": "2026-11-01"}))[0]
+		# §7.1 điểm 22 (chủ nhà 24/12/2026 "không xem được"): NVBH chỉ thấy của mình, văn phòng thấy hết
+		for bang, id_ in (("salary_kpi_tiers", r["id"]), ("salary_order_count_bonus_configs", sd["id"])):
+			for ai, co in (("NV_AN", 1), ("NV_BINH", 0), ("CHU", 1), ("QL", 1), ("KT", 1)):
+				self.assertEqual(len(self._ok(self._q(ai, bang, loc=[("id", "eq", id_)]))), co, (bang, ai))
+		self._ok(self._ghi("KT", "salary_order_count_bonus_configs", "delete", loc=[("id", "eq", sd["id"])]))
 		self.assertEqual(len(self._ok(self._ghi("KT", "salary_kpi_tiers", "delete", loc=[("id", "eq", r["id"])]))), 1)
 
 	def test_cham_cong_rls(self):

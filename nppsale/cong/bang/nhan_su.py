@@ -273,10 +273,11 @@ def nap():
 		ghi=GhiThuongThang(b, "NPP Thuong Thang", {"period": "ky", "notes": "ghi_chu", **{k: (v, bat_buoc(b, k, json_vao)) for k, v in mang.items()}},
 			vai_them=CHU, vai_sua=CHU, vai_xoa=CHU, can=("period",),
 			bat_trung=lambda e: LoiCong("23505", 'duplicate key value violates unique constraint "hr_monthly_bonus_org_id_period_key"', http=409))))
+	# bậc KPI + thưởng số đơn riêng từng người: người khác không xem được (chủ nhà 24/12/2026 — nppsale mig 043 mở cho mọi vai)
 	b = "salary_kpi_tiers"
 	dang_ky(Bang(ten=b, nguon="`tabNPP Bac KPI`", cot={**chung, "user_id": c("nhan_vien"), "month": c("thang", "ngay"), "min_revenue": c("doanh_so_toi_thieu", "tien"),
 			"bonus_type": c("kieu_thuong"), "bonus_value": c("gia_tri_thuong", "so"), "order_index": c("thu_tu", "so")},
-		quan_he=_nguoi(b), rls=rls_moi_nv,
+		quan_he=_nguoi(b), rls=_vai_hoac_toi(*VAI_VAN_PHONG),
 		ghi=GhiBang(b, "NPP Bac KPI", {"user_id": ("nhan_vien", nv_vao(b)), "month": ("thang", ngay_vao), "min_revenue": ("doanh_so_toi_thieu", so_vao),
 			"bonus_type": ("kieu_thuong", trong_bo(b, "bonus_type", ("percent", "fixed"))), "bonus_value": ("gia_tri_thuong", so_vao), "order_index": ("thu_tu", nguyen_vao)},
 			vai_them=CHU_KT, vai_sua=CHU_KT, vai_xoa=CHU_KT, can=("month", "min_revenue", "bonus_type", "bonus_value"))))
@@ -284,7 +285,7 @@ def nap():
 	dang_ky(Bang(ten=b, nguon="`tabNPP Thuong So Don`", cot={**chung, "user_id": c("nhan_vien"), "period": c("chu_ky"), "min_order_count": c("so_hd_toi_thieu", "so"),
 			"min_order_value": c("gia_tri_hd_toi_thieu", "tien"), "bonus_per_order": c("thuong_moi_hd", "tien"), "effective_from": c("hieu_luc_tu", "ngay"),
 			"effective_to": c("hieu_luc_den", "ngay")},
-		quan_he=_nguoi(b), rls=rls_moi_nv,
+		quan_he=_nguoi(b), rls=_vai_hoac_toi(*VAI_VAN_PHONG),
 		ghi=GhiBang(b, "NPP Thuong So Don", {"user_id": ("nhan_vien", nv_vao(b)), "period": ("chu_ky", trong_bo(b, "period", ("week", "month"))),
 			"min_order_count": ("so_hd_toi_thieu", nguyen_vao), "min_order_value": ("gia_tri_hd_toi_thieu", so_vao), "bonus_per_order": ("thuong_moi_hd", so_vao),
 			"effective_from": ("hieu_luc_tu", ngay_vao), "effective_to": ("hieu_luc_den", ngay_vao)}, vai_them=CHU_KT, vai_sua=CHU_KT, vai_xoa=CHU_KT,
