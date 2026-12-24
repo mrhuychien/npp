@@ -478,4 +478,10 @@ class TestKiemKe(V.TestKhoMuaVang):
 		frappe.db.delete("NPP Danh Muc Chi Phi", {"ma": "RENT"})
 		_gieo_danh_muc_chi_phi(cai_dat_ban())
 		self.assertEqual(frappe.db.count("NPP Danh Muc Chi Phi"), len(DANH_MUC_CHI_PHI) - 1)
+		# cài app trước khi có công ty: COGS_ADJ gieo không TK → lượt migrate sau điền; TK người dùng chọn thì giữ
+		cogs = frappe.db.get_value("NPP Danh Muc Chi Phi", {"ma": "COGS_ADJ"})
+		for truoc, sau in ((None, cty.default_expense_account), (self.cd.tk_chi_phi_mac_dinh, self.cd.tk_chi_phi_mac_dinh)):
+			frappe.db.set_value("NPP Danh Muc Chi Phi", cogs, "tai_khoan", truoc)
+			_gieo_danh_muc_chi_phi(cai_dat_ban())
+			self.assertEqual(frappe.db.get_value("NPP Danh Muc Chi Phi", cogs, "tai_khoan"), sau)
 		self.assertLess(abs((XH.hom_nay() - frappe.utils.getdate(nowdate())).days), 1)

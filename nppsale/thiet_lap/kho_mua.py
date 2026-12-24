@@ -180,9 +180,15 @@ DANH_MUC_CHI_PHI: tuple = (
 def _gieo_danh_muc_chi_phi(cd_ban) -> None:
 	"""Gieo tám danh mục mig 016 MỘT lần — khi `NPP Danh Muc Chi Phi` còn rỗng (nppsale gieo lúc chạy migration một lần; after_migrate của Frappe chạy
 	mỗi lần migrate — gieo theo mã thiếu là lập lại danh mục người dùng đã xoá). `COGS_ADJ` gắn TK giá vốn hàng bán của công ty (hao hụt kiểm kê)."""
-	if not frappe.db.exists("DocType", "NPP Danh Muc Chi Phi") or frappe.db.count("NPP Danh Muc Chi Phi"):
+	if not frappe.db.exists("DocType", "NPP Danh Muc Chi Phi"):
 		return
 	gv = frappe.get_cached_value("Company", cd_ban.get("cong_ty"), "default_expense_account") if cd_ban.get("cong_ty") else None
+	if frappe.db.count("NPP Danh Muc Chi Phi"):
+		# app cài TRƯỚC khi site có công ty: lượt gieo chưa biết TK giá vốn → điền ở lượt migrate sau; TK người dùng đã chọn thì giữ
+		ten = frappe.db.get_value("NPP Danh Muc Chi Phi", {"ma": "COGS_ADJ", "tai_khoan": ("is", "not set")}) if gv else None
+		if ten:
+			frappe.db.set_value("NPP Danh Muc Chi Phi", ten, "tai_khoan", gv)
+		return
 	for ma, ten, nhom in DANH_MUC_CHI_PHI:
 		frappe.get_doc({"doctype": "NPP Danh Muc Chi Phi", "ma": ma, "ten": ten, "nhom": nhom, "dang_dung": 1,
 			"tai_khoan": gv if ma == "COGS_ADJ" else None}).insert(ignore_permissions=True)
