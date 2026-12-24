@@ -56,7 +56,7 @@ def _cot_hd() -> dict:
 		"posted_by": c("CASE WHEN {t}.`owner` IN ('Administrator', 'Guest') THEN NULL ELSE {t}.`owner` END"),
 		"cancelled_at": c("npp_huy_luc", "gio"), "cancelled_by": c("npp_huy_boi"), "cancel_reason": c("npp_ly_do_huy"),
 		"created_at": c("creation", "gio"), "updated_at": c("modified", "gio"), "soan_luc": c("npp_soan_luc", "gio"),
-		"soan_boi": c("npp_soan_boi"), "tim_kd": c("npp_tim_kd"),
+		"soan_boi": c("npp_soan_boi"), "tim_kd": c("npp_tim_kd"), "discount_pct": c("NULLIF({t}.`npp_giam_pct`, 0)", "so"),
 	}
 
 
@@ -123,6 +123,7 @@ def nap():
 			"unit_name": c("uom"), "conversion_factor": c("conversion_factor", "so"), "quantity": c("qty", "so"), "unit_price": c("rate", "tien"),
 			"line_discount": c("npp_giam_dong", "tien"), "line_total": c("amount", "tien"), "vat_rate": c("npp_thue_suat", "so"),
 			"is_exchange": c("npp_hang_doi", "bool"), "sort_order": c("idx", "so"), "note": c("npp_ghi_chu"),
+			"discount_pct": c("NULLIF({t}.`npp_giam_pct`, 0)", "so"), "gross_unit_price": c("NULLIF({t}.`npp_gia_truoc_giam`, 0)", "so"),
 		},
 		quan_he=[
 			QuanHe("products", "product_id", "id", False, ("sales_invoice_lines_product_id_fkey",)),

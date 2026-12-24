@@ -408,6 +408,7 @@ PHAN_CONG_N = [("K1", "NV_MOT", "primary"), ("K2", "NV_HAI", "primary")]
 # hàng: SKU → (uuid, tên, ĐV cơ sở, {ĐV: hệ số}, NPP)
 HANG_N = {"SP1": (_n(3, 1), "Nước ngọt", "Lon", {"Thùng": 24}, ORG_N), "SP2": (_n(3, 2), "Dầu ăn", "Chai", {}, ORG_N),
 	"SPB": (_n(3, 9), "Hàng B", "Cái", {}, ORG_NB)}
+GIA_VON_N = {"SP1": 8000, "SP2": 60000, "SPB": 1000}  # ô Giá vốn (mig 266 — giá vốn báo cáo khi chưa có giá nhập)
 NCC_N = {"N1": ("c0000000-0000-0000-0000-000000000001", "NCC Một", "N1"), "N2": ("c0000000-0000-0000-0000-000000000002", "NCC Hai", "N2"),
 	"N3": ("c0000000-0000-0000-0000-000000000003", "NCC Ba", None)}
 DM_N = {"RENT": ("f0000000-0000-0000-0000-000000000001", "Thuê kho", "operating"), "SALARY": ("f0000000-0000-0000-0000-000000000002", "Lương", "hr"),
@@ -458,7 +459,7 @@ def sql_seed_n() -> str:
 	for kh, nv, vai in PHAN_CONG_N:
 		q.append(f"INSERT INTO customer_assignments (customer_id, user_id, role, status) VALUES ('{KHACH_N[kh][0]}', '{NGUOI_N[nv][0]}', '{vai}', 'active');")
 	for sku, (i, ten, dv, dvs, org) in HANG_N.items():
-		q.append(f"INSERT INTO products (id, org_id, sku, name, base_unit, vat_rate) VALUES ('{i}', '{org}', '{sku}', {_lit(ten)}, {_lit(dv)}, 0);")
+		q.append(f"INSERT INTO products (id, org_id, sku, name, base_unit, vat_rate, cost_price) VALUES ('{i}', '{org}', '{sku}', {_lit(ten)}, {_lit(dv)}, 0, {GIA_VON_N[sku]});")
 		for dvx, hs in dvs.items():
 			q.append(f"INSERT INTO product_units (product_id, unit_name, conversion) VALUES ('{i}', {_lit(dvx)}, {hs});")
 	for i, ten, ma in NCC_N.values():
@@ -498,8 +499,9 @@ def sql_e2e() -> str:
 		q.append(f"INSERT INTO auth.users (id) VALUES ('{u}');")
 		q.append(f"INSERT INTO users (id, org_id, full_name, role, is_active, created_at) VALUES ('{u}', '{ORG_E}', {_lit(ten)}, '{vai}', true, "
 			"'2026-09-01T00:00:00Z');")
-	q.append(f"INSERT INTO products (id, org_id, sku, name, brand, base_unit, sell_price, status, primary_supplier_id) VALUES ('{i['SP']}', '{ORG_E}', "
-		"'ML1', 'Sữa một lượt', 'Hiệu Một Lượt', 'hộp', 20000, 'active', NULL);")
+	q.append(f"INSERT INTO products (id, org_id, sku, name, brand, base_unit, sell_price, cost_price, status, primary_supplier_id) VALUES ('{i['SP']}', "
+		f"'{ORG_E}', 'ML1', 'Sữa một lượt', 'Hiệu Một Lượt', 'hộp', 20000, 15000, 'active', NULL);")
+	q.append(f"INSERT INTO purchase_price_lists (org_id, product_id, unit_name, price) VALUES ('{ORG_E}', '{i['SP']}', 'thùng', 300000);")
 	q.append(f"INSERT INTO product_units (product_id, unit_name, conversion) VALUES ('{i['SP']}', 'thùng', 24);")
 	q.append(f"INSERT INTO price_lists (id, product_id, unit_name, group_id, price) VALUES (md5('pl-ml-t')::uuid, '{i['SP']}', 'thùng', NULL, 450000), "
 		f"(md5('pl-ml-h')::uuid, '{i['SP']}', 'hộp', NULL, 20000);")
@@ -1444,7 +1446,9 @@ def chay_ts(cas: list[dict]) -> list[dict]:
 
 def san_pham_db(db: str):
 	return psql_json(db, """SELECT COALESCE(jsonb_agg(jsonb_build_object('id', p.id, 'sku', p.sku, 'name', p.name, 'brand', p.brand,
-  'primary_supplier_id', p.primary_supplier_id, 'base_unit', p.base_unit, 'sell_price', p.sell_price,
+  'primary_supplier_id', p.primary_supplier_id, 'base_unit', p.base_unit, 'sell_price', p.sell_price, 'cost_price', p.cost_price,
+  'gia_nhap', COALESCE((SELECT jsonb_agg(jsonb_build_object('unit_name', g.unit_name, 'price', g.price) ORDER BY g.unit_name, g.id)
+                     FROM purchase_price_lists g WHERE g.product_id = p.id), '[]'::jsonb),
   'units', COALESCE((SELECT jsonb_agg(jsonb_build_object('unit_name', u.unit_name, 'conversion', u.conversion) ORDER BY u.unit_name)
                      FROM product_units u WHERE u.product_id = p.id), '[]'::jsonb),
   'price_lists', COALESCE((SELECT jsonb_agg(jsonb_build_object('unit_name', g.unit_name, 'price', g.price, 'group_id', g.group_id) ORDER BY g.id)
@@ -1454,11 +1458,29 @@ def san_pham_db(db: str):
 _SP_CACHE: dict = {}
 
 
-def san_pham_ts(bo: str, c: dict) -> list:
+_THAY_CACHE: dict = {}
+
+
+def hang_nguoi_thay(bo: str, nguoi: str) -> set:
+	"""id mặt hàng mà người ấy đọc được dưới RLS (chạy thật bằng vai authenticated)."""
+	if (bo, nguoi) not in _THAY_CACHE:
+		_THAY_CACHE[bo, nguoi] = set(psql_json(db_cua(bo), f"""BEGIN; SELECT set_config('request.jwt.claim.sub', '{nguoi_cua(bo)[nguoi][0]}', true);
+SET LOCAL ROLE authenticated;
+SELECT COALESCE(json_agg(id), '[]') FROM products;"""))
+	return _THAY_CACHE[bo, nguoi]
+
+
+def san_pham_ts(bo: str, c: dict, nguoi: str, frappe: bool = False) -> list:
 	"""Danh mục mặt hàng cho mã TS (đọc một lần mỗi DB) — 'doi_gia' của lời gọi thay bảng giá chung (VB-E14)."""
 	if bo not in _SP_CACHE:
 		_SP_CACHE[bo] = san_pham_db(db_cua(bo))
 	sp = _SP_CACHE[bo]
+	if frappe:  # Q3: cổng Frappe che cả ô Giá vốn với người thiếu inventory.cost (nppsale chỉ che ở giao diện)
+		sp = [dict(p, cost_price=None, gia_nhap=[]) for p in sp]
+	elif nguoi_cua(bo)[nguoi][2] not in ("owner", "manager", "accountant", "warehouse"):  # RLS purchase_price_lists (mig 234)
+		sp = [dict(p, gia_nhap=[]) for p in sp]
+	thay = hang_nguoi_thay(bo, nguoi)  # RLS products (mig 081): NVBH chỉ đọc được hàng công ty mình làm + hàng không NCC
+	sp = [p for p in sp if p["id"] in thay]
 	if c.get("doi_gia"):
 		sp = [dict(p, price_lists=c["doi_gia"].get(p["sku"], p["price_lists"])) for p in sp]
 	return sp
@@ -1490,8 +1512,7 @@ def ts_gon(r: dict, idm: dict) -> dict:
 				"donVi": [{k: d[k] for k in ("unit", "heSo", "qty", "returnQty", "giaBang", "giaBan", "listed", "revenue", "diff", "returnValue",
 					"diffReturn")} for d in p["donVi"]]} for p in h["products"]]})
 	nv_rs = sorted(({k: h[k] for k in ("id", "orders", "revenue", "cogs", "profit")} for h in x["nv_reports_sales"]), key=lambda h: h["id"] or "")
-	return {"tong": x["tong"], "theo_nv": dict(sorted(x["theo_nv"].items())), "gia_von_xuat": x["gia_von_xuat"], "nv_reports_sales": nv_rs,
-		"gia_von_co_so": dict(sorted(x["gia_von_co_so"].items())), "gia_von_tra": dict(sorted(x["gia_von_tra"].items())),
+	return {"tong": x["tong"], "theo_nv": dict(sorted(x["theo_nv"].items())), "nv_reports_sales": nv_rs,
 		"thu_tu_hd": x["thu_tu_hd"], "nv_phieu_tra": dict(sorted(x["nv_phieu_tra"].items())), "dong": dong,
 		"sl_mat_hang": dict(sorted(x["sl_mat_hang"].items())), "hang_ban_nv": hb}
 
@@ -1620,16 +1641,13 @@ def kich_ban() -> list[dict]:
 			"561.000 (nppsale 729.000); phân bổ tiền theo dòng ±1 đ (name dòng con ngẫu nhiên — R6): so theo HĐ / NV / mặt hàng"],
 		kiem=[("tổng rev / ret / net / cost / gp / nInv / nCust", (1111200, 309440, 801760, 561000, 240760, 3, 3),
 				lambda k: tuple(k[1]["tong"][x] for x in ("rev", "ret", "net", "cost", "gp", "nInv", "nCust"))),
-			("giaVonXuat", 935000, lambda k: k[1]["gia_von_xuat"]),
-			("giaVonCoSo SP1 / SP2 / SP3", (7000, 3000, 333.333333), lambda k: tuple(round(k[1]["gia_von_co_so"][x], 6) for x in ("SP1", "SP2", "SP3"))),
 			("NV An rev / ret / net / cost / gp / nInv / nCust", (774000, 290000, 484000, 345000, 139000, 2, 2),
 				lambda k: tuple(k[1]["theo_nv"]["nv.an@sobc.vn"][x] for x in ("rev", "ret", "net", "cost", "gp", "nInv", "nCust"))),
 			("NV Bình rev / ret / net / cost / gp", (337200, 19440, 317760, 216000, 101760),
 				lambda k: tuple(k[1]["theo_nv"]["nv.binh@sobc.vn"][x] for x in ("rev", "ret", "net", "cost", "gp"))),
 			("phân bổ HĐ1 SP1 / SP2", (483623, 50377), lambda k: tuple(round(tim(k[1]["dong"], ct="HD-0001", sp=x)["tien"]) for x in ("SP1", "SP2"))),
 			("phân bổ HĐ2 SP1 / SP2", (247941, 89259), lambda k: tuple(round(tim(k[1]["dong"], ct="HD-0002", sp=x)["tien"]) for x in ("SP1", "SP2"))),
-			("giảm giá đơn HĐ2 SP1 / SP2", (7353, 2647), lambda k: tuple(round(tim(k[1]["dong"], ct="HD-0002", sp=x)["giam_don"]) for x in ("SP1", "SP2"))),
-			("màn tài chính: giaVonXuat − Σ gv_tra", 729000, lambda k: k[1]["gia_von_xuat"] - sum(v["total"] for v in k[1]["gia_von_tra"].values()))])
+			("giảm giá đơn HĐ2 SP1 / SP2", (7353, 2647), lambda k: tuple(round(tim(k[1]["dong"], ct="HD-0002", sp=x)["giam_don"]) for x in ("SP1", "SP2")))])
 	kb("VB-A06", "S1", "bao_cao_so_ban tháng 11 dưới NV An (RLS NVBH) + số TS", [goi("bao_cao_so_ban", "NV_AN", **T11), ts(0)],
 		lech=[Q1, Q3, Q9, "Frappe: gv SL SP1 96 (Q1 + Q9 — không cộng 72 lon HĐ3 huỷ), SP2 30, SP3 15, mọi tien null; gv_tra.tien null; TS: giá vốn 0 (giao "
 			"diện ẩn giá vốn với NVBH)"],
@@ -1638,7 +1656,7 @@ def kich_ban() -> list[dict]:
 			("Σ tra", 290000, lambda k: tong(k[0]["tra"], "credit_note_amount")), ("dong_tra", 3, lambda k: len(k[0]["dong_tra"])),
 			("gv_tra", [("PT-0001", "SP1", 21000), ("PT-0001", "SP3", 5000), ("PT-0003", "SP1", 168000)], lambda k: bo_ma(k[0]["gv_tra"], "return_id", "product_id", "tien")),
 			("gv (quirk Q9: gồm 72 lon HĐ3 huỷ)", [("SP1", 192, 1344000), ("SP2", 30, 90000), ("SP3", 15, 5000)], lambda k: bo_ma(k[0]["gv"], "product_id", "sl", "tien")),
-			("TS net / cost / giaVonXuat", (484000, 345000, 1439000), lambda k: (k[1]["tong"]["net"], k[1]["tong"]["cost"], k[1]["gia_von_xuat"]))])
+			("TS net / cost", (484000, 345000), lambda k: (k[1]["tong"]["net"], k[1]["tong"]["cost"]))])
 	kb("VB-A07", "S1", "bao_cao_so_ban tháng 11 dưới NV Bình, Kế toán, Quản lý, Thủ kho", [goi("bao_cao_so_ban", "CHU", **T11),
 		goi("bao_cao_so_ban", "NV_BINH", **T11), goi("bao_cao_so_ban", "KT", **T11), goi("bao_cao_so_ban", "QL", **T11), goi("bao_cao_so_ban", "TK", **T11)],
 		lech=[Q1, Q3, "Frappe: NV Bình gv / gv_tra tien null; Kế toán / Quản lý / Thủ kho = Chủ (thủ kho có inventory.cost mặc định)"],
@@ -1693,8 +1711,8 @@ def kich_ban() -> list[dict]:
 			("PT-0002 gắn HD-0002-1, revenue_date 12/11", ("HD-0002-1", "2026-11-12"), lambda k: bo_ma([tim(k[0]["tra"], id="PT-0002")], "invoice_id", "revenue_date")[0]),
 			("gv Chủ", [("SP1", 120, 840000), ("SP2", 28, 84000), ("SP3", 15, 5000)], lambda k: bo_ma(k[0]["gv"], "product_id", "sl", "tien")),
 			("gv_tra không đổi (Σ)", 206000, lambda k: tong(k[0]["gv_tra"], "tien")),
-			("TS rev / net / cost / gp / giaVonXuat", (1101480, 792040, 555000, 237040, 929000), lambda k: (k[4]["tong"]["rev"], k[4]["tong"]["net"],
-				k[4]["tong"]["cost"], k[4]["tong"]["gp"], k[4]["gia_von_xuat"])),
+			("TS rev / net / cost / gp", (1101480, 792040, 555000, 237040), lambda k: (k[4]["tong"]["rev"], k[4]["tong"]["net"],
+				k[4]["tong"]["cost"], k[4]["tong"]["gp"])),
 			("TS NV Bình rev / net / cost / gp", (327480, 308040, 210000, 98040), lambda k: tuple(k[4]["theo_nv"]["nv.binh@sobc.vn"][x] for x in ("rev", "net", "cost", "gp"))),
 			("công nợ HD-0002-1", 308040, lambda k: (lambda r: r["amount"] - r["paid"])(tim(k[6], invoice_id="HD-0002-1"))),
 			("NV An gv (quirk Q9)", [("SP1", 216, 1512000), ("SP2", 48, 144000)], lambda k: bo_ma([g_ for g_ in k[1]["gv"] if g_["product_id"] != "SP3"], "product_id", "sl", "tien")),
@@ -2174,7 +2192,6 @@ def kich_ban() -> list[dict]:
 				bo_ma(k[0]["gv"], "product_id", "sl", "tien"), bo_ma(k[0]["gv_tra"], "return_id", "product_id", "tien"))),
 			("TS tổng rev / ret / net / nInv / nCust / gp", (1130000, 42000, 1088000, 2, 1, 248000), lambda k: tuple(k[1]["tong"][x] for x in ("rev", "ret", "net",
 				"nInv", "nCust", "gp"))),
-			("TS giá vốn xuất / giá vốn trả", (870000, 30000), lambda k: (k[1]["gia_von_xuat"], sum(v["total"] for v in k[1]["gia_von_tra"].values()))),
 			("TS Mặt hàng ML1", (58, "2 thùng 10 hộp"), lambda k: (k[1]["sl_mat_hang"]["ML1"]["sl"], k[1]["sl_mat_hang"]["ML1"]["chu"])),
 			("TS phiếu trả cũ quy về NV A", "nv.a@e2e.vn", lambda k: k[1]["nv_phieu_tra"]["TR-ML-1"]),
 			("TS NV A rev / ret / net / gp", (920000, 42000, 878000, 188000), lambda k: tuple(k[1]["theo_nv"]["nv.a@e2e.vn"][x] for x in ("rev", "ret", "net", "gp"))),
@@ -2452,26 +2469,9 @@ class Ctx:
 			x["gv_tra"] = [dict(g_, tien=None) for g_ in x["gv_tra"]]
 		return x
 
-	def ts_fr(self, i: int) -> dict:
-		"""Lời gọi ts:ban_hang thứ i: chạy lại mã TS trên kết quả bao_cao_so_ban NGUỒN đã thay gv theo luật Frappe (cùng doi_gia)."""
-		c = self.t["goi"][i]
-		nguon = self.t["goi"][c["tu"]]
-		ky, nguoi = nguon.get("tham_so") or {}, nguon["nguoi"]
-		so_ban = dict(self.tho[c["tu"]])
-		so_ban["gv"] = self.gv_fr(c["tu"], ky, tho=True)
-		if self.khong_von(nguoi):
-			so_ban["gv"] = [dict(g_, tien=None) for g_ in so_ban["gv"]]
-			so_ban["gv_tra"] = [dict(g_, tien=None) for g_ in so_ban["gv_tra"]]
-		bo = self._bo(i)
-		return ts_gon(chay_ts([{"ma": self.t["ma"], "so_ban": so_ban, "san_pham": san_pham_ts(bo, c)}])[0], self.idm[bo])
-
 	def pnl_fr(self, i: int, kq: list, ky: dict, nguoi: str) -> list:
-		r = dict(kq[0])
-		xuat = sum(g_["tien"] for g_ in self.gv_fr(i, ky))
-		r["cogs"] = so(decimal.Decimal(str(xuat)) - decimal.Decimal(str(r["returns_cogs"])))
-		if self.khong_von(nguoi):
-			r["cogs"] = r["returns_cogs"] = None
-		return [r]
+		"""mig 266: giá vốn = SL × giá nhập theo ngày HĐ — hai bên một luật; chỉ còn Q3 (che giá vốn với người thiếu inventory.cost)."""
+		return self.che(kq, [0], ("cogs", "returns_cogs")) if self.khong_von(nguoi) else kq
 
 	@staticmethod
 	def che(kq: list, dong, khoa) -> list:
@@ -2486,10 +2486,6 @@ class Ctx:
 		ra = {}
 		for i, c in enumerate(self.t["goi"]):
 			h = c["ham"]
-			if h == "ts:ban_hang":
-				if not self.bo_qua(self.t["goi"][c["tu"]]) and c["tu"] in self.tho:
-					ra[i] = self.ts_fr(i)
-				continue
 			if h not in HAM_GIA_VON or i not in self.tho or self.bo_qua(c):
 				continue
 			ts_ = c.get("tham_so") or {}
@@ -2683,9 +2679,9 @@ CAN_FRAPPE = {
 	"bao_cao_ton_kho": "đã có (P4 M9 — rpc/kho.py)",
 	"dashboard_summary": "P6-3", "dashboard_channel_revenue": "P6-3", "dashboard_top_customers": "P6-3",
 	"hang_khach_da_lay": "P6-4", "my_sales_target": "P6-4 (trả 0 tới P7 — NPP Cau Hinh Luong)",
-	"finance_pnl": "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)",
-	"finance_cash_flow": "P6-5 + cổng payable_payments (P4 — đã có) + expenses (P7 — Q14)",
-	"finance_balance_sheet": "P6-5 + payables / payable_payments (P4 — đã có) + expenses (P7 — Q14)",
+	"finance_pnl": "P6-5 (đã có — nppsale.rpc.tai_chinh)",
+	"finance_cash_flow": "P6-5 (đã có — nppsale.rpc.tai_chinh)",
+	"finance_balance_sheet": "P6-5 (đã có — nppsale.rpc.tai_chinh)",
 	"payables_summary": "đã có (P4 M3)", "payables_by_supplier": "đã có (P4 M3)",
 	"receivables_summary": "đã có (P3d)", "receivables_by_customer": "đã có (P3d)", "receivables_by_rep": "đã có (P3d)",
 	"bao_cao_cong_no": "đã có (P3d)", "stock_value_summary": "đã có (rpc/kho.py)", "cash_received_total": "đã có (P3d)",
@@ -2729,6 +2725,20 @@ HUONG_DAN_FRAPPE = [
 ]
 
 
+# mig 266 (chủ nhà 10/12/2026: "lấy luôn giá bán - giá nhập"): giá vốn báo cáo = SL × giá nhập hiện tại theo NGÀY HĐ / ngày trừ doanh số, không còn
+# giá phiếu xuất theo ngày ghi sổ như lúc viết đặc tả — số đặc tả của các mục này hết hiệu lực, tin số chạy (TS và SQL ra cùng số).
+LD_266 = "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
+LECH_266 = {
+	("VB-A05", "tổng rev / ret / net / cost / gp / nInv / nCust"), ("VB-A05", "NV An rev / ret / net / cost / gp / nInv / nCust"),
+	("VB-A06", "TS net / cost"), ("VB-A11", "TS rev / net / cost / gp"),
+	*(("VB-A16", x) for x in ("pnl T11 Chủ", "pnl T11 NV An", "pnl T11 NV Bình", "pnl T10 Chủ", "pnl T12 Chủ",
+		"xuất = cogs + returns_cogs (Chủ T11) = giaVonXuat VB-A05")),
+	("VB-E01", "TS tổng rev / ret / net / nInv / nCust / gp"), ("VB-E01", "TS NV A rev / ret / net / gp"), ("VB-E01", "TS NV B rev / ret / net / gp"),
+	("VB-E06", "pnl T10 revenue / cogs"), ("VB-E06", "pnl T11 cogs"), ("VB-E07", "finance_pnl(15/11).returns_cogs trước"),
+	("VB-E07", "finance_pnl(15/11).returns_cogs sau"), ("VB-E08", "pnl T11 cogs"),
+}
+
+
 def main():
 	ap = argparse.ArgumentParser()
 	ap.add_argument("--chi", help="chỉ in các kịch bản có mã bắt đầu bằng (phẩy ngăn) — không ghi tệp")
@@ -2746,7 +2756,9 @@ def main():
 		for i, c in enumerate(t["goi"]):
 			if c["ham"] == "ts:ban_hang":
 				bo = c.get("bo") or t["bo"]
-				ca_ts.append({"ma": f"{t['ma']}#{i}", "so_ban": doc[(t["ma"], c["tu"])]["kq"], "san_pham": san_pham_ts(bo, c)})
+				ca_ts.append({"ma": f"{t['ma']}#{i}", "so_ban": doc[(t["ma"], c["tu"])]["kq"], "san_pham": san_pham_ts(bo, c, t["goi"][c["tu"]]["nguoi"])})
+				if Ctx(t, {}, {}).khong_von(t["goi"][c["tu"]]["nguoi"]):
+					ca_ts.append(ca_ts[-1] | {"ma": f"{t['ma']}#{i}:fr", "san_pham": san_pham_ts(bo, c, t["goi"][c["tu"]]["nguoi"], frappe=True)})
 	for t in K:
 		for i, c in enumerate(t["goi"]):
 			if c["ham"] == "ts:xnt":
@@ -2790,6 +2802,9 @@ def main():
 		# Frappe: luật tự động (Ctx.tu_dong) rồi luật riêng của kịch bản (đè); chốt — kỳ vọng hiệu lực của MỌI lời gọi có giá vốn theo luật Frappe
 		cx = Ctx(t, tho, idm)
 		fr = cx.tu_dong(k)
+		for i, c in enumerate(t["goi"]):
+			if (x := kq_ts.get(f"{t['ma']}#{i}:fr")) is not None:
+				fr[i] = ts_gon(x, idm[c.get("bo") or t["bo"]])
 		if t.get("fr"):
 			fr.update(t["fr"](cx, k))
 		for i, v in fr.items():
@@ -2820,6 +2835,8 @@ def main():
 			dt = json.loads(json.dumps(dac_ta, default=str))
 			cy = json.loads(json.dumps(chay_, default=str))
 			x_ = {"muc": nhan, "dac_ta": dt, "chay": cy, "khop": dt == cy}
+			if (t["ma"], nhan) in LECH_266:
+				ly = [LD_266]
 			if ly and not x_["khop"]:
 				x_["ly_do_lech"] = ly[0]  # lệch ĐÃ GIẢI THÍCH (sổ dựng lại / đặc tả sót) — tin số chạy thật
 			dc.append(x_)
@@ -2879,11 +2896,12 @@ def main():
 				for k, v in NGUOI_N.items()},
 			"khach": {v[2]: {"ten": v[1], "han_muc": v[3], **({"npp": "B"} if v[4] == ORG_NB else {})} for v in KHACH_N.values()},
 			"phan_cong": [{"khach": KHACH_N[a_][2], "nv": NGUOI_N[b_][3], "vai_tro": c_, "trang_thai": "active"} for a_, b_, c_ in PHAN_CONG_N],
-			"hang": {("B:" if v[4] == ORG_NB else "") + k: {"ten": v[1], "dv_co_so": v[2], "quy_doi": v[3], "vat": 0} for k, v in HANG_N.items()},
+			"hang": {("B:" if v[4] == ORG_NB else "") + k: {"ten": v[1], "dv_co_so": v[2], "quy_doi": v[3], "vat": 0, "gia_von": GIA_VON_N[k]} for k, v in HANG_N.items()},
 			"ncc": {v[1]: {"ma": v[2]} for v in NCC_N.values()}, "danh_muc_chi_phi": {k: {"ten": v[1], "nhom": v[2]} for k, v in DM_N.items()},
 			"gio_hat_giong": GIO_SEED_N, "gio_doc": GIO_DOC_N},
 		"E2E": {"nguoi": {k: {"ten": v[1], "vai": v[2], "email": v[3]} for k, v in NGUOI_E.items()}, "khach": {v: k for k, v in SDT_E.items()},
-			"hang": {"ML1": {"ten": "Sữa một lượt", "thuong_hieu": "Hiệu Một Lượt", "dv_co_so": "hộp", "quy_doi": {"thùng": 24}, "gia_ban": 20000,
+			"hang": {"ML1": {"ten": "Sữa một lượt", "thuong_hieu": "Hiệu Một Lượt", "dv_co_so": "hộp", "quy_doi": {"thùng": 24}, "gia_ban": 20000, "gia_von": 15000,
+				"gia_nhap": {"thùng": 300000},
 				"bang_gia_chung": {"thùng": 450000, "hộp": 20000}}}, "gio_doc": GIO_DOC_E},
 	}
 	tep = {"ghi_chu": "Sinh bởi tools/vang_bao_cao.py — hàm + trigger + RLS thật của nppsale (schema_full.sql, Postgres nháp, đồng hồ ghim) + mã TS thật của giao "

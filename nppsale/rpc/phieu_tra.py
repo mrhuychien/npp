@@ -23,7 +23,7 @@ docs/chuyen-doi/blueprint/00_quyet_dinh_trien_khai.md mục Q6.
 from __future__ import annotations
 
 import frappe
-from frappe.utils import flt, nowdate
+from frappe.utils import flt, get_datetime, nowdate
 
 from nppsale.cong.loi import NppLoi
 from nppsale.cong.sql import LoiCong
@@ -1286,6 +1286,21 @@ def go_phieu_khoi_hd(hd: str) -> list[str]:
 	return ds
 
 
+def doi_khach_phieu(don: str, khach: str, them: list[str]) -> None:
+	"""Phần phiếu trả của _doi_khach_lap_lai_ap (mig 261): phiếu chưa huỷ, đang không bám HĐ — theo đơn hoặc sắp gắn lại vào tờ mới — sang khách
+	mới. Tờ ghi có CÓ KHO của phiếu tự lập đã hoàn thành mang tên khách cũ (bút toán, sổ kho) → huỷ ở đây, `sau_lap_lai` lập lại theo khách mới;
+	hàng nhập lại đã bán tiếp thì lõi không cho đảo (RETURN_STOCK_USED) — nppsale chỉ đổi tên khách nên không vướng."""
+	ds = set(them) | set(frappe.get_all(DT, filters={"don_hang": don}, pluck="name"))
+	for ten in sorted(ds):
+		doc = frappe.get_doc(DT, ten)
+		if doc.hoa_don or doc.trang_thai == "cancelled" or doc.khach_hang == khach:
+			continue
+		if doc.to_ghi_co and frappe.db.get_value("Sales Invoice", doc.to_ghi_co, ["docstatus", "update_stock"]) == (1, 1):
+			_huy_chung_tu("Sales Invoice", doc.to_ghi_co)
+		doc.khach_hang = khach
+		_luu_rpc(doc, {"khach_hang"})
+
+
 def sau_lap_lai(hd_cu: str, hd_moi: str, v_rets: list[str], sua: int, nho: list[tuple[str, str]], nv_cu: str | None, cd) -> None:
 	"""Phần cuối reissue_invoice sau post_invoice của tờ mới: gắn lại v_rets (tự lập giữ trạng thái + cờ), phiếu bị chính lượt sửa làm rỗng
 	→ Nháp rời HĐ (cờ tự sinh giữ — mig 152 / 158), NV đứng tên theo tờ cũ (mig 182), gắn lại phiếu đã nhập kho (`gan_lai` — mig 210), rồi
@@ -1315,5 +1330,9 @@ def sau_lap_lai(hd_cu: str, hd_moi: str, v_rets: list[str], sua: int, nho: list[
 		to = frappe.db.get_value("Sales Invoice", doc.to_ghi_co, ["docstatus", "update_stock"], as_dict=True) if doc.to_ghi_co else None
 		if to and to.docstatus == 1 and to.update_stock:
 			frappe.db.set_value("Sales Invoice", doc.to_ghi_co, {"npp_hoa_don_goc": hd_moi, "npp_nhan_vien": doc.nhan_vien},
+				update_modified=False)
+		elif to and to.docstatus == 2 and to.update_stock and doc.trang_thai == "completed":  # doi_khach_phieu vừa huỷ: lập lại, cùng kho + giờ
+			zone = "date" if doc.kho_nhan == cd.kho_can_date else "sale"
+			doc.db_set("to_ghi_co", _lap_to_ghi_co_co_kho(doc, doc.kho_nhan, zone, get_datetime(doc.hoan_thanh_luc), cd, doc.to_ghi_co),
 				update_modified=False)
 	dong_bo_to_ghi_co(hd_moi, cd)

@@ -165,10 +165,10 @@ class TestXuatHang(IntegrationTestCase):
 		return ra
 
 	def _ct(self, don: str, tra_ve: list, tra_ve_huy: list) -> dict:
-		so = doc({"bang": "sales_orders", "select": "status, completed_at, cancel_reason, cancelled_at",
+		so = doc({"bang": "sales_orders", "select": "status, completed_at, cancel_reason, cancelled_at, discount_pct",
 			"loc": [{"op": "eq", "cot": "id", "gt": don}]}, ADMIN)["data"][0]
 		hds = doc({"bang": "sales_invoices", "select": "id, invoice_code, status, invoice_date, due_date, payment_terms, subtotal, vat, total, "
-			"notes, sales_user_id, cancel_reason, cancelled_at, cancelled_by, lines:sales_invoice_lines(product_id, unit_name, conversion_factor, quantity, unit_price, line_discount, "
+			"notes, sales_user_id, cancel_reason, cancelled_at, cancelled_by, discount_pct, lines:sales_invoice_lines(discount_pct, gross_unit_price, product_id, unit_name, conversion_factor, quantity, unit_price, line_discount, "
 			"line_total, vat_rate, is_exchange, order_line_id, sort_order)", "loc": [{"op": "eq", "cot": "order_id", "gt": don}],
 			"thu_tu": [{"cot": "id"}]}, ADMIN)["data"]
 
@@ -184,10 +184,10 @@ class TestXuatHang(IntegrationTestCase):
 			hd.append({"ma": h["invoice_code"], "status": h["status"], "ngay": ngay(h["invoice_date"]), "han": ngay(h["due_date"]),
 				"dieu_khoan": h["payment_terms"], "subtotal": _so(h["subtotal"]), "vat": _so(h["vat"]), "total": _so(h["total"]),
 				"ghi_chu": h["notes"], "sales_user": self.nguoi_cua.get(h["sales_user_id"]), "huy_ly_do": h["cancel_reason"],
-				"co_huy_luc": h["cancelled_at"] is not None, "huy_boi": self.nguoi_cua.get(h["cancelled_by"]),
+				"co_huy_luc": h["cancelled_at"] is not None, "huy_boi": self.nguoi_cua.get(h["cancelled_by"]), "pct": _so(h["discount_pct"]),
 				"dong": [{"sp": x["product_id"], "dv": x["unit_name"], "hs": _so(x["conversion_factor"]), "sl": _so(x["quantity"]),
 					"gia": _so(x["unit_price"]), "giam": _so(x["line_discount"]), "tien": _so(x["line_total"]), "thue": _so(x["vat_rate"]),
-					"doi": x["is_exchange"], "noi_don": x["order_line_id"] is not None} for x in dong],
+					"doi": x["is_exchange"], "pct": _so(x["discount_pct"]), "gia_goc": _so(x["gross_unit_price"]), "noi_don": x["order_line_id"] is not None} for x in dong],
 				"lo": lo_cua_hd(h["id"]),
 				"cong_no": [{"so_tien": _so(x["amount"]), "da_thu": _so(x["paid"]), "han": ngay(x["due_date"]), "status": x["status"],
 					"nv": self.nguoi_cua.get(x["sales_user_id"])} for x in no] or None})
@@ -201,23 +201,25 @@ class TestXuatHang(IntegrationTestCase):
 			"select": "product_id, unit_name, quantity, invoiced_qty", "loc": [{"op": "eq", "cot": "order_id", "gt": don}]}, ADMIN)["data"])
 		return {"tra_ve": tra_ve, "tra_ve_huy": tra_ve_huy,
 			"don": {"status": so["status"], "co_completed_at": so["completed_at"] is not None, "cancel_reason": so["cancel_reason"],
-				"co_cancelled_at": so["cancelled_at"] is not None, "lich_su": lich_su, "dong_don": dong_don or None},
+				"co_cancelled_at": so["cancelled_at"] is not None, "pct": _so(so["discount_pct"]), "lich_su": lich_su, "dong_don": dong_don or None},
 			"thong_bao": tb or None, "hd": hd or None, "ton_lo": ton_lo([x[0] for x in self.vang["nen"]["lo"]])}
 
 	@staticmethod
 	def _chuan_mong(ct: dict) -> dict:
 		ct = json.loads(json.dumps(ct))
 		for h in ct.get("hd") or []:
-			for k in ("subtotal", "vat", "total"):
+			for k in ("subtotal", "vat", "total", "pct"):
 				h[k] = _so(h[k])
 			for x in h.get("dong") or []:
-				for k in ("hs", "sl", "gia", "giam", "tien", "thue"):
+				for k in ("hs", "sl", "gia", "giam", "tien", "thue", "pct", "gia_goc"):
 					x[k] = _so(x[k])
 			for c in h.get("cong_no") or []:
 				for k in ("so_tien", "da_thu"):
 					c[k] = _so(c[k])
 			h["lo"] = [[a, b, _so(c)] for a, b, c in h["lo"]] if h.get("lo") else None
 		ct["ton_lo"] = {k: _so(v) for k, v in (ct.get("ton_lo") or {}).items()}
+		if ct.get("don"):
+			ct["don"]["pct"] = _so(ct["don"].get("pct"))
 		if ct.get("don") and ct["don"].get("dong_don"):
 			ct["don"]["dong_don"] = [[a, b, _so(c), _so(d)] for a, b, c, d in ct["don"]["dong_don"]]
 		for x in ct.get("tra_ve") or []:

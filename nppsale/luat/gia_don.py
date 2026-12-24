@@ -56,6 +56,33 @@ def thue_hop_le(v) -> float | None:
 	return float(d.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP))
 
 
+def pct_hop_le(v) -> float | None:
+	"""_pct_hop_le (mig 268): % giảm như người dùng gõ — chữ số thuần, 0 < x ≤ 100, tối đa 2 số lẻ; còn lại → None (gõ bằng tiền / không giảm)."""
+	if v is None or isinstance(v, bool) or not re.fullmatch(r"\s*[0-9]{1,3}(\.[0-9]{1,10})?\s*", str(v)):
+		return None
+	d = Decimal(str(v).strip())
+	return float(d) if 0 < d <= 100 and d == d.quantize(Decimal("0.01")) else None
+
+
+def gia_hop_le(v) -> float | None:
+	"""_gia_hop_le (mig 268): đơn giá trước khoản giảm % — số không âm, không hợp lệ → None."""
+	if v is None or isinstance(v, bool) or not re.fullmatch(r"\s*[0-9]{1,15}(\.[0-9]{1,10})?\s*", str(v)):
+		return None
+	return float(str(v).strip())
+
+
+def pct_dong(pct, gia_goc) -> dict:
+	"""% giảm dòng + đơn giá trước khoản giảm: đi đôi — không có % thì không giữ giá gốc."""
+	p = pct_hop_le(pct)
+	return {"pct": p, "gia_goc": gia_hop_le(gia_goc) if p is not None else None}
+
+
+def giam_don_mang_sang(giam_don, tien_don, tien_xuat) -> Decimal:
+	"""_giam_don_xuat_mac_dinh (mig 268): xuất hàng không gửi giảm giá → lấy của đơn; xuất thiếu hàng thì theo tỉ lệ tiền hàng xuất."""
+	g, d, x = _d(giam_don), _d(tien_don), _d(tien_xuat)
+	return Decimal(lam_tron(g * x / d)) if d > 0 and x < d else g
+
+
 @dataclass
 class QuyenGiam:
 	"""_quyen_giam_cua(uid): chủ / kế toán (hoặc người gọi không phải NV — việc nền) toàn quyền; NV khác theo cờ + trần (mig 185)."""

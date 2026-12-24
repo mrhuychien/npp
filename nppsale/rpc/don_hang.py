@@ -26,7 +26,7 @@ from frappe.utils import nowdate
 
 from nppsale.cong.bang.don_hang import VAI_XEM_DON
 from nppsale.cong.loi import NppLoi
-from nppsale.cong.ngu_canh import co_quyen, hien_tai
+from nppsale.cong.ngu_canh import hien_tai
 from nppsale.cong.sql import LoiCong
 from nppsale.luat import gia_don as L
 from nppsale.npp_he_thong.doctype.npp_nhat_ky_don.npp_nhat_ky_don import ghi_nhat_ky_don
@@ -143,15 +143,13 @@ def _thay_don(nc, ten: str) -> bool:
 	return bool(frappe.db.sql(f"SELECT 1 FROM `tabSales Order` so WHERE so.`name` = %(ten)s AND {sql}", dict(tham, ten=ten)))
 
 
-def _thay_don_moi(nc, nguoi_dung_ten: str, khach: str, trang_thai: str) -> bool:
+def _thay_don_moi(nc, nguoi_dung_ten: str, trang_thai: str) -> bool:
 	"""sales_order_select trên dòng sắp ghi (RETURNING của INSERT phải đọc lại được dòng ấy)."""
 	if nc.bo_qua_rls:
 		return True
 	if trang_thai == "draft" and nguoi_dung_ten != nc.user:
 		return False
-	if nc.vai in VAI_XEM_DON or co_quyen(nc, "customer.view_all") or nguoi_dung_ten == nc.user:
-		return True
-	return bool(frappe.db.exists("NPP Phan Cong Khach", {"khach": khach, "nhan_vien": nc.user, "trang_thai": "active"}))
+	return nc.vai in VAI_XEM_DON or nguoi_dung_ten == nc.user  # mig 262: khách đang phân công không mở đơn của người khác
 
 
 def _tim_theo_crid(nc, crid: str) -> str | None:
@@ -185,6 +183,7 @@ def _doc_dong(l: dict) -> dict:
 		"he_so": _so(l.get("conversion_factor"), 1),
 		"ghi_chu": _chu(l.get("note")) or None,
 		"thue": L.thue_hop_le(_chu(l.get("vat_rate"))),
+		**L.pct_dong(_chu(l.get("discount_pct")), _chu(l.get("gross_unit_price"))),
 	}
 
 
@@ -224,7 +223,8 @@ def _dong_so(d: dict, gia_bang: float, kho: str, cong_ty: str) -> dict:
 	ra = {"item_code": d["hang"], "qty": d["sl"], "uom": d["don_vi"], "conversion_factor": d["he_so"], "rate": gia,
 		"price_list_rate": float(gia_bang or 0), "discount_percentage": 0, "discount_amount": 0, "margin_type": "",
 		"margin_rate_or_amount": 0, "warehouse": kho, "item_tax_template": mau_thue_dong(thue, cong_ty), "npp_thue_suat": thue,
-		"npp_giam_dong": float(d["giam"] or 0), "additional_notes": d["ghi_chu"]}
+		"npp_giam_dong": float(d["giam"] or 0), "additional_notes": d["ghi_chu"], "npp_giam_pct": d.get("pct") or 0,
+		"npp_gia_truoc_giam": d.get("gia_goc") or 0}
 	if gia_bang and gia < gia_bang:
 		ra["discount_amount"] = float(gia_bang) - gia
 	return ra
@@ -255,7 +255,7 @@ def create_order_with_lines(p=None):
 	_kiem_nguoi_dung_ten(nc, nguoi_dung_ten)
 	if not nc.bo_qua_rls and nc.vai not in VAI_LAP_DON:
 		raise _rls("sales_orders")
-	if not _thay_don_moi(nc, nguoi_dung_ten, khach, trang_thai):
+	if not _thay_don_moi(nc, nguoi_dung_ten, trang_thai):
 		raise _rls("sales_orders")
 	if trang_thai not in TRANG_THAI:
 		raise LoiCong("23514", 'new row for relation "sales_orders" violates check constraint "chk_sales_orders_status_v2"')
@@ -307,6 +307,7 @@ def create_order_with_lines(p=None):
 		"payment_terms_template": dieu_khoan, "disable_rounded_total": 1, "taxes_and_charges": cd.mau_thue_ban,
 		"npp_trang_thai": trang_thai, "npp_nhan_vien": nguoi_dung_ten, "npp_client_request_id": crid, "npp_lan_sua": 0,
 		"npp_ly_do_canh_bao": _chu(o.get("approval_reason")) or None, "npp_ghi_chu": _chu(o.get("notes")) or None,
+		"npp_giam_pct": L.pct_hop_le(_chu(o.get("discount_pct"))) or 0,  # % như đã gõ (mig 268) — chỉ để hiện
 		"npp_giam_gia_don": chenh_don, "npp_tru_hang_tra": max(0, L.lam_tron(sub_c + vat_c - tong_c)),
 	})
 	for d in dong:

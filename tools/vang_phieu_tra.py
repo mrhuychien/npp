@@ -327,6 +327,7 @@ CREATE OR REPLACE FUNCTION public._vang_anh_chup() RETURNS jsonb LANGUAGE sql AS
         'co_hoan_thanh', r.completed_at IS NOT NULL, 'zone', r.destination_zone, 'ly_do', r.reason, 'ghi_chu', r.notes,
         'ly_do_huy', r.cancel_reason, 'co_huy_luc', r.cancelled_at IS NOT NULL,
         'hd', (SELECT si.invoice_code FROM sales_invoices si WHERE si.id = r.invoice_id), 'co_don', r.order_id IS NOT NULL,
+        'kh', (SELECT k.store_name FROM customers k WHERE k.id = r.customer_id),
         'nv', (SELECT u.full_name FROM users u WHERE u.id = r.sales_user_id),
         'nguoi_lap', (SELECT u.full_name FROM users u WHERE u.id = r.requested_by),
         'hoan_thanh_boi', (SELECT u.full_name FROM users u WHERE u.id = r.completed_by),
@@ -339,18 +340,23 @@ CREATE OR REPLACE FUNCTION public._vang_anh_chup() RETURNS jsonb LANGUAGE sql AS
         'hd', (SELECT si.invoice_code FROM sales_invoices si WHERE si.id = c.invoice_id),
         'pt', (SELECT r.return_code FROM returns r WHERE r.id = c.return_id), 'dau_ky', c.opening_balance,
         'so_tien', c.amount, 'da_thu', c.paid, 'status', c.status,
+        'kh', (SELECT k.store_name FROM customers k WHERE k.id = c.customer_id),
         'nv', (SELECT u.full_name FROM users u WHERE u.id = c.sales_user_id))
       ORDER BY (SELECT si.invoice_code FROM sales_invoices si WHERE si.id = c.invoice_id) NULLS LAST,
         (SELECT r.return_code FROM returns r WHERE r.id = c.return_id) NULLS LAST, c.amount) FROM receivables c WHERE c.org_id = '{ORG}'),
     'hd', (SELECT jsonb_agg(jsonb_build_object('ma', si.invoice_code, 'status', si.status, 'ngay', si.invoice_date, 'han', si.due_date,
         'subtotal', si.subtotal, 'vat', si.vat, 'total', si.total, 'huy_ly_do', si.cancel_reason,
+        'kh', (SELECT k.store_name FROM customers k WHERE k.id = si.customer_id),
         'sales_user', (SELECT u.full_name FROM users u WHERE u.id = si.sales_user_id),
         'dong', (SELECT jsonb_agg(jsonb_build_object('sp', (SELECT p.sku FROM products p WHERE p.id = l.product_id), 'dv', l.unit_name,
             'hs', l.conversion_factor, 'sl', l.quantity, 'gia', l.unit_price, 'giam', l.line_discount, 'tien', l.line_total,
             'thue', l.vat_rate, 'doi', l.is_exchange, 'noi_don', l.order_line_id IS NOT NULL) ORDER BY l.sort_order)
           FROM sales_invoice_lines l WHERE l.invoice_id = si.id)
       ) ORDER BY si.invoice_seq, si.reissue_no) FROM sales_invoices si WHERE si.org_id = '{ORG}'),
-    'don', (SELECT jsonb_agg(jsonb_build_object('status', so.status,
+    'don', (SELECT jsonb_agg(jsonb_build_object('status', so.status, 'lan_sua', so.edit_no,
+        'kh', (SELECT k.store_name FROM customers k WHERE k.id = so.customer_id),
+        'nk_doi_khach', (SELECT jsonb_agg(a.changes->'doi_khach' ORDER BY a.created_at) FROM order_activity_log a
+          WHERE a.order_id = so.id AND a.action = 'edit_after_complete' AND a.changes ? 'doi_khach'),
         'dong_don', (SELECT jsonb_agg(jsonb_build_array((SELECT p.sku FROM products p WHERE p.id = l.product_id), l.unit_name, l.quantity,
             l.invoiced_qty) ORDER BY (SELECT p.sku FROM products p WHERE p.id = l.product_id), l.unit_name, l.quantity)
           FROM sales_order_lines l WHERE l.order_id = so.id)) ORDER BY so.created_at, so.ctid) FROM sales_orders so WHERE so.org_id = '{ORG}'),
@@ -493,7 +499,7 @@ def tinh_huong() -> list[dict]:
 	th("g09h_ke_toan_khach_moi", lap("accountant", {"customer_id": "@C2", "status": "draft"}, [dt(gia=10000)]))
 	for ma, head, ls in (("g10a_khong_dong", {}, []), ("g10b_gia_am", {}, [dt(gia=-5)]), ("g10c_thue_qua", {}, [dt(thue=1.5)]),
 			("g10d_ly_do_phieu_la", {"reason": "khac"}, [dt()]), ("g10e_ly_do_dong_la", {}, [dt(reason="khac")]),
-			("g10f_sl_0", {}, [dt(sl=0)]), ("g10g_sl_am", {}, [dt(sl=-2), dt(dv="Thung", gia=1000)]),
+			("g10f_sl_0", {}, [dt(sl=0)]), ("g10g_sl_am", {}, [dt(sl=-2), dt(dv="Thung", gia=184000)]),
 			("g10h_thieu_don_vi", {}, [{"product_id": "@P1", "quantity": 2, "unit_price": 9000, "vat_rate": 0}]),
 			("g10i_thieu_so_luong", {}, [{"product_id": "@P1", "unit_name": "Lon", "unit_price": 9000}]),
 			("g10j_thieu_mat_hang", {}, [{"unit_name": "Lon", "quantity": 1, "unit_price": 9000}]),
@@ -813,6 +819,45 @@ def tinh_huong() -> list[dict]:
 	th("g65b_vung_kho_sai", ghi("owner", f"INSERT INTO returns (org_id, customer_id, requested_by, status, destination_zone) VALUES "
 		f"('{ORG}', @C2, @u:owner, 'draft', 'kho')", {"bang": "returns", "hanh_dong": "insert", "gia_tri": {"customer_id": "@C2",
 			"status": "draft", "destination_zone": "kho"}}))
+
+	# ---------------------------------------------------------------- nhóm 8: sàn giá trả (mig 263) — nền hd_giam bán Lon 9.500, Thùng 220.000
+	c1 = {"customer_id": "@C1"}
+	th("g70a_san_bien", pos("sales_a", {**c1, "lines": [dt(gia=7600)]}), pos("sales_a", {**c1, "lines": [dt(gia=7599)]}),
+		pos("sales_a", {**c1, "lines": [dt(gia=7598)]}))
+	th("g70b_san_dung_don_vi", pos("sales_a", {**c1, "lines": [dt(dv="Thung", gia=184000)]}), pos("sales_a", {**c1, "lines": [dt(dv="Thung", gia=183998)]}))
+	th("g70c_san_theo_nhom_khach", pos("sales_a", {"customer_id": "@C2", "lines": [dt(gia=7990)]}))
+	th("g70d_san_mien", pos("owner", {**c1, "lines": [dt(gia=0)]}), pos("sales_a", {**c1, "lines": [dt(gia=0, doi=True)]}),
+		pos("sales_a", {**c1, "lines": [dt("@P3", "Goi", gia=10, thue=0)]}), pos("manager", {**c1, "lines": [dt(gia=100)]}))
+	re_hon = _hd_c1("g70e", "owner", [dong(sl=5, gia=6000)], sales_user_id="@u:sales_a")
+	th("g70e_san_theo_gia_da_ban", *re_hon, pos("sales_a", {**c1, "invoice_id": "@hd", "lines": [dt(gia=6000)]}),
+		pos("sales_a", {**c1, "invoice_id": "@hd", "lines": [dt(gia=5998)]}))
+	th("g70f_sua_dong_khong_ha_gia", pos("owner", {**c1, "lines": [dt(gia=5000)]}), gan("owner", "sales_a"),
+		ghi("manager", "UPDATE return_lines SET quantity = 3 WHERE return_id = :pt", {"bang": "return_lines", "hanh_dong": "update",
+			"gia_tri": {"quantity": 3}, "loc": [{"op": "eq", "cot": "return_id", "gt": "@pt"}]}),
+		ghi("manager", "UPDATE return_lines SET unit_price = 4000 WHERE return_id = :pt", {"bang": "return_lines", "hanh_dong": "update",
+			"gia_tri": {"unit_price": 4000}, "loc": [{"op": "eq", "cot": "return_id", "gt": "@pt"}]}))
+	th("g70g_doi_thanh_tra", pos("sales_a", {**c1, "lines": [dt(gia=0, doi=True)]}),
+		ghi("sales_a", "UPDATE return_lines SET is_exchange = false WHERE return_id = :pt", {"bang": "return_lines", "hanh_dong": "update",
+			"gia_tri": {"is_exchange": False}, "loc": [{"op": "eq", "cot": "return_id", "gt": "@pt"}]}))
+	th("g70h_tra_kem_don", don("sales_a", L2, "g70h", tra=TRA, dong_tra=[dt(gia=7000)]))
+	th("g70i_tra_them_luc_xuat", don("sales_a", L2, "g70i"), xuat("manager", [(0, {})], return_adds=[dt(gia=7000)]))
+
+	# ---------------------------------------------------------------- nhóm 9: Sửa HĐ đổi khách (mig 261)
+	th("g71a_doi_khach", *_hd_c1("g71a"), sua("owner", [(0, {})], customer_id="@C2"))
+	th("g71b_doi_khach_cung_khach", *_hd_c1("g71b"), sua("owner", [(0, {})], customer_id="@C1"))
+	th("g71c_khach_khong_co", *_hd_c1("g71c"), sua("owner", [(0, {})], customer_id="@P1"))
+	th("g71d_da_thu", *_hd_c1("g71d"), goi("owner", "create_cash_receipt",
+		"jsonb_build_object('customer_id', @C1, 'method', 'cash', 'lines', jsonb_build_array(jsonb_build_object('receivable_id', "
+		"(SELECT id FROM receivables WHERE invoice_id = :hd), 'amount', 1000)))", {"p": {"customer_id": "@C1", "method": "cash", "lines": [
+			{"receivable_id": "@no", "amount": 1000}]}}), sua("owner", [(0, {})], customer_id="@C2"))
+	kem = [_don_tra("g71e", lines=[dong(sl=4, gia=9500)], dong_tra=[dt(sl=1)]), xuat("owner", [(0, {})])]
+	th("g71e_doi_khach_phieu_cho", *kem, sua("owner", [(0, {})], customer_id="@C2"), hoan("owner"))
+	th("g71f_doi_khach_giu_nhap_kho", *kem, hoan("owner"), sua("owner", [(0, {})], customer_id="@C2", tra_da_nhap="giu"))
+	th("g71g_doi_khach_lam_lai", *kem, hoan("owner"), sua("owner", [(0, {})], customer_id="@C2", tra_da_nhap="lam_lai"))
+	tl = [*_hd_c1("g71h"), pos("owner", {**c1, "invoice_id": "@hd", "complete": True, "zone": "sale", "lines": [dt()]})]
+	th("g71h_doi_khach_phieu_tu_lap_da_xong", *tl, sua("owner", [(0, {})], customer_id="@C2"), huy_pt("owner", "x"))
+	th("g71i_doi_khach_tra_them", *_hd_c1("g71i"), sua("owner", [(0, {})], customer_id="@C2", return_adds=[dt(gia=10000)]))
+	th("g71k_doi_khach_roi_huy", *_hd_c1("g71k"), sua("manager", [(0, {})], customer_id="@C2"), huy("owner", "x"))
 	return T
 
 

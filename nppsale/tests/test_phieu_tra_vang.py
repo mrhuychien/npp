@@ -159,6 +159,8 @@ class TestPhieuTraVang(IntegrationTestCase):
 		if isinstance(v, str):
 			if v in ("@pt", "@hd", "@don"):
 				return st[v[1:]]
+			if v == "@no":
+				return frappe.db.get_value("NPP Cong No", {"khoa_nguon": f"Sales Invoice:{st['hd']}"}, "name")
 			if v.startswith(("@dong:", "@doi:")):
 				loai, sku, dv = v[1:].split(":", 2)
 				return self._dong_cua(st["pt"], sku, dv, loai == "doi") or v
@@ -280,7 +282,8 @@ class TestPhieuTraVang(IntegrationTestCase):
 					"duoc_phep": 1 if b["duoc"] else 0}).insert(ignore_permissions=True)
 			return {"data": None}, None
 		if k == "doi_khach_don":
-			frappe.db.set_value("Sales Order", st["don"], "customer", doi_khoa(b["khach"], self.ma))
+			lan = frappe.db.get_value("Sales Order", st["don"], "npp_lan_sua") or 0  # trg_sales_orders_bump_edit
+			frappe.db.set_value("Sales Order", st["don"], {"customer": doi_khoa(b["khach"], self.ma), "npp_lan_sua": lan + 1})
 			return {"data": None}, None
 		if k == "doi_nv_don":
 			frappe.db.set_value("Sales Order", st["don"], "npp_nhan_vien", self.ma["u:" + b["nv"]])
@@ -300,10 +303,14 @@ class TestPhieuTraVang(IntegrationTestCase):
 	# ------------------------------------------------------------------------------------------------ ảnh chụp (cùng dạng _vang_anh_chup)
 	def _ct(self, tra_ve: list) -> dict:
 		ng = self.nguoi_cua.get
+
+		def kh(k):
+			return frappe.db.get_value("Customer", k, "customer_name") if k else None
+
 		pt = []
 		for r in frappe.get_all("NPP Phieu Tra", filters=self._moi("NPP Phieu Tra"), fields=["name", "trang_thai", "tu_sinh", "tien_tra", "ngay_tra", "ngay_tru_doanh_so",
 				"ghi_co_luc", "hoan_thanh_luc", "kho_nhan", "ly_do", "ghi_chu", "ly_do_huy", "huy_luc", "hoa_don", "don_hang", "nhan_vien",
-				"owner", "hoan_thanh_boi"], order_by="name asc"):
+				"owner", "hoan_thanh_boi", "khach_hang"], order_by="name asc"):
 			dong = frappe.get_all("NPP Phieu Tra Dong", filters={"parent": r.name, "parenttype": "NPP Phieu Tra"}, fields=["mat_hang", "don_vi",
 				"so_luong", "don_gia", "thue_suat", "thanh_tien", "hang_doi", "ly_do", "ghi_chu"])
 			ds = sorted(({"sp": d.mat_hang, "dv": d.don_vi, "sl": _so(d.so_luong), "gia": _so(d.don_gia), "thue": _so(d.thue_suat),
@@ -314,18 +321,18 @@ class TestPhieuTraVang(IntegrationTestCase):
 				"ngay_tra": ngay_tuong_doi(r.ngay_tra), "ngay_tru": ngay_tuong_doi(r.ngay_tru_doanh_so), "co_ghi_co": ghi_co is not None,
 				"ghi_co_12h": ghi_co is not None and ghi_co.time() == datetime.time(12, 0), "co_hoan_thanh": r.hoan_thanh_luc is not None,
 				"zone": self.vung.get(r.kho_nhan), "ly_do": _chu(r.ly_do), "ghi_chu": _chu(r.ghi_chu), "ly_do_huy": _chu(r.ly_do_huy),
-				"co_huy_luc": r.huy_luc is not None, "hd": r.hoa_don or None, "co_don": bool(r.don_hang), "nv": ng(r.nhan_vien),
+				"co_huy_luc": r.huy_luc is not None, "hd": r.hoa_don or None, "co_don": bool(r.don_hang), "kh": kh(r.khach_hang), "nv": ng(r.nhan_vien),
 				"nguoi_lap": ng(r.owner), "hoan_thanh_boi": ng(r.hoan_thanh_boi), "dong": ds or None})
 		no = [{"hd": c.hoa_don if c.loai in ("hoa_don", "dau_ky") else None, "pt": c.phieu_tra or None, "dau_ky": c.loai == "dau_ky",
-			"so_tien": _so(c.so_tien), "da_thu": _so(c.da_thu), "status": c.trang_thai, "nv": ng(c.nhan_vien)}
+			"so_tien": _so(c.so_tien), "da_thu": _so(c.da_thu), "status": c.trang_thai, "kh": kh(c.khach_hang), "nv": ng(c.nhan_vien)}
 			for c in frappe.get_all("NPP Cong No", filters=self._moi("NPP Cong No"), fields=["loai", "hoa_don",
-				"phieu_tra", "so_tien", "da_thu", "trang_thai", "nhan_vien"])]
+				"phieu_tra", "so_tien", "da_thu", "trang_thai", "nhan_vien", "khach_hang"])]
 		no.sort(key=lambda x: (x["hd"] is None, x["hd"] or "", x["pt"] is None, x["pt"] or "", x["so_tien"]))
 		hd = []
 		for h in sorted(frappe.get_all("Sales Invoice", filters={"is_return": 0, "docstatus": ("in", (1, 2)),
 				**self._moi("Sales Invoice")}, fields=["name", "docstatus",
 				"posting_date", "due_date", "npp_han_thanh_toan", "net_total", "discount_amount", "total_taxes_and_charges", "grand_total",
-				"npp_ly_do_huy", "npp_nhan_vien"]), key=lambda x: (int(x.name.split("-")[1]), int(x.name.split("-")[2]) if x.name.count("-") > 1
+				"npp_ly_do_huy", "npp_nhan_vien", "customer"]), key=lambda x: (int(x.name.split("-")[1]), int(x.name.split("-")[2]) if x.name.count("-") > 1
 				else 0)):
 			dong = frappe.get_all("Sales Invoice Item", filters={"parent": h.name, "parenttype": "Sales Invoice"}, fields=["item_code", "uom",
 				"conversion_factor", "qty", "rate", "npp_giam_dong", "amount", "npp_thue_suat", "npp_hang_doi", "so_detail", "npp_dong_don"],
@@ -333,15 +340,17 @@ class TestPhieuTraVang(IntegrationTestCase):
 			hd.append({"ma": h.name, "status": {1: "posted", 2: "cancelled"}[h.docstatus], "ngay": ngay_tuong_doi(h.posting_date),
 				"han": ngay_tuong_doi(h.npp_han_thanh_toan or h.due_date), "subtotal": _so(flt(h.net_total) - flt(h.discount_amount)),
 				"vat": _so(h.total_taxes_and_charges), "total": _so(h.grand_total), "huy_ly_do": _chu(h.npp_ly_do_huy),
-				"sales_user": ng(h.npp_nhan_vien), "dong": [{"sp": x.item_code, "dv": x.uom, "hs": _so(x.conversion_factor), "sl": _so(x.qty),
+				"kh": kh(h.customer), "sales_user": ng(h.npp_nhan_vien), "dong": [{"sp": x.item_code, "dv": x.uom, "hs": _so(x.conversion_factor), "sl": _so(x.qty),
 					"gia": _so(x.rate), "giam": _so(x.npp_giam_dong), "tien": _so(x.amount), "thue": _so(x.npp_thue_suat), "doi": bool(x.npp_hang_doi),
 					"noi_don": h.docstatus == 1 and bool(x.so_detail or x.npp_dong_don)} for x in dong] or None})
 		don = []
-		for so in frappe.get_all("Sales Order", filters=self._moi("Sales Order"), fields=["name", "npp_trang_thai"],
+		for so in frappe.get_all("Sales Order", filters=self._moi("Sales Order"), fields=["name", "npp_trang_thai", "customer", "npp_lan_sua"],
 				order_by="creation asc, name asc"):
 			dd = frappe.db.sql(f"""SELECT r.`item_code`, r.`uom`, r.`qty`, {DA_XUAT_SQL.format(t="r")} FROM `tabSales Order Item` r
 				WHERE r.`parent` = %s""", so.name)
-			don.append({"status": so.npp_trang_thai, "dong_don": sorted([a, b, _so(c), _so(d)] for a, b, c, d in dd) or None})
+			nk = [json.loads(x)["doi_khach"] for x in frappe.get_all("NPP Nhat Ky Don", filters={"don": so.name,
+				"hanh_dong": "edit_after_complete"}, pluck="thay_doi", order_by="creation asc") if "doi_khach" in (x or "")]
+			don.append({"status": so.npp_trang_thai, "lan_sua": so.npp_lan_sua, "kh": kh(so.customer), "nk_doi_khach": nk or None, "dong_don": sorted([a, b, _so(c), _so(d)] for a, b, c, d in dd) or None})
 		ton = XH.ton_lo(list(self.lo_nen))
 		ton_lo = {f"{lo}@{vung}": ton.get(lo, 0.0) for lo, vung in self.lo_nen.items()}
 		lo_moi = []

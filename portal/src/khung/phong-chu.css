@@ -1,0 +1,11 @@
+/* Manrope TỰ LƯU (chủ nhà 12/11/2026: "Có lỗi gì mà font chữ thay đổi hết vậy") — cùng tệp WOFF2 với nppsale (src/app/fonts), không tải từ Google. */
+@font-face {
+  font-family: "Manrope";
+  src: url("../../nguon/src/app/fonts/manrope-latin-vi.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --font-manrope: "Manrope";
+}

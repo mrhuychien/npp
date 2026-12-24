@@ -12,10 +12,6 @@
 <link rel="manifest" href="/nppsale/manifest.webmanifest">
 <link rel="icon" href="/assets/nppsale/portal/app/icons/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/nppsale/portal/app/apple-touch-icon.png" sizes="180x180">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap&subset=vietnamese">
-<style>:root{--font-manrope:"Manrope"}</style>
 <meta name="csrf_token" content="{{ csrf_token }}">
 {% if tai_san %}{% for c in tai_san.css %}<link rel="stylesheet" href="{{ c }}">
 {% endfor %}{% for p in tai_san.nap_san %}<link rel="modulepreload" href="{{ p }}">

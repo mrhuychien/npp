@@ -39,6 +39,29 @@ def tien_tra(dong) -> int:
 	return t
 
 
+GIAM_TOI_DA_GIA_TRA_PCT = 20  # = src/lib/sell/returns.ts
+
+
+def kiem_san_gia_tra(gia, *, q: QuyenGiam, gia_niem_yet, gia_da_ban=None, la_doi: bool = False, gia_cu=None):
+	"""_chot_gia_san_dong_tra (mig 263 — chủ nhà 15/11/2026 "giá trả không được thấp quá 20% giá niêm yết"): sàn = round(80% × giá niêm yết đúng
+	đơn vị theo nhóm khách); HĐ gắn đã bán mặt hàng + đơn vị ấy RẺ hơn sàn → sàn = giá đã bán thấp nhất (bỏ hàng đổi). gia_cu: giá cũ khi sửa dòng
+	TIỀN cùng hàng + đơn vị — không hạ giá thì cho qua. Miễn: hàng đổi, chủ NPP / kế toán / việc nền, chưa có giá niêm yết. Dung sai 1đ."""
+	if la_doi or q.toan_quyen:
+		return
+	if gia_cu is not None and _d(gia) >= _d(gia_cu) - 1:
+		return
+	ny = _d(gia_niem_yet)
+	if ny <= 0:
+		return
+	san = lam_tron(ny * (100 - GIAM_TOI_DA_GIA_TRA_PCT) / 100)
+	if gia_da_ban is not None and 0 <= _d(gia_da_ban) < san:
+		if _d(gia) < _d(gia_da_ban) - 1:
+			raise NppLoi(f"RETURN_PRICE_BELOW_FLOOR: Giá trả {so_vn(gia)} thấp hơn giá đã bán trên hoá đơn {so_vn(gia_da_ban)}.")
+	elif _d(gia) < san - 1:
+		raise NppLoi(f"RETURN_PRICE_BELOW_FLOOR: Giá trả {so_vn(gia)} thấp hơn mức tối thiểu {so_vn(san)} (giá niêm yết {so_vn(ny)}, "
+			f"không được thấp hơn quá {GIAM_TOI_DA_GIA_TRA_PCT}%).")
+
+
 def kiem_gia_tra(gia, *, q: QuyenGiam, gia_tham_chieu, la_doi: bool = False, gia_cu=None):
 	"""BEFORE INSERT / UPDATE trên return_lines (mig 230). gia_cu: đơn giá cũ khi SỬA dòng mà giữ nguyên mặt hàng + đơn vị (None khi dòng
 	mới hoặc đổi hàng / đơn vị) — sửa dòng không nâng giá quá 1 đ thì cho qua. gia_tham_chieu: giá đã bán TRƯỚC giảm dòng trên HĐ gắn cùng

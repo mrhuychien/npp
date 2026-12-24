@@ -2,13 +2,12 @@
 blueprint 02 phần Bán hàng §3.2, §4. Đọc theo sales_order_select (mig 161); tạo đơn qua RPC create_order_with_lines; sửa đơn (ghi thẳng
 bảng như applyOrderEdit của nppsale) và xoá đơn đi bộ ghi GhiDon / GhiDongDon → nppsale.rpc.sua_don (luật trigger).
 
-sales_order_select: (đơn không phải nháp OR người đứng tên = tôi — NHÁP KÍN, kể cả chủ NPP) AND (vai ∈ owner / manager / accountant /
-warehouse OR quyền customer.view_all OR người đứng tên = tôi OR khách thuộc phân công đang hiệu lực của tôi).
+sales_order_select (mig 262 — chủ nhà 15/11/2026): (đơn không phải nháp OR người đứng tên = tôi — NHÁP KÍN, kể cả chủ NPP) AND (vai ∈ owner /
+manager / accountant / warehouse OR người đứng tên = tôi). Khách đang phân công và quyền customer.view_all KHÔNG mở đơn của nhân viên khác.
 """
 from __future__ import annotations
 
 from ..dang_ky import Bang, CotDef, NguCanh, QuanHe, dang_ky
-from ..ngu_canh import co_quyen
 from ..sql import LoiCong
 from ._chung import c, co_cot, la_nv, org
 
@@ -26,11 +25,9 @@ def ve_don(nc: NguCanh, bd: str = "{t}"):
 	if not la_nv(nc):
 		return False
 	nhap = f"(IFNULL({bd}.`npp_trang_thai`, 'draft') != 'draft' OR {bd}.`npp_nhan_vien` = %(u)s)"
-	if nc.vai in VAI_XEM_DON or co_quyen(nc, "customer.view_all"):
+	if nc.vai in VAI_XEM_DON:
 		return (nhap, {"u": nc.user})
-	pham_vi = (f"({bd}.`npp_nhan_vien` = %(u)s OR {bd}.`customer` IN (SELECT pc.`khach` FROM `tabNPP Phan Cong Khach` pc "
-		"WHERE pc.`nhan_vien` = %(u)s AND pc.`trang_thai` = 'active'))")
-	return (f"{nhap} AND {pham_vi}", {"u": nc.user})
+	return (f"{bd}.`npp_nhan_vien` = %(u)s", {"u": nc.user})
 
 
 def _co_hd() -> bool:
@@ -53,6 +50,7 @@ def _cot_don():
 		"expected_delivery": c("delivery_date", "ngay"), "status": c("IFNULL({t}.`npp_trang_thai`, 'draft')"),
 		"current_workflow_stage": CotDef("NULL"), "payment_terms": c("payment_terms_template"),
 		"subtotal": c("({t}.`net_total` - IFNULL({t}.`npp_giam_gia_don`, 0))", "tien"), "discount": CotDef("0", "tien"),
+		"discount_pct": c("NULLIF({t}.`npp_giam_pct`, 0)", "so"),  # % giảm cả đơn như đã gõ (mig 268) — chỉ để hiện
 		"vat": c("total_taxes_and_charges", "tien"), "total": c(_TONG, "tien"),
 		"merged_into": CotDef("NULL"), "notes": c("npp_ghi_chu"), "approved_by": CotDef("NULL"), "approved_at": CotDef("NULL", "gio"),
 		"approval_reason": c("npp_ly_do_canh_bao"),
@@ -156,6 +154,7 @@ def nap():
 			"line_total": c("amount", "tien"), "batch_id": CotDef("NULL"), "note": c("additional_notes"),
 			"conversion_factor": c("conversion_factor", "so"), "vat_rate": c("npp_thue_suat", "so"), "invoiced_qty": c(_DA_XUAT, "so"),
 			"sort_order": c("idx", "so"), "created_at": c("creation", "gio"),
+			"discount_pct": c("NULLIF({t}.`npp_giam_pct`, 0)", "so"), "gross_unit_price": c("NULLIF({t}.`npp_gia_truoc_giam`, 0)", "so"),
 		},
 		quan_he=[
 			QuanHe("products", "product_id", "id", False, ("sales_order_lines_product_id_fkey",)),
@@ -178,9 +177,8 @@ def _rls_lich_su(nc):
 
 def _nap_nhat_ky():
 	"""NPP Nhat Ky Don gộp hai bảng nhật ký của nppsale (blueprint 02): loai 'trang_thai' = order_status_history (trigger đổi trạng thái),
-	loai 'dong' = order_activity_log (mig 052, RLS `org_id = user_org_id()` — mọi NV của NPP). Chỉ đọc: ghi do method."""
+	loai 'dong' = order_activity_log. Cả hai theo quyền XEM ĐƠN (`org_iso_oal`, mig 262 — trước chỉ lọc NPP). Chỉ đọc: ghi do method."""
 	from ..sql import LoiCong as _L
-	from ._chung import rls_moi_nv
 
 	class _ChiDoc:
 		def __init__(self, ten):
@@ -212,7 +210,7 @@ def _nap_nhat_ky():
 			"workflow_stage": c("giai_doan"), "changes": c("thay_doi", "json"), "actor_id": c("nguoi"), "created_at": c("luc", "gio")},
 		quan_he=[QuanHe("users", "actor_id", "id", False, ("order_activity_log_actor_id_fkey", "actor_id")),
 			QuanHe("sales_orders", "order_id", "id", False, ("order_activity_log_order_id_fkey", "order_id"))],
-		rls=rls_moi_nv,
+		rls=_rls_lich_su,
 		ghi=_ChiDoc("order_activity_log"),
 	))
 

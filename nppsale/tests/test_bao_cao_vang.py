@@ -63,14 +63,15 @@ NAC_HAM = {"bao_cao_so_ban": "P6-2", "ts:ban_hang": "P6-2", "dashboard_summary":
 	"dashboard_top_customers": "P6-3", "hang_khach_da_lay": "P6-4", "my_sales_target": "P6-4", "finance_pnl": "P6-5", "finance_cash_flow": "P6-5",
 	"finance_balance_sheet": "P6-5", "ts:xnt": "P6-5"}
 # bộ nền dựng ở nấc sau (◇ của VB-E07 / E08 / E10 / E11; Nền N của nhóm D)
-NAC_BO = {"S8": "P6-5", "S8b": "P6-5", "S9": "P6-5", "S10": "P6-3", "S11": "P6-5", "N": "P6-5"}
+NAC_BO = {"S8": "P6-5", "S8b": "P6-5", "S9": "P6-5", "S10": "P6-3", "S11": "P6-5", "N": "P6-5N"}
 # hàm tổng hợp TOÀN SỔ chạy được trên Sổ BC / biến thể (dashboard_*, công nợ theo khách / tổng): kịch bản có lời gọi của chúng tách sổ của bộ khỏi dữ liệu
 # khác của site trước khi gọi (`_chi_so_cua_bo`)
-HAM_TOAN_SO = ("dashboard_summary", "dashboard_channel_revenue", "dashboard_top_customers", "receivables_by_customer", "receivables_summary")
+HAM_TOAN_SO = ("dashboard_summary", "dashboard_channel_revenue", "dashboard_top_customers", "receivables_by_customer", "receivables_summary",
+	"receivables_by_rep", "finance_pnl", "finance_cash_flow", "finance_balance_sheet", "bao_cao_cong_no", "payables_summary", "payables_by_supplier")
 # kịch bản xếp nấc riêng (đặc tả §4.2) dù có lời gọi hàm đã có: VB-A16 (tài chính / tồn / công nợ trên Sổ BC) thuộc nấc 5 — hàm TỔNG HỢP toàn sổ
 # (receivables_summary, bao_cao_cong_no, stock_value_summary) cần mốc trừ phần sổ dùng chung của site, dựng cùng finance_*
 NAC_KB = {"VB-A16": "P6-5"}
-DA_DUNG = ("P6-2", "P6-3", "P6-4")
+DA_DUNG = ("P6-2", "P6-3", "P6-4", "P6-5")
 # khách của bộ E2E (bo.E2E.frappe: "Khách Một Lượt (0912000001), Tạp hoá Cô Ba (0912000002), Đại lý Minh (0912000003)")
 TEN_KHACH_E2E = {"0912000001": "Khách Một Lượt", "0912000002": "Tạp hoá Cô Ba", "0912000003": "Đại lý Minh"}
 # mã HĐ cũ của tờ H3 dựng tay (VB-E10) — không trùng dãy HD- của site
@@ -253,7 +254,7 @@ def dung_nen_bc(ten_nen: str, nen: dict, i0: int) -> dict:
 	"""Danh mục của một bộ nền (`nen.S` / `nen.E2E` của tệp vàng) trên site → bảng khoá vàng → tên Frappe: "nv:<email>", "kh:<SĐT>", "sp:<SKU>",
 	"ncc:<tên>", "dv:<SKU>" = {khoá đơn vị: tên vàng}. NV mang đúng email của tệp vàng (= `NPP Nhan Vien.name`); SĐT đăng nhập riêng mỗi bộ (`i0`)."""
 	from nppsale.rpc.don_hang import _dam_bao_uom
-	from nppsale.su_kien.san_pham import bang_gia_chung
+	from nppsale.su_kien.san_pham import bang_gia_chung, bang_gia_nhap
 
 	ma: dict = {"org": frappe.db.get_single_value("NPP Cai Dat", "org_id")}
 	for i, (k, ng) in enumerate(nen["nguoi"].items()):
@@ -303,6 +304,11 @@ def dung_nen_bc(ten_nen: str, nen: dict, i0: int) -> dict:
 		ma["sp:" + sku] = it.name
 		# tên đơn vị vàng theo khoá collation (site có sẵn UOM 'Thung' / 'Lon' / 'Hop' — 'thùng' của tệp vàng là UOM ấy)
 		ma["dv:" + sku] = {khoa_dv(u): u for u in [h["dv_co_so"], *(h.get("quy_doi") or {})]}
+		if h.get("gia_von"):  # ô Giá vốn của sản phẩm (cost_price)
+			frappe.db.set_value("Item", it.name, "valuation_rate", h["gia_von"], update_modified=False)
+		for dv, gia in (h.get("gia_nhap") or {}).items():
+			frappe.get_doc({"doctype": "Item Price", "item_code": it.name, "price_list": bang_gia_nhap(), "uom": uom_site(dv),
+				"price_list_rate": gia}).insert(ignore_permissions=True)
 		for dv, gia in (h.get("bang_gia_chung") or {}).items():
 			frappe.get_doc({"doctype": "Item Price", "item_code": it.name, "price_list": bang_gia_chung(), "uom": uom_site(dv),
 				"price_list_rate": gia}).insert(ignore_permissions=True)
@@ -421,6 +427,8 @@ class TestBaoCaoVang(IntegrationTestCase):
 			return sd.ma["sp:" + k]
 		if loai == "nv":
 			return sd.ma["nv:" + k]
+		if loai == "ncc":
+			return sd.ma["ncc:" + k]
 		if loai in ("don", "hd", "pt"):
 			return sd.nhan.get(k, v)
 		if loai in ("pk", "ptncc", "cp"):
@@ -776,23 +784,25 @@ class TestBaoCaoVang(IntegrationTestCase):
 					"returnQty": p["returnQty"], "returnValue": p["returnValue"], "diffReturn": p["diffReturn"],
 					"donVi": [{**{k: d[k] for k in ("heSo", "qty", "returnQty", "giaBang", "giaBan", "listed", "revenue", "diff", "returnValue",
 						"diffReturn")}, "unit": sd.dv(sku(p["sku"]), d["unit"])} for d in p["donVi"]]} for p in h["products"]]})
-		return so_de_quy({"tong": r["tong"], "theo_nv": dict(sorted(r["theo_nv"].items())), "gia_von_xuat": r["gia_von_xuat"],
+		return so_de_quy({"tong": r["tong"], "theo_nv": dict(sorted(r["theo_nv"].items())),
 			"nv_reports_sales": sorted(({k: h[k] for k in ("id", "orders", "revenue", "cogs", "profit")} for h in r["nv_reports_sales"]),
 				key=lambda h: h["id"] or ""),
-			"gia_von_co_so": dict(sorted((sku(k), v) for k, v in r["gia_von_co_so"].items())),
-			"gia_von_tra": dict(sorted((n(k), {"total": v["total"], "byProduct": {sku(a): b for a, b in v["byProduct"].items()}})
-				for k, v in r["gia_von_tra"].items())),
 			"thu_tu_hd": [n(x) for x in r["thu_tu_hd"]], "nv_phieu_tra": dict(sorted((n(k), v) for k, v in r["nv_phieu_tra"].items())), "dong": dong,
 			"sl_mat_hang": dict(sorted((sku(k), {"sl": v["sl"], "chu": chu_sl(sku(k), v["chu"])}) for k, v in r["sl_mat_hang"].items())),
 			"hang_ban_nv": hb})
 
-	def _san_pham_ts(self, sd: SoDoi, doi_gia: dict | None) -> list[dict]:
+	def _san_pham_ts(self, sd: SoDoi, doi_gia: dict | None, nguoi: str = "CHU") -> list[dict]:
 		"""Danh mục mặt hàng cho mã TS — đọc qua cổng `products` như màn (đơn vị, bảng giá, giá bán); `doi_gia` (VB-E14) thay bảng giá chung theo SKU
 		(tên đơn vị vàng → tên UOM của site)."""
-		sp = self._doc_cong("products", "id, sku, name, brand, primary_supplier_id, base_unit, sell_price, units:product_units(unit_name, conversion), "
+		email = sd.ma["k:" + nguoi]
+		nc = NguCanh(user=email, vai=frappe.db.get_value("NPP Nhan Vien", email, "vai"))
+		sp = self._doc_cong("products", "id, sku, name, brand, primary_supplier_id, base_unit, sell_price, cost_price, units:product_units(unit_name, conversion), "
 			"price_lists(unit_name, price, group_id)", [{"op": "in", "cot": "id", "gt": list(sd.sku)}],
-			nc=NguCanh(user=sd.ma["k:CHU"], vai="owner"))
+			nc=nc)
+		gia_nhap = self._doc_cong("purchase_price_lists", "product_id, unit_name, price", [{"op": "in", "cot": "product_id", "gt": list(sd.sku)}], nc=nc,
+			thu_tu=[{"cot": "unit_name", "tang": True}, {"cot": "id", "tang": True}])
 		for p in sp:
+			p["gia_nhap"] = [g for g in gia_nhap if g["product_id"] == p["id"]]
 			if doi_gia and sd.sku[p["id"]] in doi_gia:
 				p["price_lists"] = [{**g, "unit_name": sd.dv_frappe(sd.sku[p["id"]], g["unit_name"])} for g in doi_gia[sd.sku[p["id"]]]]
 		return sp
@@ -817,8 +827,15 @@ class TestBaoCaoVang(IntegrationTestCase):
 				return None, f"mã TS — {ly_do}"
 			if c["tu"] not in tho:
 				return None, f"mã TS — lời gọi nguồn #{c['tu']} không chạy"
-			ra = chay_ts([{"ma": f"{t['ma']}#{i}", "so_ban": tho[c["tu"]], "san_pham": self._san_pham_ts(sd, c.get("doi_gia"))}])[0]
+			ra = chay_ts([{"ma": f"{t['ma']}#{i}", "so_ban": tho[c["tu"]], "san_pham": self._san_pham_ts(sd, c.get("doi_gia"), t["goi"][c["tu"]]["nguoi"])}])[0]
 			return self._chuan_ts(ra, sd), None
+		if ham == "ts:xnt":
+			ly_do = ly_do_khong_ts()
+			if ly_do:
+				return None, f"mã TS — {ly_do}"
+			return self._xnt(c, sd, gio), None
+		if ham == "bang:stock_entries":
+			return self._phieu_xuat(c, sd, gio), None
 		if ham.startswith("bang:"):
 			return self._bang(ham[5:], c, sd, gio), None
 		ket = self._goi(sd.ma["k:" + nguoi], ham, self._thay(c.get("tham_so") or {}, sd), gio)
@@ -838,12 +855,16 @@ class TestBaoCaoVang(IntegrationTestCase):
 			return ra, None
 		if ham == "bao_cao_ton_kho":
 			return self._chuan_ton_kho(kq, sd), None
+		if ham == "finance_balance_sheet":
+			return [{**r, "inventory": None if r["inventory"] is None else so(float(r["inventory"]) - self.svs_nen[0])} for r in kq], None
 		if ham == "stock_value_summary":
 			r = kq[0]
 			gt = None if r["inventory_value"] is None else so(float(r["inventory_value"]) - self.svs_nen[0])
 			return [{"batch_count": int(r["batch_count"]) - self.svs_nen[1], "inventory_value": gt}], None
 		if ham in ("dashboard_top_customers", "receivables_by_customer"):
 			return [{**r, "customer_id": sd.sdt.get(r["customer_id"], "?" + str(r["customer_id"]))} for r in kq], None
+		if ham == "bao_cao_cong_no":
+			return self._chuan_cong_no(kq, sd), None
 		if ham == "hang_khach_da_lay":
 			return self._chuan_hang_da_lay(kq, sd), None
 		return kq, None
@@ -865,6 +886,65 @@ class TestBaoCaoVang(IntegrationTestCase):
 			"hang": [{**r, "k": kh(r["k"]), "p": sku(r["p"])} for r in kq["hang"]],
 			"sp": [{**r, "id": sku(r["id"]), "ncc": ncc(r["ncc"]), "base_unit": sd.dv(sku(r["id"]), r["base_unit"])} for r in kq["sp"]],
 			"ncc": [{**r, "id": ncc(r["id"])} for r in kq["ncc"]]}
+
+	@staticmethod
+	def _chuan_cong_no(kq: dict, sd: SoDoi) -> dict:
+		"""`bao_cao_cong_no` → khoá vàng, chỉ dòng của khách trong bộ (site dùng chung), mảng xếp theo khoá."""
+		def no(r):
+			if r is None:
+				return None
+			ct = sd.nhan_cua(r["invoice_id"] or r["return_id"])
+			hd = r.get("invoice")
+			return {**r, "id": f"no:{ct}", "invoice_id": sd.nhan_cua(r["invoice_id"]), "return_id": sd.nhan_cua(r["return_id"]),
+				"customer_id": sd.sdt.get(r["customer_id"]), "amount": so(r["amount"]), "paid": so(r["paid"]), "created_at": luc(r["created_at"]),
+				"invoice": hd and {**hd, "invoice_code": sd.nhan_cua(hd["invoice_code"])}}
+
+		def thu(r):
+			n = no(r["receivable"])
+			return {**r, "id": f"thu:{n['id'][3:]}:{so(r['amount'])}", "amount": so(r["amount"]), "receivable": n, "receivable_id": n["id"],
+				"collected_at": luc(r["collected_at"])}
+
+		ra = {}
+		for k, ds in kq.items():
+			if k == "thu":
+				ra[k] = _sap([thu(r) for r in ds if (r.get("receivable") or {}).get("customer_id") in sd.sdt])
+			elif isinstance(ds, list):
+				ra[k] = _sap([no(r) for r in ds if r["customer_id"] in sd.sdt])
+			else:
+				ra[k] = ds
+		return ra
+
+	def _phieu_cua_bo(self, sd: SoDoi, nc, loc: list) -> tuple[list[dict], list[dict]]:
+		"""(phiếu kho, dòng) của mặt hàng trong bộ qua cổng."""
+		pk = self._doc_cong("stock_entries", "id, entry_code, type, status, notes, posted_at, ref_order_ids", loc, nc)
+		dong = self._doc_cong("stock_entry_lines", "entry_id, product_id, quantity, qty_in_base_uom, conversion_factor_snapshot, unit_cost",
+			[{"op": "in", "cot": "entry_id", "gt": [r["id"] for r in pk] or ["-"]}, {"op": "in", "cot": "product_id", "gt": list(sd.sku)}], nc)
+		co = {r["entry_id"] for r in dong}
+		return [r for r in pk if r["id"] in co], dong
+
+	def _phieu_xuat(self, c: dict, sd: SoDoi, gio: str) -> list[dict]:
+		"""VB-E08 cổng `stock_entries`: so theo (loại, ghi chú, mảng mã đơn) — id / giờ của phiếu xuất HĐ khác có chủ ý (Q1: chính Sales Invoice)."""
+		DongHo.dat(gio)
+		pk, _dong = self._phieu_cua_bo(sd, NguCanh(user=sd.ma["k:" + c["nguoi"]], vai="owner"),
+			[{"op": o, "cot": k, "gt": v} for k, o, v in c["tham_so"]["loc"]])
+		ra = []
+		for r in pk:
+			if not isinstance(r["ref_order_ids"], list):
+				raise AssertionError(f"ref_order_ids {r['ref_order_ids']!r} không phải mảng json")
+			ra.append({"type": r["type"], "notes": r["notes"] or "", "ref_order_ids": [sd.nhan_cua(x) for x in r["ref_order_ids"]]})
+		return _sap(ra)
+
+	def _xnt(self, c: dict, sd: SoDoi, gio: str) -> dict:
+		"""XNT của Báo cáo tổng hợp › Kho: mã TS (`napBienDong` + `tinhXnt`) trên phiếu kho đọc qua cổng."""
+		DongHo.dat(gio)
+		nc = NguCanh(user=sd.ma["k:CHU"], vai="owner")
+		pk, dong = self._phieu_cua_bo(sd, nc, [{"op": "eq", "cot": "status", "gt": "posted"},
+			{"op": "gte", "cot": "posted_at", "gt": f"{c['a']}T00:00:00+07:00"}])
+		ton: dict = dict.fromkeys(sd.sku, 0.0)
+		for r in self._doc_cong("batches", "product_id, qty_on_hand", [{"op": "in", "cot": "product_id", "gt": list(sd.sku)}], nc):
+			ton[r["product_id"]] += max(float(r["qty_on_hand"] or 0), 0)
+		ra = chay_ts([{"ma": "xnt", "xnt": {"a": c["a"], "b": c["b"], "pk": pk, "dong": dong, "ton": ton}}])[0]
+		return {"xnt": {sd.sku[k]: {**v, "sp": sd.sku[v["sp"]]} for k, v in sorted(ra["xnt"].items(), key=lambda x: sd.sku[x[0]])}}
 
 	def _tung_bang(self, email: str, tu: str, den: str) -> dict:
 		"""VB-E02 (phần máy chủ) — "hai đường đọc phải ra Y HỆT": cùng sáu khối dựng từ các BẢNG CỔNG dưới cùng người như đường lùi `docTungBang` của
@@ -918,6 +998,8 @@ class TestBaoCaoVang(IntegrationTestCase):
 		chon = ["id", *cot]
 		if bang == "receivables":
 			chon += ["invoice_id", "return_id"]
+		if bang == "payments":
+			chon += ["receivable_id", "amount"]
 		if bang == "payments":  # khoản thu của bộ = khoản thu trỏ dòng nợ của khách bộ
 			cua_bo = [{"op": "in", "cot": "receivable_id", "gt": [r["id"] for r in self._doc_cong("receivables", "id",
 				[{"op": "in", "cot": "customer_id", "gt": kh}])] or ["-"]}]
@@ -929,12 +1011,16 @@ class TestBaoCaoVang(IntegrationTestCase):
 		ds = self._doc_cong(bang, ", ".join(dict.fromkeys(chon)), [*loc, *cua_bo],
 			nc=NguCanh(user=email, vai=frappe.db.get_value("NPP Nhan Vien", email, "vai")))
 		n = sd.nhan_cua
+		no_cua = {r["id"]: n(r["invoice_id"] or r["return_id"]) for r in self._doc_cong("receivables", "id, invoice_id, return_id",
+			[{"op": "in", "cot": "customer_id", "gt": kh}])} if bang == "payments" else {}
 		ra = []
 		for r in ds:
 			x = {}
 			for k in cot:
 				v = r.get(k)
-				if k == "id":
+				if k == "id" and bang == "payments":
+					v = f"thu:{no_cua.get(r['receivable_id'])}:{so(r['amount'])}"
+				elif k == "id":
 					v = ("no:" + n(r["invoice_id"] or r["return_id"])) if bang == "receivables" else n(v)
 				elif k in ("invoice_id", "return_id", "order_id"):
 					v = n(v)
@@ -1028,6 +1114,14 @@ class TestBaoCaoVang(IntegrationTestCase):
 		frappe.db.sql("""UPDATE `tabNPP Phieu Tra` SET `ngay_tru_doanh_so` = NULL WHERE `khach_hang` NOT IN %(kh)s
 			AND `ngay_tru_doanh_so` IS NOT NULL""", kh)
 		frappe.db.sql("UPDATE `tabNPP Cong No` SET `trang_thai` = 'paid' WHERE `khach_hang` NOT IN %(kh)s AND `trang_thai` <> 'paid'", kh)
+		# finance_* (P6-5): khoản thu của khách ngoài bộ, tiền trả / nợ NCC ngoài bộ, phiếu chi không do bộ lập
+		frappe.db.sql("""UPDATE `tabNPP Phieu Thu Dong` d JOIN `tabNPP Cong No` n ON n.`name` = d.`cong_no` SET d.`cong_no` = NULL
+			WHERE n.`khach_hang` NOT IN %(kh)s""", kh)
+		ncc = {"ncc": tuple(sd.ncc) or ("-",)}
+		frappe.db.sql("UPDATE `tabPayment Entry` SET `npp_loai` = NULL WHERE `party_type` = 'Supplier' AND `party` NOT IN %(ncc)s", ncc)
+		frappe.db.sql("DELETE FROM `tabNPP Cong No NCC` WHERE `nha_cung_cap` NOT IN %(ncc)s", ncc)
+		pc = tuple(v for k, v in sd.nhan.items() if k.startswith("@cp:")) or ("-",)
+		frappe.db.sql("DELETE FROM `tabNPP Phieu Chi` WHERE `name` NOT IN %s", (pc,))
 
 	def _bo_con(self, ten_bo: str, ten_goc: str, sd_goc: SoDoi) -> tuple[SoDoi | None, list[str]]:
 		"""Lời gọi chạy trên bộ `ten_bo` KHÁC bộ của kịch bản (VB-B06 #2 / #3 → S2 / S4): được khi bộ ấy dựng tiếp từ chính bộ của kịch bản (`goc` = bộ
@@ -1158,9 +1252,30 @@ def _e2e_dong_don(mong: dict, sd: SoDoi):
 
 
 # (kịch bản, số lời gọi) → [(hàm sửa mong, lý do)] — rỗng ở M1: mọi khác biệt có chủ đích đã nằm trong `mong_frappe` của tệp vàng
-LECH: dict = {}
+def _e08_phieu_xuat(mong: dict, sd: SoDoi):
+	"""So (loại, ghi chú, mã đơn); Q1: HĐ4 đề 31/10 rời tháng 11; HĐ3 đã huỷ (docstatus 2 — thôi là phiếu đã ghi sổ) và phiếu 'Đảo phiếu trả' không có
+	trên Frappe; phiếu xuất của HĐ / trả NCC là chính chứng từ nên ghi chú là ghi chú của chứng từ (bảng quyết định M2 — ở đây trống)."""
+	mong["kq"] = [{"type": r["type"], "notes": "" if re.match(r"Xuất (theo đơn|kho trả NCC)", r["notes"]) else r["notes"],
+		"ref_order_ids": r["ref_order_ids"]} for r in mong["kq"] if not r["notes"].startswith("Đảo phiếu trả")
+		and r["ref_order_ids"] not in (["DH-0003"], ["DH-0004"])]
+
+
+def _e08_xnt(mong: dict, sd: SoDoi):
+	"""Cùng lý do: HĐ4 (24 lon SP1) xuất trước kỳ → đầu kỳ và bán cùng bớt 24; HĐ3 đã huỷ (72 lon) → không xuất, không nhập hoàn; PT-0005 nhập lại
+	rồi đảo (6 lon) → không nhập, không đảo."""
+	x = mong["kq"].pop("loai") and mong["kq"]["xnt"]["SP1"]
+	x.update({"dau": x["dau"] - 24, "ban": x["ban"] - 24 - 72, "nhap": x["nhap"] - 72, "tra": x["tra"] - 6, "khac": x["khac"] - 6})
+
+
+def _xep_cong_no(mong: dict, sd: SoDoi):
+	for k, v in mong["kq"].items():
+		if isinstance(v, list):
+			mong["kq"][k] = _sap(v)
+
+
+LECH: dict = {("VB-E08", 4): [(_e08_phieu_xuat, "Q1 + huỷ chứng từ kho")], ("VB-E08", 5): [(_e08_xnt, "Q1 + huỷ chứng từ kho")]}
 # (bộ, hàm) → [(hàm sửa mong, lý do)]
-LECH_BO = {("E2E", "bao_cao_so_ban"): [(_e2e_dong_don, "bộ E2E: sổ giả chèn thẳng HĐ không dòng đơn — Frappe đi RPC nên dòng HĐ móc dòng đơn")]}
+LECH_BO = {("S", "bao_cao_cong_no"): [(_xep_cong_no, "mảng so như tập")], ("E2E", "bao_cao_so_ban"): [(_e2e_dong_don, "bộ E2E: sổ giả chèn thẳng HĐ không dòng đơn — Frappe đi RPC nên dòng HĐ móc dòng đơn")]}
 # kịch bản chưa dựng ở M1 dù hàm đã có (thiếu phần bộ nền) — lý do
 CHUA_DUNG_KB = {"VB-E04": "phần công nợ của bộ E2E (HD-E2E-1 Cô Ba NET12, khoản thu 05/09, TR-E2E-1 dư có) chưa dựng — màn /bao-cao/cong-no kiểm ở "
 	"bài e2e portal (bao_cao_cong_no đã có từ P3d)"}

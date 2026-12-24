@@ -164,6 +164,23 @@ def _tk_chi_phi_mac_dinh(cd_ban) -> str | None:
 	return ma if ma and frappe.db.exists("Account", ma) else None
 
 
+def _tk_chi_phi_phai_tra(cd_ban) -> str | None:
+	"""TK Có của phiếu chi CHƯA trả (P6 — BP §4.5; 335 "chi phí phải trả" của TT200; quyết định tạm, chờ kế toán): tài khoản lá "Chi phi phai tra" (loại
+	trống — loại Payable bắt đối tượng) dưới nợ ngắn hạn, tạo khi chưa có."""
+	cong_ty, abbr = cd_ban.get("cong_ty"), cd_ban.get("abbr")
+	if not cong_ty or not abbr:
+		return None
+	ma = f"Chi phi phai tra - {abbr}"
+	if frappe.db.exists("Account", ma):
+		return ma
+	nhom = frappe.db.get_value("Account", {"company": cong_ty, "account_name": "Current Liabilities", "is_group": 1}) or frappe.db.get_value(
+		"Account", {"company": cong_ty, "root_type": "Liability", "is_group": 1}, order_by="lft desc")
+	if not nhom:
+		return None
+	return frappe.get_doc({"doctype": "Account", "account_name": "Chi phi phai tra", "parent_account": nhom, "company": cong_ty,
+		"account_type": "", "is_group": 0}).insert(ignore_permissions=True).name
+
+
 # Tám danh mục chi phí mẫu (mig 016 — `INSERT … ON CONFLICT (org_id, code) DO NOTHING` cho mọi NPP lúc chạy migration): (mã, tên, nhóm)
 DANH_MUC_CHI_PHI: tuple = (
 	("COGS_ADJ", "Điều chỉnh kiểm kê (giá vốn)", "cogs"),
@@ -226,6 +243,7 @@ def dam_bao() -> None:
 				frappe.db.set_single_value("NPP Cai Dat", "tk_giam_dau_phieu_nhap", tk)
 		for truong, ham in (("tk_no_ncc_lap_tay", _tk_no_ncc_lap_tay), ("tk_xuat_le", _tk_xuat_le), ("tk_nhap_kho_khong_hd", _tk_nhap_kho_khong_hd),
 				("tk_thua_kiem_ke", _tk_thua_kiem_ke), ("tk_chi_phi_mac_dinh", _tk_chi_phi_mac_dinh),
+				("tk_chi_phi_phai_tra", _tk_chi_phi_phai_tra),
 				("tk_trung_gian_sua_gia_nhap", _tk_trung_gian_sua_gia_nhap)):
 			if frappe.get_meta("NPP Cai Dat").has_field(truong) and not frappe.db.get_single_value("NPP Cai Dat", truong, cache=False):
 				tk = ham(cai_dat_ban())
@@ -280,6 +298,7 @@ def kiem() -> list[dict]:
 				("tk_thua_kiem_ke", "TK chênh lệch phiếu nhập điều chỉnh DCK- phần thừa kiểm kê — thiếu thì duyệt kiểm kê có thừa báo CAI_DAT_THIEU"),
 				("tk_chi_phi_mac_dinh", "TK chi phí khi danh mục chưa gắn TK (phiếu xuất hao hụt kiểm kê, phiếu chi) — thiếu mà COGS_ADJ cũng thiếu TK thì "
 					"duyệt kiểm kê có hụt báo CAI_DAT_THIEU"),
+				("tk_chi_phi_phai_tra", "TK Có của phiếu chi chưa trả (BTC-) — thiếu thì lập phiếu chi báo CAI_DAT_THIEU"),
 				("tk_trung_gian_sua_gia_nhap", "TK trung gian sửa giá phiếu nhập đã bán (LCV SGN- ↔ bút toán DCN-) — thiếu thì sửa giá phiếu đã bán báo "
 					"CAI_DAT_THIEU")):
 			if not g.get(truong):

@@ -137,9 +137,9 @@ class TestBaoCaoNen(IntegrationTestCase):
 		self.assertEqual(BC._so(Decimal("-0.5"), "so"), -0.5)
 
 	def test_can_nguon_q14(self):
-		"""❓Q14: nguồn thiếu → PGRST202 đúng câu "hàm chưa có" của cổng (404); đủ thì không làm gì. Kiểm theo BẢNG CỔNG — `expenses` chưa đăng ký (P7)."""
+		"""❓Q14: nguồn thiếu → PGRST202 đúng câu "hàm chưa có" của cổng (404); đủ thì không làm gì. Kiểm theo BẢNG CỔNG."""
 		with self.assertRaises(LoiCong) as e:
-			BC._can_nguon("finance_pnl", "receivables", "expenses")
+			BC._can_nguon("finance_pnl", "receivables", "bang_khong_co")
 		self.assertEqual((e.exception.ma, e.exception.thong_diep, e.exception.http),
 			("PGRST202", "Could not find the function public.finance_pnl in the schema cache", 404))
 		self.assertEqual(api._loi(e.exception), {"error": {"message": "Could not find the function public.finance_pnl in the schema cache",

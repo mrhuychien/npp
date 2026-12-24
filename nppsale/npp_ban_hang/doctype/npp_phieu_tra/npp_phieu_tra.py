@@ -124,9 +124,14 @@ class NPPPhieuTra(Document):
 
 				q = _quyen(hien_tai())
 			gia_cu = c.don_gia if c is not None and c.mat_hang == d.mat_hang and c.don_vi == d.don_vi else None
-			ref = self._gia_da_ban(d.mat_hang, d.don_vi)
+			ref, ny = self._gia_da_ban(d.mat_hang, d.don_vi), None
+			if not (d.hang_doi or q.toan_quyen) or ref is None:
+				ny = _gia_bang(d.mat_hang, d.don_vi, _bang_gia_nhom(self.khach_hang) if self.khach_hang else None) if d.mat_hang else 0.0
+			# sàn giá trả (mig 263) — trigger `trg_gia_san_…` chạy trước `trg_gia_tran_…`; dòng ĐỔI chuyển sang TRẢ là dòng tiền mới → kiểm
+			LT.kiem_san_gia_tra(d.don_gia, q=q, gia_niem_yet=ny, gia_da_ban=self._gia_da_ban_thap(d.mat_hang, d.don_vi), la_doi=bool(d.hang_doi),
+				gia_cu=gia_cu if c is not None and not c.hang_doi else None)
 			if ref is None:
-				ref = _gia_bang(d.mat_hang, d.don_vi, _bang_gia_nhom(self.khach_hang) if self.khach_hang else None) if d.mat_hang else 0.0
+				ref = ny
 			LT.kiem_gia_tra(d.don_gia, q=q, gia_tham_chieu=ref, la_doi=bool(d.hang_doi), gia_cu=gia_cu)
 			if self.flags.get("kiem_dong_sau"):  # ghi thẳng: khoá phiếu tự sinh → khoá Nháp → RLS dòng, sau trần giá của TỪNG dòng
 				self.flags.kiem_dong_sau()
@@ -157,6 +162,14 @@ class NPPPhieuTra(Document):
 			return None
 		v = frappe.db.sql("""SELECT MAX(`rate` + IFNULL(`npp_giam_dong`, 0) / NULLIF(`qty`, 0)) FROM `tabSales Invoice Item`
 			WHERE `parent` = %s AND `parenttype` = 'Sales Invoice' AND `item_code` = %s AND `uom` = %s""", (self.hoa_don, hang, don_vi))[0][0]
+		return flt(v) if v is not None else None
+
+	def _gia_da_ban_thap(self, hang: str, don_vi: str):
+		"""Giá đã bán THẤP NHẤT (sau giảm dòng, bỏ hàng đổi) của mặt hàng + đơn vị trên HĐ gắn — nới sàn giá trả (mig 263)."""
+		if not self.hoa_don:
+			return None
+		v = frappe.db.sql("""SELECT MIN(`rate`) FROM `tabSales Invoice Item` WHERE `parent` = %s AND `parenttype` = 'Sales Invoice'
+			AND `item_code` = %s AND `uom` = %s AND IFNULL(`npp_hang_doi`, 0) = 0""", (self.hoa_don, hang, don_vi))[0][0]
 		return flt(v) if v is not None else None
 
 	def _dong_doi(self, cu) -> bool:

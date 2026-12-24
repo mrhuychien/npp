@@ -755,6 +755,15 @@
    "module": "NPP Ban Hang"
   },
   {
+   "fieldname": "npp_giam_pct",
+   "fieldtype": "Float",
+   "insert_after": "discount_amount",
+   "label": "% giảm giá cả hoá đơn (như đã gõ)",
+   "module": "NPP Ban Hang",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
    "allow_on_submit": 1,
    "fieldname": "npp_soan_luc",
    "fieldtype": "Datetime",
@@ -883,6 +892,24 @@
    "module": "NPP Ban Hang"
   },
   {
+   "fieldname": "npp_giam_pct",
+   "fieldtype": "Float",
+   "insert_after": "npp_giam_dong",
+   "label": "% giảm dòng (như đã gõ)",
+   "module": "NPP Ban Hang",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "npp_gia_truoc_giam",
+   "fieldtype": "Float",
+   "insert_after": "npp_giam_pct",
+   "label": "Đơn giá trước khoản giảm %",
+   "module": "NPP Ban Hang",
+   "precision": "9",
+   "read_only": 1
+  },
+  {
    "fieldname": "npp_dong_don",
    "fieldtype": "Data",
    "insert_after": "so_detail",
@@ -989,6 +1016,15 @@
    "module": "NPP Ban Hang"
   },
   {
+   "fieldname": "npp_giam_pct",
+   "fieldtype": "Float",
+   "insert_after": "npp_giam_gia_don",
+   "label": "% giảm giá cả đơn (như đã gõ)",
+   "module": "NPP Ban Hang",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
    "allow_on_submit": 1,
    "fieldname": "npp_ly_do_huy",
    "fieldtype": "Small Text",
@@ -1047,6 +1083,24 @@
    "insert_after": "discount_amount",
    "label": "Giảm dòng (ghi nhớ)",
    "module": "NPP Ban Hang"
+  },
+  {
+   "fieldname": "npp_giam_pct",
+   "fieldtype": "Float",
+   "insert_after": "npp_giam_dong",
+   "label": "% giảm dòng (như đã gõ)",
+   "module": "NPP Ban Hang",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "npp_gia_truoc_giam",
+   "fieldtype": "Float",
+   "insert_after": "npp_giam_pct",
+   "label": "Đơn giá trước khoản giảm %",
+   "module": "NPP Ban Hang",
+   "precision": "9",
+   "read_only": 1
   },
   {
    "fieldname": "npp_thue_suat",

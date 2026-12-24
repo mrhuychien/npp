@@ -19,7 +19,7 @@ trả của tờ cũ đi theo tờ mới (đã nhập kho: hỏi `tra_da_nhap` l
 
 get_invoiceable_lines (mig 124 / 212): dòng của đơn để màn Xuất hàng (POS / điện thoại) dựng hoá đơn — SL đặt, đã xuất, còn lại, giá, giảm,
 thuế, tồn kho bán (theo đơn vị kho), cộng dòng HÀNG ĐỔI của phiếu trả nháp / chờ kèm đơn chưa bám HĐ nào. Hàm gốc SECURITY DEFINER, chỉ
-kiểm cùng đơn vị — không lọc theo người (POS của chủ / thủ kho mở đơn của mọi NV). Chỉ đọc (GET — POS gọi `{ get: true }`).
+kiểm quyền xem đơn bằng đúng luật `sales_order_select` (mig 262 — không thấy đơn thì ORDER_NOT_FOUND). Chỉ đọc (GET — POS gọi `{ get: true }`).
 """
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ from nppsale.su_kien.cong_no import chieu_hoa_don
 from nppsale.thiet_lap.ban_hang import cai_dat_ban, mau_thue_dong
 
 from . import rpc
-from .don_hang import _bang_gia_nhom, _chu, _dam_bao_uom, _gia_bang, _so
+from .don_hang import _bang_gia_nhom, _chu, _dam_bao_uom, _gia_bang, _so, _thay_don
 
 # _da_xuat_cua_dong_don (mig 179): Σ SL × hệ số của dòng HĐ ghi sổ nối dòng đơn (so_detail, hoặc npp_dong_don khi đổi đơn vị lúc xuất)
 # ÷ hệ số dòng đơn. Dùng chung cho get_invoiceable_lines và cổng sales_order_lines.invoiced_qty.
@@ -65,6 +65,8 @@ def get_invoiceable_lines(p_order_id=None):
 		raise NppLoi("ORDER_NOT_FOUND")
 	if not nc.bo_qua_rls and not nc.vai:
 		raise NppLoi("ORG_MISMATCH")
+	if not _thay_don(nc, ten):
+		raise NppLoi("ORDER_NOT_FOUND")
 	dong = frappe.db.sql(
 		f"""
 		SELECT d.`name`, d.`item_code`, i.`item_name`, d.`uom`, d.`conversion_factor`, d.`qty`, {DA_XUAT_SQL.format(t="d")} AS `delivered_qty`, d.`rate`,
@@ -142,6 +144,39 @@ def chuan_he_so(dong: list, hd_cu: str | None = None) -> list:
 			hs = _so(x.get("conversion_factor"), 1) if x.get("conversion_factor") is not None else 1
 		ra.append({**x, "conversion_factor": float(hs)})
 	return ra
+
+
+def _giam_mac_dinh(so, p: dict) -> dict:
+	"""_giam_don_xuat_mac_dinh (mig 268): tải trọng VẮNG khoá `discount` → giảm giá cả đơn của ĐƠN (giao thiếu theo tỉ lệ hàng xuất) — trước đây
+	khoản giảm rơi mất, khách bị ghi nợ cao hơn đơn; số giảm là của đơn thì mang theo % đã gõ. Gửi `discount: 0` = chủ ý bỏ giảm."""
+	if "discount" in p and "discount_pct" in p:
+		return p
+	giam = L.giam_don_hien_tai([(r.qty, r.rate) for r in so.items], flt(so.net_total) - flt(so.npp_giam_gia_don))
+	if giam <= 0:
+		return p
+	ra = dict(p)
+	if "discount" in p:
+		theo_don = giam_gia_don(p.get("discount"), 10 ** 15) == giam
+	else:
+		tien_don = sum(Decimal(str(r.qty)) * Decimal(str(r.rate)) for r in so.items if flt(r.qty) > 0)
+		tien_xuat = sum((Decimal(str(_so(x.get("quantity"), 0) or 0)) * Decimal(str(_so(x.get("unit_price"), 0) or 0)) for x in p.get("lines") or []
+			if isinstance(x, dict) and (_so(x.get("quantity"), 0) or 0) > 0), Decimal(0))
+		ra["discount"] = int(L.giam_don_mang_sang(giam, tien_don, tien_xuat))
+		theo_don = True
+	if theo_don and "discount_pct" not in p and flt(so.get("npp_giam_pct")) > 0:
+		ra["discount_pct"] = flt(so.npp_giam_pct)
+	return ra
+
+
+def _pct_cua_dong(x: dict, dong_don: dict) -> dict:
+	"""_pct_dong_tu_don (mig 268): dòng gửi lên không nói gì về % → theo dòng đơn khi cùng đơn vị + đơn giá."""
+	if "discount_pct" in x:
+		return L.pct_dong(_chu(x.get("discount_pct")), _chu(x.get("gross_unit_price")))
+	r = dong_don.get(_chu(x.get("order_line_id")) or "")
+	if r is not None and flt(r.get("npp_giam_pct")) > 0 and r.uom == _chu(x.get("unit_name")) \
+			and abs(flt(r.rate) - flt(_so(x.get("unit_price"), 0) or 0)) < 1e-9:
+		return {"pct": flt(r.npp_giam_pct), "gia_goc": flt(r.npp_gia_truoc_giam) or None}
+	return {"pct": None, "gia_goc": None}
 
 
 def _chuan_bi_xuat(p=None):
@@ -272,6 +307,8 @@ def _xuat(nc, cd, p: dict, *, hd_cu: str | None = None, giu: dict | None = None)
 		oli = _chu(x.get("order_line_id")) if isinstance(x, dict) else None
 		if oli and (oli not in dong_don or dong_don[oli].item_code != _chu(x.get("product_id"))):
 			raise NppLoi("BAD_LINE: dòng hóa đơn không thuộc đơn này hoặc sai sản phẩm")
+	if not hd_cu:
+		p = _giam_mac_dinh(so, p)
 	ngay = str(getdate(_chu(p.get("invoice_date")) or nowdate()))
 	dk = _chu(p.get("payment_terms")) or so.payment_terms_template
 	# ---- dòng HĐ (theo thứ tự gửi lên, SL > 0)
@@ -284,7 +321,7 @@ def _xuat(nc, cd, p: dict, *, hd_cu: str | None = None, giu: dict | None = None)
 		dong.append({"hang": hang_x, "dv": _chu(x.get("unit_name")), "hs": _so(x.get("conversion_factor"), 1) or 1,
 			"sl": _so(x.get("quantity")), "gia": _so(x.get("unit_price"), 0) or 0, "giam": _so(x.get("line_discount"), 0) or 0,
 			"thue": thue, "doi": str(x.get("is_exchange")).lower() == "true", "ghi_chu": _chu(x.get("note")) or None,
-			"oli": _chu(x.get("order_line_id"))})
+			"oli": _chu(x.get("order_line_id")), **_pct_cua_dong(x, dong_don)})
 	# ---- xuất kho (FIFO lô kho bán; thiếu → INSUFFICIENT_STOCK)
 	phan, thieu, can_han = _phan_bo_kho(dong, cd)
 	# ---- ghi sổ đơn (Sales Order nháp → submit; Sửa HĐ: đơn đã ghi sổ)
@@ -315,6 +352,7 @@ def _xuat(nc, cd, p: dict, *, hd_cu: str | None = None, giu: dict | None = None)
 	else:
 		si.due_date = add_days(ngay, so_ngay_dieu_khoan(dk))
 	if giam > 0:
+		si.npp_giam_pct = L.pct_hop_le(_chu(p.get("discount_pct"))) or 0
 		si.update({"apply_discount_on": "Grand Total", "is_cash_or_non_trade_discount": 1, "discount_amount": float(giam),
 			"additional_discount_account": cd.tk_giam_gia_don})
 	for i, d in enumerate(dong):
@@ -332,6 +370,7 @@ def _xuat(nc, cd, p: dict, *, hd_cu: str | None = None, giu: dict | None = None)
 			"item_code": d["hang"], "qty": d["sl"], "uom": d["dv"], "conversion_factor": d["hs"], "rate": gia, "price_list_rate": plr,
 			"discount_percentage": 0, "discount_amount": max(0.0, plr - gia) if plr else 0.0, "margin_type": "", "margin_rate_or_amount": 0,
 			"warehouse": cd.kho_ban, "item_tax_template": mau_thue_dong(d["thue"], cd.cong_ty), "npp_thue_suat": d["thue"],
+			"npp_giam_pct": d["pct"] or 0, "npp_gia_truoc_giam": d["gia_goc"] or 0,
 			"npp_giam_dong": float(d["giam"]), "npp_hang_doi": 1 if d["doi"] else 0, "npp_ghi_chu": d["ghi_chu"],
 			"sales_order": so.name if noi else None, "so_detail": r_don.name if noi else None,
 			# đổi đơn vị lúc xuất (mig 179): lõi không cho so_detail khác đơn vị / hệ số → giữ móc dòng đơn ở trường riêng
@@ -530,7 +569,8 @@ def _mac_dinh_lap_lai(hd: str, p: dict) -> dict:
 	"""_mac_dinh_lap_lai (mig 213): thiếu ngày / điều khoản → của tờ cũ; vắng khoá `discount` → giảm giá cả đơn của tờ cũ
 	(= round(Σ tiền dòng − subtotal), chỉ khi > 0). Gửi `discount` (kể cả 0) là ý định của màn — giữ nguyên."""
 	ra = dict(p or {})
-	cu = frappe.db.get_value("Sales Invoice", hd, ["posting_date", "payment_terms_template", "net_total", "discount_amount"], as_dict=True)
+	cu = frappe.db.get_value("Sales Invoice", hd, ["posting_date", "payment_terms_template", "net_total", "discount_amount", "npp_giam_pct"],
+		as_dict=True)
 	if not cu:
 		return ra
 	if not _chu(ra.get("invoice_date")) and cu.posting_date:
@@ -541,7 +581,42 @@ def _mac_dinh_lap_lai(hd: str, p: dict) -> dict:
 		giam = L.lam_tron(Decimal(str(cu.discount_amount or 0)))  # subtotal của cổng = net_total − giảm cả đơn → Σ dòng − subtotal = giảm
 		if giam > 0:
 			ra["discount"] = int(giam)
+	if "discount_pct" not in ra and flt(cu.npp_giam_pct) > 0:  # _pct_giam_to_cu (mig 268): số giảm không đổi → giữ cách gõ của tờ cũ
+		giam = L.lam_tron(Decimal(str(cu.discount_amount or 0)))
+		if giam > 0 and giam_gia_don(ra.get("discount"), 10 ** 15) == giam:
+			ra["discount_pct"] = flt(cu.npp_giam_pct)
 	return ra
+
+
+def _doi_khach_kiem(nc, hd: str, p: dict) -> str | None:
+	"""_doi_khach_lap_lai_kiem (mig 261 — chủ nhà 12/11/2026 "cho phép đổi khách hàng"): `customer_id` khác khách tờ cũ → khách mới người sửa phải
+	NHÌN THẤY được (luật customer_select) và tờ chưa thu đồng nào (đổi khách là chuyển tiền người này sang nợ người khác). → khách mới hoặc None."""
+	from nppsale.cong.bang.khach_hang import thay_khach
+
+	moi = (_chu(p.get("customer_id")) or "").strip()
+	cu = frappe.db.get_value("Sales Invoice", hd, ["customer", "npp_don_hang"], as_dict=True)
+	if not moi or moi == cu.customer:
+		return None
+	if not frappe.db.exists("Customer", moi) or not (nc.bo_qua_rls or thay_khach(nc, moi)):
+		raise NppLoi("REISSUE_KHACH_KHONG_HOP_LE: không tìm thấy khách hàng mới, hoặc bạn không được bán cho khách này")
+	if frappe.db.sql("SELECT 1 FROM `tabNPP Cong No` WHERE `hoa_don` = %s AND `da_thu` <> 0 LIMIT 1", hd) or _tien_da_thu(hd, cu.npp_don_hang):
+		raise NppLoi("REISSUE_DOI_KHACH_DA_THU: hoá đơn đã thu tiền của khách cũ — huỷ phiếu thu trước rồi mới đổi khách")
+	return moi
+
+
+def _doi_khach_don(don: str, hd: str, cu: str, moi: str) -> None:
+	"""Đơn đã ghi sổ sang khách mới lúc tờ cũ vừa huỷ, tờ mới chưa lập (phần đơn của _doi_khach_lap_lai_ap). Sales Order không có bút toán /
+	không giữ hàng nên đổi thẳng đầu đơn — lõi không cho lưu `customer` sau ghi sổ, mà HĐ nối dòng đơn thì bắt cùng khách."""
+	k = frappe.db.get_value("Customer", moi, ["customer_name", "customer_group", "territory"], as_dict=True)
+	ten_cu = frappe.db.get_value("Customer", cu, "customer_name")
+	frappe.db.set_value("Sales Order", don, {"customer": moi, "customer_name": k.customer_name, "title": k.customer_name,
+		"customer_group": k.customer_group, "territory": k.territory, "customer_address": None, "address_display": None,
+		"shipping_address_name": None, "shipping_address": None, "contact_person": None, "contact_display": None, "contact_mobile": None,
+		"contact_email": None, "selling_price_list": _bang_gia_nhom(moi) or frappe.db.get_value("Sales Order", don, "selling_price_list"),
+		"npp_lan_sua": (frappe.db.get_value("Sales Order", don, "npp_lan_sua") or 0) + 1})
+	frappe.clear_document_cache("Sales Order", don)
+	ghi_nhat_ky_don(don, "dong", hanh_dong="edit_after_complete", thay_doi={"doi_khach": {"from": ten_cu, "to": k.customer_name},
+		"customer_id": {"from": cu, "to": moi}, "invoice_id": hd, "invoice_code": hd})
 
 
 @rpc("reissue_invoice", ghi=True, chuan_bi=_chuan_bi_huy)
@@ -551,7 +626,7 @@ def reissue_invoice(p_invoice_id=None, p=None):
 	giảm giá của tờ cũ. Phần phiếu trả chạy TRƯỚC mọi kiểm quyền / trạng thái HĐ (nguyên thứ tự Postgres): phiếu đã nhập kho (hỏi
 	`tra_da_nhap`) → sửa / thêm dòng trả trên tờ cũ → gỡ phiếu chờ khỏi tờ cũ → huỷ tờ cũ → lập tờ mới (câu gắn bắt phiếu theo đơn) → gắn
 	lại phiếu tự lập / phiếu giữ nhập kho → tờ ghi có khớp phiếu. Lỗi ở bất kỳ bước nào → cả giao dịch lùi, tờ cũ còn nguyên.
-	Chưa gồm (báo rõ, không làm dở): chuyển tiền thu sang tờ mới (mig 184 — bước phiếu thu)."""
+	`customer_id` (mig 261): tờ mới + đơn + phiếu trả sẽ bám tờ mới sang khách khác; tờ cũ giữ khách cũ, NV bán không đổi."""
 	nc = hien_tai()
 	cd = cai_dat_ban()
 	hd = _chu(p_invoice_id)
@@ -565,7 +640,8 @@ def reissue_invoice(p_invoice_id=None, p=None):
 	if not hd or not frappe.db.exists("Sales Invoice", {"name": hd, "is_return": 0}):
 		raise NppLoi("INVOICE_NOT_FOUND")
 	p = _mac_dinh_lap_lai(hd, p)
-	cu = frappe.db.get_value("Sales Invoice", hd, ["npp_don_hang", "npp_nhan_vien", "npp_nv_giu_no", "npp_ve_npp_luc", "npp_giao_tu_nv"],
+	khach_moi = _doi_khach_kiem(nc, hd, p)  # mig 261: kiểm trước khi đụng gì
+	cu = frappe.db.get_value("Sales Invoice", hd, ["customer", "npp_don_hang", "npp_nhan_vien", "npp_nv_giu_no", "npp_ve_npp_luc", "npp_giao_tu_nv"],
 		as_dict=True)
 	giu = {"nhan_vien": cu.npp_nhan_vien, "nv_giu_no": cu.npp_nv_giu_no, "ve_npp_luc": cu.npp_ve_npp_luc, "giao_tu_nv": cu.npp_giao_tu_nv}
 	# R0 (mig 184): ghi nhớ tiền thu của tờ cũ + huỷ bút toán cấn trừ trỏ tờ / tờ ghi có của tờ TRƯỚC mọi bước có thể huỷ chúng
@@ -586,6 +662,12 @@ def reissue_invoice(p_invoice_id=None, p=None):
 	elif any(isinstance(p.get(k), list) and p[k] for k in ("return_edits", "return_adds")) or _chu(p.get("tra_da_nhap")):
 		raise NppLoi("RETURNS_CHUA_HO_TRO: hàng trả kèm khi sửa HĐ cần DocType NPP Phieu Tra.")
 	_huy(nc, cd, hd, f"Lập lại hóa đơn {hd}", lap_lai=True)
+	if khach_moi:  # tờ cũ đã huỷ, phiếu trả đang không bám tờ nào — đổi sớm hơn là INVOICE_CUSTOMER_MISMATCH
+		if co_pt:
+			from .phieu_tra import doi_khach_phieu
+
+			doi_khach_phieu(cu.npp_don_hang, khach_moi, [*v_rets, *(t for t, lam in nho if lam == "gan_lai")])
+		_doi_khach_don(cu.npp_don_hang, hd, cu.customer, khach_moi)
 	tai = {k: v for k, v in p.items() if k != "return_adds"}  # mig 152: gỡ return_adds — không thì dòng trả bị thêm hai lần
 	tai["order_id"] = cu.npp_don_hang
 	ket = _xuat(nc, cd, tai, hd_cu=hd, giu=giu)

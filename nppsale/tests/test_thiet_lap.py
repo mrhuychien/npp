@@ -54,7 +54,7 @@ class TestThietLap(IntegrationTestCase):
 		self.assertEqual(goi(json.dumps({"ms": 5})), (204, None))  # thiếu `man` vẫn ghi (như route nppsale)
 		self.assertEqual(goi("[1, 2]")[0], 400)
 		self.assertEqual(goi("{hỏng")[0], 400)
-		moi = frappe.get_all("NPP Do Nap", filters={"name": ("not in", list(truoc) or [""])},
+		moi = frappe.get_all("NPP Do Nap", filters={"name": ("not in", list(truoc))} if truoc else {},
 			fields=["man", "nhan", "ms", "tu_mo_trang", "dong", "ttfb_ms", "dcl_ms", "so_cau", "mang_loai", "mang_rtt", "mang_mbps", "noi_dung", "cham"],
 			order_by="creation asc")
 		self.assertEqual(len(moi), 2)

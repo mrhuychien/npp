@@ -266,6 +266,12 @@ class TestTaoDon(IntegrationTestCase):
 		"""get_invoiceable_lines: dòng đơn để màn Xuất hàng dựng HĐ — SL đặt / đã xuất / còn lại, giá, giảm, thuế, giá bán cơ sở, tồn kho bán."""
 		t = next(x for x in self.vang["tinh_huong"] if x["ma"] == "giam_co_quyen")
 		don = goi_rpc(self.ma["u:" + t["nguoi"]], "create_order_with_lines", {"p": doi_khoa(t["p"], self.ma)})["data"][0]["order_id"]
+		# mig 262: ai không xem được đơn thì không đọc được dòng của nó — đơn NHÁP chỉ người đứng tên, đã gửi thì văn phòng + người đứng tên
+		for nguoi in ("owner", "sales_b"):
+			self.assertEqual(goi_rpc(self.ma["u:" + nguoi], "get_invoiceable_lines", {"p_order_id": don})["error"]["message"], "ORDER_NOT_FOUND", nguoi)
+		self.assertEqual(len(goi_rpc(self.ma["u:" + t["nguoi"]], "get_invoiceable_lines", {"p_order_id": don})["data"]), 1)
+		frappe.db.set_value("Sales Order", don, "npp_trang_thai", "submitted")
+		self.assertEqual(goi_rpc(self.ma["u:sales_b"], "get_invoiceable_lines", {"p_order_id": don})["error"]["message"], "ORDER_NOT_FOUND")
 		ket = goi_rpc(self.ma["u:owner"], "get_invoiceable_lines", {"p_order_id": don})
 		self.assertEqual(len(ket["data"]), 1)
 		d = ket["data"][0]

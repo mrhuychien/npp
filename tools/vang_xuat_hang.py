@@ -201,6 +201,25 @@ def tinh_huong() -> list[dict]:
 	th("nv_nghi_roi_xuat", don("sales_a", A, "nghi_xuat"), nghi("sales_a"), X2)
 	th("nv_nghi_roi_sua", don("sales_a", A, "nghi_sua"), X2, nghi("sales_a"), sua("owner", [(0, {"quantity": 3}), (1, {})]))
 	th("nv_nghi_roi_gan_lai", don("sales_a", A, "nghi_gan"), nghi("sales_a"), X2, gan("owner", "sales_b"))
+	# --- chiết khấu gõ theo % (mig 268): sổ nhớ cách gõ; Xuất hàng VẮNG khoá `discount` thì lấy giảm giá của đơn
+	P = [dong(sl=2, gia=9025, giam=950, discount_pct=5, gross_unit_price=9500), dong(sp="@P2", dv="Chai", gia=5000, thue=0.1)]
+	th("ck_don_pct_xuat_vang_khoa", don("sales_giam", A, "ck1", giam_don=1200, discount_pct=5), xuat("owner", [(0, {}), (1, {})]))
+	th("ck_don_pct_giao_thieu", don("sales_giam", A, "ck2", giam_don=1200, discount_pct=5), xuat("owner", [(0, {"quantity": 1}), (1, {})]))
+	th("ck_don_tien_xuat_vang_khoa", don("sales_giam", A, "ck3", giam_don=1200), xuat("owner", [(0, {}), (1, {})]))
+	th("ck_don_bo_giam", don("sales_giam", A, "ck4", giam_don=1200, discount_pct=5), xuat("owner", [(0, {}), (1, {})], discount=0))
+	th("ck_don_gui_dung_so_mang_pct", don("sales_giam", A, "ck5", giam_don=1200, discount_pct=5), xuat("owner", [(0, {}), (1, {})], discount=1200))
+	th("ck_don_gui_so_khac_bo_pct", don("sales_giam", A, "ck6", giam_don=1200, discount_pct=5), xuat("owner", [(0, {}), (1, {})], discount=1000))
+	th("ck_pct_gui_len_va_sai", don("sales_a", A, "ck7"), xuat("owner", [(0, {}), (1, {})], discount=2400, discount_pct=10),
+		sua("owner", [(0, {}), (1, {})], discount=2400, discount_pct="10.555"))
+	th("ck_dong_pct_theo_don", don("sales_giam", P, "ck8"), xuat("owner", [(0, {}), (1, {})]))
+	th("ck_dong_doi_gia_bo_pct", don("sales_giam", P, "ck9"), xuat("owner", [(0, {"unit_price": 9000}), (1, {})]))
+	th("ck_dong_pct_gui_len", don("sales_a", A, "ck10"), xuat("owner", [(0, {"unit_price": 8550, "line_discount": 1900, "discount_pct": 10,
+		"gross_unit_price": 9500}), (1, {"discount_pct": 101, "gross_unit_price": 5000})]))
+	th("ck_sua_hd_giu_pct", don("sales_giam", A, "ck11", giam_don=1200, discount_pct=5), X2, sua("owner", [(0, {}), (1, {})]),
+		sua("owner", [(0, {}), (1, {})], discount=1200))
+	th("ck_sua_hd_doi_so_bo_pct", don("sales_giam", A, "ck12", giam_don=1200, discount_pct=5), X2,
+		sua("owner", [(0, {}), (1, {})], discount=1300))
+	th("ck_sua_hd_bo_giam", don("sales_giam", A, "ck13", giam_don=1200, discount_pct=5), X2, sua("owner", [(0, {}), (1, {})], discount=0))
 	return T
 
 
@@ -291,7 +310,7 @@ BEGIN
     SELECT jsonb_build_object(
       'tra_ve', v_ds_hd, 'tra_ve_huy', v_ds_huy,
       'don', (SELECT jsonb_build_object('status', so.status, 'co_completed_at', so.completed_at IS NOT NULL, 'cancel_reason', so.cancel_reason,
-          'co_cancelled_at', so.cancelled_at IS NOT NULL,
+          'co_cancelled_at', so.cancelled_at IS NOT NULL, 'pct', so.discount_pct,
           'dong_don', (SELECT jsonb_agg(jsonb_build_array((SELECT p.sku FROM products p WHERE p.id = l.product_id), l.unit_name, l.quantity,
               l.invoiced_qty) ORDER BY (SELECT p.sku FROM products p WHERE p.id = l.product_id), l.unit_name, l.quantity)
             FROM sales_order_lines l WHERE l.order_id = so.id),
@@ -303,11 +322,11 @@ BEGIN
       'hd', (SELECT jsonb_agg(jsonb_build_object('ma', si.invoice_code, 'status', si.status, 'ngay', si.invoice_date, 'han', si.due_date,
           'dieu_khoan', si.payment_terms, 'subtotal', si.subtotal, 'vat', si.vat, 'total', si.total, 'ghi_chu', si.notes,
           'sales_user', (SELECT u.full_name FROM users u WHERE u.id = si.sales_user_id),
-          'huy_ly_do', si.cancel_reason, 'co_huy_luc', si.cancelled_at IS NOT NULL,
+          'huy_ly_do', si.cancel_reason, 'co_huy_luc', si.cancelled_at IS NOT NULL, 'pct', si.discount_pct,
           'huy_boi', (SELECT u.full_name FROM users u WHERE u.id = si.cancelled_by),
           'dong', (SELECT jsonb_agg(jsonb_build_object('sp', (SELECT p.sku FROM products p WHERE p.id = l.product_id), 'dv', l.unit_name,
               'hs', l.conversion_factor, 'sl', l.quantity, 'gia', l.unit_price, 'giam', l.line_discount, 'tien', l.line_total,
-              'thue', l.vat_rate, 'doi', l.is_exchange, 'noi_don', l.order_line_id IS NOT NULL) ORDER BY l.sort_order)
+              'thue', l.vat_rate, 'doi', l.is_exchange, 'pct', l.discount_pct, 'gia_goc', l.gross_unit_price, 'noi_don', l.order_line_id IS NOT NULL) ORDER BY l.sort_order)
             FROM sales_invoice_lines l WHERE l.invoice_id = si.id),
           'lo', (SELECT jsonb_agg(jsonb_build_array((SELECT p.sku FROM products p WHERE p.id = sel.product_id), b.batch_code, c.qty_in_base_uom)
               ORDER BY (SELECT p.sku FROM products p WHERE p.id = sel.product_id), b.received_at, b.batch_code, c.qty_in_base_uom)

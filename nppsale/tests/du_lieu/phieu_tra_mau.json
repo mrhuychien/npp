@@ -285,6 +285,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -443,6 +444,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -471,7 +473,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -479,7 +483,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -520,6 +525,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -616,6 +622,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -644,7 +651,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -652,7 +661,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -693,6 +703,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -863,6 +874,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -1011,6 +1023,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -1039,7 +1052,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -1047,7 +1062,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -1088,6 +1104,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -1132,6 +1149,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -1357,6 +1375,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 25200,
@@ -1397,6 +1416,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -1431,6 +1451,7 @@
       },
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0002",
        "nv": "sales_a",
        "dong": [
@@ -1465,6 +1486,7 @@
       },
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0003",
        "nv": "sales_a",
        "dong": [
@@ -1500,7 +1522,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -1514,7 +1538,8 @@
          1,
          1.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -1555,6 +1580,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -1665,6 +1691,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 25200,
@@ -1705,7 +1732,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -1719,7 +1748,8 @@
          1,
          1.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -1760,6 +1790,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -1870,6 +1901,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 25200,
@@ -1910,7 +1942,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -1924,7 +1958,8 @@
          1,
          1.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -1965,6 +2000,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -2031,6 +2067,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -2149,6 +2186,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_b",
        "dong": [
@@ -2267,6 +2305,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_nang10",
        "dong": [
@@ -2385,6 +2424,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "manager_nang10",
        "dong": [
@@ -2646,6 +2686,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -2680,6 +2721,7 @@
       },
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0002",
        "nv": "sales_a",
        "dong": [
@@ -2714,6 +2756,7 @@
       },
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0003",
        "nv": "sales_a",
        "dong": [
@@ -2748,6 +2791,7 @@
       },
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0004",
        "nv": "sales_a",
        "dong": [
@@ -2782,6 +2826,7 @@
       },
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0005",
        "nv": "sales_a",
        "dong": [
@@ -3505,6 +3550,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -3539,6 +3585,7 @@
       },
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0002",
        "nv": "owner",
        "dong": [
@@ -3914,6 +3961,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -4082,6 +4130,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -4110,6 +4159,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -4145,7 +4195,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -4153,7 +4205,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -4194,6 +4247,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -4335,6 +4389,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 2",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 800,
@@ -4363,6 +4418,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_b",
        "dong": [
@@ -4398,7 +4454,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 2",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -4406,7 +4464,8 @@
          1,
          1.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -4447,6 +4506,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 2",
        "nv": "sales_b",
        "pt": null,
        "da_thu": 0,
@@ -4522,6 +4582,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -4704,6 +4765,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -4744,6 +4806,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -4790,7 +4853,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -4798,7 +4863,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -4839,6 +4905,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -4908,6 +4975,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -4977,6 +5045,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -5062,6 +5131,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -5131,6 +5201,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -5267,6 +5338,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -5307,6 +5379,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -5353,7 +5426,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -5361,7 +5436,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -5402,6 +5478,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -5504,6 +5581,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -5539,7 +5617,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -5547,7 +5627,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -5731,6 +5812,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -5759,6 +5841,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -5794,7 +5877,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -5802,7 +5887,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -5843,6 +5929,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -6017,6 +6104,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_b",
        "dong": [
@@ -6360,6 +6448,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -6388,6 +6477,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -6423,7 +6513,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -6431,7 +6523,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -6472,6 +6565,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -6568,6 +6662,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -6596,7 +6691,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -6604,7 +6701,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -6645,6 +6743,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -6741,6 +6840,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -6769,7 +6869,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -6777,7 +6879,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -6818,6 +6921,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -6975,8 +7079,8 @@
     "buoc": [
      {
       "ok": false,
-      "loi": "new row for relation \"return_lines\" violates check constraint \"return_lines_unit_price_khong_am\"",
-      "ma_loi": "23514"
+      "loi": "RETURN_PRICE_BELOW_FLOOR: Giá trả -5 thấp hơn mức tối thiểu 7.600 (giá niêm yết 9.500, không được thấp hơn quá 20%).",
+      "ma_loi": "P0001"
      }
     ],
     "ct": {
@@ -7240,6 +7344,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -7327,7 +7432,7 @@
        "product_id": "@P1",
        "unit_name": "Thung",
        "quantity": 1,
-       "unit_price": 1000,
+       "unit_price": 184000,
        "vat_rate": 0.08,
        "is_exchange": false
       }
@@ -7345,6 +7450,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -7364,14 +7470,14 @@
          "sl": 1,
          "sp": "VTD-P1",
          "doi": false,
-         "gia": 1000,
+         "gia": 184000,
          "thue": 0.08,
-         "tien": 1080,
+         "tien": 198720,
          "ly_do": null,
          "ghi_chu": null
         }
        ],
-       "tien": -19440,
+       "tien": 178200,
        "zone": null,
        "ly_do": null,
        "co_don": false,
@@ -7451,6 +7557,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -7735,6 +7842,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -8000,6 +8108,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -8035,7 +8144,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -8043,7 +8154,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -8225,6 +8337,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -8503,6 +8616,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -8655,6 +8769,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -8857,6 +8972,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 2",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 800,
@@ -8885,6 +9001,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -8920,7 +9037,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 2",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -8928,7 +9047,8 @@
          1,
          1.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -8975,6 +9095,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 2",
        "nv": "sales_b",
        "pt": null,
        "da_thu": 0,
@@ -9106,6 +9227,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -9302,6 +9424,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -9648,6 +9771,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -9884,6 +10008,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -9912,6 +10037,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -9946,6 +10072,7 @@
       },
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0002",
        "nv": "sales_a",
        "dong": [
@@ -9981,7 +10108,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -9989,7 +10118,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -10030,6 +10160,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -10159,6 +10290,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -10205,7 +10337,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -10213,7 +10347,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -10317,6 +10452,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -10363,7 +10499,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "draft",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -10371,7 +10509,8 @@
          10,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -10553,6 +10692,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -10588,7 +10728,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -10596,7 +10738,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -10689,6 +10832,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -10724,7 +10868,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 2",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -10732,7 +10878,8 @@
          1,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -10816,7 +10963,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -10824,7 +10973,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -11002,8 +11152,8 @@
     "buoc": [
      {
       "ok": false,
-      "loi": "new row for relation \"return_lines\" violates check constraint \"return_lines_unit_price_khong_am\"",
-      "ma_loi": "23514"
+      "loi": "RETURN_PRICE_BELOW_FLOOR: Giá trả -1 thấp hơn mức tối thiểu 7.600 (giá niêm yết 9.500, không được thấp hơn quá 20%).",
+      "ma_loi": "P0001"
      }
     ],
     "ct": {
@@ -11280,6 +11430,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -11315,7 +11466,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -11323,7 +11476,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -11428,6 +11582,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -11456,6 +11611,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -11491,7 +11647,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -11499,7 +11657,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -11540,6 +11699,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -11720,6 +11880,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -11766,7 +11927,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -11774,7 +11937,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -12053,6 +12217,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 2",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -12081,6 +12246,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -12127,7 +12293,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 2",
        "status": "completed",
+       "lan_sua": 1,
        "dong_don": [
         [
          "VTD-P1",
@@ -12135,7 +12303,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -12194,6 +12363,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 2",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -12439,6 +12609,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 2",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -12467,6 +12638,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -12513,7 +12685,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 2",
        "status": "completed",
+       "lan_sua": 1,
        "dong_don": [
         [
          "VTD-P1",
@@ -12521,7 +12695,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -12580,6 +12755,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 2",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -12669,6 +12845,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -12715,7 +12892,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "cancelled",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -12723,7 +12902,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -13082,6 +13262,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -13127,6 +13308,7 @@
       },
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0002",
        "nv": "sales_a",
        "dong": [
@@ -13162,7 +13344,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "cancelled",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -13170,7 +13354,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -13283,6 +13468,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -13329,7 +13515,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -13337,7 +13525,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -13449,6 +13638,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -13495,7 +13685,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -13503,7 +13695,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -13620,6 +13813,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -13655,7 +13849,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -13663,7 +13859,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -13753,6 +13950,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -13860,6 +14058,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -13966,6 +14165,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -14054,6 +14254,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -14207,6 +14408,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -14235,6 +14437,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -14270,7 +14473,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -14278,7 +14483,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -14326,6 +14532,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -14437,6 +14644,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -14465,6 +14673,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -14500,7 +14709,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -14508,7 +14719,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -14556,6 +14768,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -14667,6 +14880,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -14695,6 +14909,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -14730,7 +14945,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -14738,7 +14955,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -14752,7 +14970,7 @@
      "lo_moi": [
       {
        "sp": "VTD-P3",
-       "han": "@hom_nay+364",
+       "han": "@hom_nay+365",
        "ton": 2.0,
        "zone": "sale",
        "ma_dau": "RESTOCK",
@@ -14780,7 +14998,7 @@
        50.0,
        8200
       ],
-      "RESTOCK-NL-261116-004540@sale": [
+      "RESTOCK-NL-261224-100000@sale": [
        2.0,
        0
       ]
@@ -14799,6 +15017,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -14869,6 +15088,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -14976,6 +15196,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -15141,6 +15362,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -15169,6 +15391,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -15204,7 +15427,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "cancelled",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -15212,7 +15437,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -15302,6 +15528,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -15417,6 +15644,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -15490,6 +15718,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -15621,6 +15850,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -15694,6 +15924,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -15771,6 +16002,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -15879,6 +16111,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": null,
@@ -16034,6 +16267,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 2",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 72000,
@@ -16062,6 +16296,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -16097,7 +16332,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 2",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -16105,7 +16342,8 @@
          90,
          90.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -16146,6 +16384,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": null,
        "da_thu": 0,
@@ -16155,6 +16394,7 @@
       },
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -16276,6 +16516,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -16383,6 +16624,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -16505,6 +16747,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -16578,6 +16821,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -16770,6 +17014,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -16798,6 +17043,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -16833,7 +17079,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -16841,7 +17089,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -16892,6 +17141,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -17041,6 +17291,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -17120,6 +17371,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -17205,6 +17457,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -17274,6 +17527,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -17359,6 +17613,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -17428,6 +17683,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -17513,6 +17769,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -17582,6 +17839,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -17773,6 +18031,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -17813,6 +18072,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -17859,7 +18119,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -17867,7 +18129,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -17914,6 +18177,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -18042,6 +18306,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -18082,6 +18347,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -18128,7 +18394,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -18136,7 +18404,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -18177,6 +18446,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -18305,6 +18575,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -18345,6 +18616,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -18391,7 +18663,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -18399,7 +18673,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -18440,6 +18715,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -18532,6 +18808,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_b",
        "dong": [
@@ -18605,6 +18882,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "sales_b",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -18692,6 +18970,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_b",
        "dong": [
@@ -18761,6 +19040,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "sales_b",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -18893,6 +19173,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -18933,6 +19214,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -18979,7 +19261,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -18987,7 +19271,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -19028,6 +19313,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -19278,6 +19564,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -19318,6 +19605,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -19364,7 +19652,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -19372,7 +19662,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -19415,7 +19706,7 @@
          "invoiced_qty": 0,
          "product_name": "Nuoc ngot VTD",
          "line_discount": 0,
-         "order_line_id": "bccbf32e-1fdd-4ad8-b9c3-3950a6f64444",
+         "order_line_id": "726adc2b-d36a-4737-be6e-5bd0401b391b",
          "remaining_qty": 2,
          "available_base": 80.0,
          "return_line_id": null,
@@ -19437,7 +19728,7 @@
          "order_line_id": null,
          "remaining_qty": 1,
          "available_base": 10.0,
-         "return_line_id": "b0abe4ab-6e40-4c73-b02b-cfd83e9daa53",
+         "return_line_id": "febf9234-5cbc-4ab5-b00e-036e46e6a979",
          "conversion_factor": 1
         }
        ]
@@ -19466,7 +19757,7 @@
          "invoiced_qty": 2.0,
          "product_name": "Nuoc ngot VTD",
          "line_discount": 0,
-         "order_line_id": "bccbf32e-1fdd-4ad8-b9c3-3950a6f64444",
+         "order_line_id": "726adc2b-d36a-4737-be6e-5bd0401b391b",
          "remaining_qty": 0,
          "available_base": 78.0,
          "return_line_id": null,
@@ -19478,6 +19769,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -19565,6 +19857,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -19611,7 +19904,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -19619,7 +19914,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -19662,7 +19958,7 @@
          "invoiced_qty": 0,
          "product_name": "Nuoc ngot VTD",
          "line_discount": 0,
-         "order_line_id": "5ddceca3-db0a-4724-b493-71118c66961e",
+         "order_line_id": "a6b5019b-8afe-4191-b7a4-e492cd47db7d",
          "remaining_qty": 2,
          "available_base": 80.0,
          "return_line_id": null,
@@ -19684,7 +19980,7 @@
          "order_line_id": null,
          "remaining_qty": 1,
          "available_base": 10.0,
-         "return_line_id": "ef4505c3-4da6-451b-80a0-ba7a23cae7d7",
+         "return_line_id": "9bdbe4dc-2465-49e7-a779-6e77035212a0",
          "conversion_factor": 10
         }
        ]
@@ -19790,6 +20086,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -19830,6 +20127,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -19876,7 +20174,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -19884,7 +20184,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -19925,6 +20226,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -20041,6 +20343,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -20081,6 +20384,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -20127,7 +20431,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -20135,7 +20441,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -20192,6 +20499,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -20332,6 +20640,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -20372,6 +20681,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -20418,7 +20728,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -20426,7 +20738,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -20467,6 +20780,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -20585,6 +20899,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -20625,6 +20940,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -20671,7 +20987,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -20679,7 +20997,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -20720,6 +21039,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -20838,6 +21158,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -20878,6 +21199,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -20924,7 +21246,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -20932,7 +21256,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -20973,6 +21298,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -21093,6 +21419,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay-2",
        "vat": 1520,
@@ -21133,6 +21460,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -21179,7 +21507,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -21187,7 +21517,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -21228,6 +21559,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -21346,6 +21678,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay-2",
        "vat": 1520,
@@ -21386,6 +21719,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -21432,7 +21766,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -21440,7 +21776,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -21497,6 +21834,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -21637,6 +21975,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -21677,6 +22016,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -21723,7 +22063,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -21731,7 +22073,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -21772,6 +22115,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -21890,6 +22234,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -21930,6 +22275,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -21976,7 +22322,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -21984,7 +22332,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -22025,6 +22374,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -22162,6 +22512,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -22202,6 +22553,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -22248,7 +22600,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -22256,7 +22610,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -22313,6 +22668,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -22390,6 +22746,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -22592,6 +22949,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -22632,6 +22990,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -22678,7 +23037,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -22686,7 +23047,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -22733,6 +23095,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -22935,6 +23298,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -22975,6 +23339,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -23021,7 +23386,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -23029,7 +23396,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -23070,6 +23438,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -23200,6 +23569,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -23240,6 +23610,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -23286,7 +23657,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -23294,7 +23667,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -23335,6 +23709,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -23463,6 +23838,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -23503,6 +23879,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -23549,7 +23926,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -23557,7 +23936,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -23598,6 +23978,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -23705,6 +24086,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -23745,6 +24127,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -23791,7 +24174,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -23799,7 +24184,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -23840,6 +24226,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -23924,6 +24311,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -23952,6 +24340,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": null,
@@ -23975,7 +24364,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -23983,7 +24374,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -24024,6 +24416,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -24099,6 +24492,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -24127,7 +24521,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -24135,7 +24531,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -24176,6 +24573,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -24293,6 +24691,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -24333,6 +24732,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -24379,7 +24779,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -24387,7 +24789,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -24428,6 +24831,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -24547,6 +24951,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -24593,7 +24998,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -24601,7 +25008,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -24694,6 +25102,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -24729,7 +25138,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -24737,7 +25148,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -24830,6 +25242,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -24865,7 +25278,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -24873,7 +25288,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -24966,6 +25382,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -25001,7 +25418,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -25009,7 +25428,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -25118,7 +25538,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -25126,7 +25548,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -25283,6 +25706,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1568,
@@ -25308,6 +25732,7 @@
        "sales_user": "owner"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1568,
@@ -25336,6 +25761,7 @@
      "pt": [
       {
        "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -25382,7 +25808,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -25390,7 +25818,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -25440,6 +25869,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
        "nv": "owner",
        "pt": null,
        "da_thu": 0,
@@ -25532,6 +25962,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -25560,6 +25991,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -25595,7 +26027,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -25603,7 +26037,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -25644,6 +26079,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "owner",
        "pt": null,
        "da_thu": 0,
@@ -25826,6 +26262,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 19920,
@@ -25875,6 +26312,7 @@
        "sales_user": "owner"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 19920,
@@ -25927,6 +26365,7 @@
      "pt": [
       {
        "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -25973,7 +26412,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -25987,7 +26428,8 @@
          1,
          1.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -26037,6 +26479,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
        "nv": "owner",
        "pt": null,
        "da_thu": 0,
@@ -26179,6 +26622,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -26236,7 +26680,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -26250,7 +26696,8 @@
          1,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -26413,6 +26860,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -26470,7 +26918,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -26484,7 +26934,8 @@
          1,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -26593,7 +27044,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -26601,7 +27054,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -26710,7 +27164,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -26718,7 +27174,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -26831,6 +27288,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -26859,6 +27317,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -26894,7 +27353,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -26902,7 +27363,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -26943,6 +27405,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -27032,7 +27495,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "submitted",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -27040,7 +27505,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -27202,6 +27668,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -27242,6 +27709,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -27298,6 +27766,7 @@
       },
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0002",
        "nv": "sales_a",
        "dong": [
@@ -27333,7 +27802,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -27341,7 +27812,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -27382,6 +27854,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -27501,6 +27974,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -27547,7 +28021,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 2",
        "status": "submitted",
+       "lan_sua": 1,
        "dong_don": [
         [
          "VTD-P1",
@@ -27555,7 +28031,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -27712,6 +28189,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -27752,6 +28230,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -27798,7 +28277,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -27806,7 +28287,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -27863,6 +28345,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -28023,6 +28506,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -28063,6 +28547,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -28109,7 +28594,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -28117,7 +28604,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -28174,6 +28662,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -28332,6 +28821,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -28372,6 +28862,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -28418,7 +28909,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -28426,7 +28919,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -28483,6 +28977,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -28643,6 +29138,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -28683,6 +29179,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -28729,7 +29226,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -28737,7 +29236,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -28794,6 +29294,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -28954,6 +29455,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -28994,6 +29496,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -29040,7 +29543,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -29048,7 +29553,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -29105,6 +29611,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -29275,6 +29782,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -29315,6 +29823,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -29361,7 +29870,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -29369,7 +29880,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -29426,6 +29938,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -29594,6 +30107,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -29631,6 +30145,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1520,
@@ -29671,6 +30186,7 @@
      "pt": [
       {
        "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -29717,7 +30233,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -29725,7 +30243,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -29791,6 +30310,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -29955,6 +30475,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -29992,6 +30513,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1520,
@@ -30032,6 +30554,7 @@
      "pt": [
       {
        "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -30078,7 +30601,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -30086,7 +30611,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -30139,6 +30665,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -30361,6 +30888,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -30398,6 +30926,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1520,
@@ -30435,6 +30964,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-2",
        "han": "@hom_nay",
        "vat": 2280,
@@ -30475,6 +31005,7 @@
      "pt": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -30521,7 +31052,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -30529,7 +31062,8 @@
          2,
          3.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -30607,6 +31141,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -30860,6 +31395,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -30897,6 +31433,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1520,
@@ -30934,6 +31471,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-2",
        "han": "@hom_nay",
        "vat": 2280,
@@ -30974,6 +31512,7 @@
      "pt": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -31020,7 +31559,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -31028,7 +31569,8 @@
          2,
          3.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -31106,6 +31648,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -31367,6 +31910,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -31404,6 +31948,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1520,
@@ -31441,6 +31986,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-2",
        "han": "@hom_nay",
        "vat": 2280,
@@ -31481,6 +32027,7 @@
      "pt": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -31527,7 +32074,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -31535,7 +32084,8 @@
          2,
          3.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -31600,6 +32150,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -31880,6 +32431,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -31917,6 +32469,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1520,
@@ -31954,6 +32507,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-2",
        "han": "@hom_nay",
        "vat": 2280,
@@ -31994,6 +32548,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -32040,7 +32595,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "cancelled",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -32048,7 +32605,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -32307,6 +32865,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -32335,6 +32894,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -32369,6 +32929,7 @@
       },
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0002",
        "nv": "sales_a",
        "dong": [
@@ -32404,7 +32965,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "cancelled",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -32412,7 +32975,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -32546,6 +33110,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -32574,7 +33139,9 @@
      "pt": null,
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -32582,7 +33149,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -32623,6 +33191,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -32742,6 +33311,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -32767,6 +33337,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1520,
@@ -32795,6 +33366,7 @@
      "pt": [
       {
        "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -32830,7 +33402,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "cancelled",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -32838,7 +33412,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -33047,6 +33622,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -33084,6 +33660,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1520,
@@ -33121,6 +33698,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-2",
        "han": "@hom_nay",
        "vat": 1520,
@@ -33161,6 +33739,7 @@
      "pt": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -33196,7 +33775,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -33204,7 +33785,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -33263,6 +33845,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -33376,6 +33959,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -33404,6 +33988,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": null,
@@ -33427,7 +34012,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -33435,7 +34022,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -33479,6 +34067,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -33612,6 +34201,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -33637,6 +34227,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1520,
@@ -33665,6 +34256,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": null,
@@ -33688,7 +34280,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -33696,7 +34290,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -33746,6 +34341,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -33859,6 +34455,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -33884,6 +34481,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1520,
@@ -33912,6 +34510,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": null,
@@ -33935,7 +34534,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -33943,7 +34544,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -33993,6 +34595,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -34123,6 +34726,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -34148,6 +34752,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 1520,
@@ -34173,6 +34778,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-2",
        "han": "@hom_nay",
        "vat": 1520,
@@ -34201,6 +34807,7 @@
      "pt": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -34236,7 +34843,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -34244,7 +34853,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -34303,6 +34913,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -34441,6 +35052,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -34466,6 +35078,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 2280,
@@ -34491,6 +35104,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-2",
        "han": "@hom_nay",
        "vat": 2280,
@@ -34519,6 +35133,7 @@
      "pt": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -34554,7 +35169,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -34562,7 +35179,8 @@
          2,
          3.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -34628,6 +35246,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -34787,6 +35406,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -34812,6 +35432,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay",
        "vat": 2280,
@@ -34837,6 +35458,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-2",
        "han": "@hom_nay",
        "vat": 2280,
@@ -34865,6 +35487,7 @@
      "pt": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -34900,7 +35523,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "cancelled",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -34908,7 +35533,8 @@
          2,
          0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -35124,6 +35750,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay-1",
        "vat": 3040,
@@ -35152,6 +35779,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -35186,6 +35814,7 @@
       },
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0002",
        "nv": "sales_a",
        "dong": [
@@ -35221,7 +35850,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -35229,7 +35860,8 @@
          4,
          4.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -35286,6 +35918,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -35465,6 +36098,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay-1",
        "vat": 3040,
@@ -35490,6 +36124,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay-1",
        "vat": 3040,
@@ -35515,6 +36150,7 @@
        "sales_user": "sales_a"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-2",
        "han": "@hom_nay-1",
        "vat": 3040,
@@ -35543,6 +36179,7 @@
      "pt": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -35577,6 +36214,7 @@
       },
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0002",
        "nv": "sales_a",
        "dong": [
@@ -35612,7 +36250,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -35620,7 +36260,8 @@
          4,
          4.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -35689,6 +36330,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -35846,6 +36488,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -35886,6 +36529,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_b",
        "dong": [
@@ -35932,7 +36576,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -35940,7 +36586,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -35981,6 +36628,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_b",
        "pt": null,
        "da_thu": 0,
@@ -36091,6 +36739,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -36119,6 +36768,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_b",
        "dong": [
@@ -36154,7 +36804,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -36162,7 +36814,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -36203,6 +36856,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_b",
        "pt": null,
        "da_thu": 0,
@@ -36338,6 +36992,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -36363,6 +37018,7 @@
        "sales_user": "sales_b"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-1",
        "han": "@hom_nay-5",
        "vat": 1520,
@@ -36388,6 +37044,7 @@
        "sales_user": "sales_b"
       },
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001-2",
        "han": "@hom_nay-3",
        "vat": 1520,
@@ -36416,6 +37073,7 @@
      "pt": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_b",
        "dong": [
@@ -36451,7 +37109,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -36459,7 +37119,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -36528,6 +37189,7 @@
      "cong_no": [
       {
        "hd": "HD-0001-2",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_b",
        "pt": null,
        "da_thu": 0,
@@ -36597,6 +37259,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -36711,6 +37374,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -36876,6 +37540,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -36904,6 +37569,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -36939,7 +37605,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -36947,7 +37615,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -36988,6 +37657,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -37085,6 +37755,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -37222,6 +37893,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -37291,6 +37963,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -37387,6 +38060,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -37456,6 +38130,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "owner",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -37536,6 +38211,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -37652,6 +38328,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": [
@@ -37857,6 +38534,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_b",
        "dong": [
@@ -38108,6 +38786,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_b",
        "dong": null,
@@ -38277,6 +38956,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -38305,6 +38985,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": null,
@@ -38328,7 +39009,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -38336,7 +39019,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": null,
@@ -38380,6 +39064,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -38502,6 +39187,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -38530,6 +39216,7 @@
      "pt": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -38565,7 +39252,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -38573,7 +39262,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -38624,6 +39314,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": "sales_a",
        "pt": null,
        "da_thu": 0,
@@ -38748,6 +39439,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -38821,6 +39513,7 @@
      "cong_no": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "nv": "sales_b",
        "pt": "PT-0001",
        "da_thu": 0,
@@ -38971,6 +39664,7 @@
     "ct": {
      "hd": [
       {
+       "kh": "Tap hoa VTD 1",
        "ma": "HD-0001",
        "han": "@hom_nay",
        "vat": 1520,
@@ -38999,6 +39693,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "ma": "PT-0001",
        "nv": "sales_a",
        "dong": [
@@ -39034,7 +39729,9 @@
      ],
      "don": [
       {
+       "kh": "Tap hoa VTD 1",
        "status": "completed",
+       "lan_sua": 0,
        "dong_don": [
         [
          "VTD-P1",
@@ -39042,7 +39739,8 @@
          2,
          2.0
         ]
-       ]
+       ],
+       "nk_doi_khach": null
       }
      ],
      "nhap": [
@@ -39090,6 +39788,7 @@
      "cong_no": [
       {
        "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
        "nv": null,
        "pt": null,
        "da_thu": 0,
@@ -39099,6 +39798,7 @@
       },
       {
        "hd": null,
+       "kh": "Tap hoa VTD 1",
        "nv": null,
        "pt": "PT-0001",
        "da_thu": 0,
@@ -39216,6 +39916,7 @@
      "pt": [
       {
        "hd": null,
+       "kh": "Tap hoa VTD 2",
        "ma": "PT-0001",
        "nv": "owner",
        "dong": null,
@@ -39330,6 +40031,3758 @@
       ]
      },
      "tra_ve": [],
+     "cong_no": null,
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g70a_san_bien",
+   "buoc": [
+    {
+     "buoc": "pos",
+     "nguoi": "sales_a",
+     "p": {
+      "customer_id": "@C1",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 7600,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "pos",
+     "nguoi": "sales_a",
+     "p": {
+      "customer_id": "@C1",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 7599,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "pos",
+     "nguoi": "sales_a",
+     "p": {
+      "customer_id": "@C1",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 7598,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": false,
+      "loi": "RETURN_PRICE_BELOW_FLOOR: Giá trả 7.598 thấp hơn mức tối thiểu 7.600 (giá niêm yết 9.500, không được thấp hơn quá 20%).",
+      "ma_loi": "P0001"
+     }
+    ],
+    "ct": {
+     "hd": null,
+     "pt": [
+      {
+       "hd": null,
+       "kh": "Tap hoa VTD 1",
+       "ma": "PT-0001",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 7600,
+         "thue": 0.08,
+         "tien": 8208,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 8208,
+       "zone": null,
+       "ly_do": null,
+       "co_don": false,
+       "status": "draft",
+       "ghi_chu": null,
+       "tu_sinh": false,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": null,
+       "co_ghi_co": false,
+       "ly_do_huy": null,
+       "nguoi_lap": "sales_a",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": false,
+       "hoan_thanh_boi": null
+      },
+      {
+       "hd": null,
+       "kh": "Tap hoa VTD 1",
+       "ma": "PT-0002",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 7599,
+         "thue": 0.08,
+         "tien": 8207,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 8207,
+       "zone": null,
+       "ly_do": null,
+       "co_don": false,
+       "status": "draft",
+       "ghi_chu": null,
+       "tu_sinh": false,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": null,
+       "co_ghi_co": false,
+       "ly_do_huy": null,
+       "nguoi_lap": "sales_a",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": false,
+       "hoan_thanh_boi": null
+      }
+     ],
+     "don": null,
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       30.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [],
+     "cong_no": null,
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g70b_san_dung_don_vi",
+   "buoc": [
+    {
+     "buoc": "pos",
+     "nguoi": "sales_a",
+     "p": {
+      "customer_id": "@C1",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Thung",
+        "quantity": 1,
+        "unit_price": 184000,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "pos",
+     "nguoi": "sales_a",
+     "p": {
+      "customer_id": "@C1",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Thung",
+        "quantity": 1,
+        "unit_price": 183998,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": false,
+      "loi": "RETURN_PRICE_BELOW_FLOOR: Giá trả 183.998 thấp hơn mức tối thiểu 184.000 (giá niêm yết 230.000, không được thấp hơn quá 20%).",
+      "ma_loi": "P0001"
+     }
+    ],
+    "ct": {
+     "hd": null,
+     "pt": [
+      {
+       "hd": null,
+       "kh": "Tap hoa VTD 1",
+       "ma": "PT-0001",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Thung",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 184000,
+         "thue": 0.08,
+         "tien": 198720,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 198720,
+       "zone": null,
+       "ly_do": null,
+       "co_don": false,
+       "status": "draft",
+       "ghi_chu": null,
+       "tu_sinh": false,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": null,
+       "co_ghi_co": false,
+       "ly_do_huy": null,
+       "nguoi_lap": "sales_a",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": false,
+       "hoan_thanh_boi": null
+      }
+     ],
+     "don": null,
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       30.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [],
+     "cong_no": null,
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g70c_san_theo_nhom_khach",
+   "buoc": [
+    {
+     "buoc": "pos",
+     "nguoi": "sales_a",
+     "p": {
+      "customer_id": "@C2",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 7990,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": false,
+      "loi": "RETURN_PRICE_BELOW_FLOOR: Giá trả 7.990 thấp hơn mức tối thiểu 8.000 (giá niêm yết 10.000, không được thấp hơn quá 20%).",
+      "ma_loi": "P0001"
+     }
+    ],
+    "ct": {
+     "hd": null,
+     "pt": null,
+     "don": null,
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       30.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [],
+     "cong_no": null,
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g70d_san_mien",
+   "buoc": [
+    {
+     "buoc": "pos",
+     "nguoi": "owner",
+     "p": {
+      "customer_id": "@C1",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 0,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "pos",
+     "nguoi": "sales_a",
+     "p": {
+      "customer_id": "@C1",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 0,
+        "vat_rate": 0.08,
+        "is_exchange": true
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "pos",
+     "nguoi": "sales_a",
+     "p": {
+      "customer_id": "@C1",
+      "lines": [
+       {
+        "product_id": "@P3",
+        "unit_name": "Goi",
+        "quantity": 1,
+        "unit_price": 10,
+        "vat_rate": 0,
+        "is_exchange": false
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "pos",
+     "nguoi": "manager",
+     "p": {
+      "customer_id": "@C1",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 100,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": false,
+      "loi": "RETURN_PRICE_BELOW_FLOOR: Giá trả 100 thấp hơn mức tối thiểu 7.600 (giá niêm yết 9.500, không được thấp hơn quá 20%).",
+      "ma_loi": "P0001"
+     }
+    ],
+    "ct": {
+     "hd": null,
+     "pt": [
+      {
+       "hd": null,
+       "kh": "Tap hoa VTD 1",
+       "ma": "PT-0001",
+       "nv": "owner",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 0,
+         "thue": 0.08,
+         "tien": 0,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 0,
+       "zone": null,
+       "ly_do": null,
+       "co_don": false,
+       "status": "draft",
+       "ghi_chu": null,
+       "tu_sinh": false,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": null,
+       "co_ghi_co": false,
+       "ly_do_huy": null,
+       "nguoi_lap": "owner",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": false,
+       "hoan_thanh_boi": null
+      },
+      {
+       "hd": null,
+       "kh": "Tap hoa VTD 1",
+       "ma": "PT-0002",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": true,
+         "gia": 0,
+         "thue": 0.08,
+         "tien": 0,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 0,
+       "zone": null,
+       "ly_do": null,
+       "co_don": false,
+       "status": "draft",
+       "ghi_chu": null,
+       "tu_sinh": false,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": null,
+       "co_ghi_co": false,
+       "ly_do_huy": null,
+       "nguoi_lap": "sales_a",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": false,
+       "hoan_thanh_boi": null
+      },
+      {
+       "hd": null,
+       "kh": "Tap hoa VTD 1",
+       "ma": "PT-0003",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Goi",
+         "sl": 1,
+         "sp": "VTD-P3",
+         "doi": false,
+         "gia": 10,
+         "thue": 0,
+         "tien": 10,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 10,
+       "zone": null,
+       "ly_do": null,
+       "co_don": false,
+       "status": "draft",
+       "ghi_chu": null,
+       "tu_sinh": false,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": null,
+       "co_ghi_co": false,
+       "ly_do_huy": null,
+       "nguoi_lap": "sales_a",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": false,
+       "hoan_thanh_boi": null
+      }
+     ],
+     "don": null,
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       30.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [],
+     "cong_no": null,
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g70e_san_theo_gia_da_ban",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "owner",
+     "p": {
+      "client_request_id": "526b03c2-dcd9-5848-bedf-af311010d92b",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": "@u:sales_a",
+       "subtotal": 30000,
+       "vat": 2400,
+       "total": 32400
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 5,
+        "unit_price": 6000,
+        "line_discount": 0,
+        "line_total": 30000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "pos",
+     "nguoi": "sales_a",
+     "p": {
+      "customer_id": "@C1",
+      "invoice_id": "@hd",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 6000,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "pos",
+     "nguoi": "sales_a",
+     "p": {
+      "customer_id": "@C1",
+      "invoice_id": "@hd",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 5998,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": false,
+      "loi": "RETURN_PRICE_BELOW_FLOOR: Giá trả 5.998 thấp hơn giá đã bán trên hoá đơn 6.000.",
+      "ma_loi": "P0001"
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "vat": 2400,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 5,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 6000,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 30000,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 32400,
+       "status": "posted",
+       "subtotal": 30000,
+       "huy_ly_do": null,
+       "sales_user": "sales_a"
+      }
+     ],
+     "pt": [
+      {
+       "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
+       "ma": "PT-0001",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 6000,
+         "thue": 0.08,
+         "tien": 6480,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 6480,
+       "zone": null,
+       "ly_do": null,
+       "co_don": false,
+       "status": "draft",
+       "ghi_chu": null,
+       "tu_sinh": false,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": null,
+       "co_ghi_co": false,
+       "ly_do_huy": null,
+       "nguoi_lap": "sales_a",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": false,
+       "hoan_thanh_boi": null
+      }
+     ],
+     "don": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "status": "completed",
+       "lan_sua": 0,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         5,
+         5.0
+        ]
+       ],
+       "nk_doi_khach": null
+      }
+     ],
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       25.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "cong_no": [
+      {
+       "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
+       "nv": "sales_a",
+       "pt": null,
+       "da_thu": 0,
+       "dau_ky": false,
+       "status": "open",
+       "so_tien": 32400
+      }
+     ],
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g70f_sua_dong_khong_ha_gia",
+   "buoc": [
+    {
+     "buoc": "pos",
+     "nguoi": "owner",
+     "p": {
+      "customer_id": "@C1",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 5000,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "gan",
+     "nguoi": "owner",
+     "nv": "sales_a"
+    },
+    {
+     "buoc": "ghi",
+     "nguoi": "manager",
+     "cau": "UPDATE return_lines SET quantity = 3 WHERE return_id = :pt",
+     "cong": {
+      "bang": "return_lines",
+      "hanh_dong": "update",
+      "gia_tri": {
+       "quantity": 3
+      },
+      "loc": [
+       {
+        "op": "eq",
+        "cot": "return_id",
+        "gt": "@pt"
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "ghi",
+     "nguoi": "manager",
+     "cau": "UPDATE return_lines SET unit_price = 4000 WHERE return_id = :pt",
+     "cong": {
+      "bang": "return_lines",
+      "hanh_dong": "update",
+      "gia_tri": {
+       "unit_price": 4000
+      },
+      "loc": [
+       {
+        "op": "eq",
+        "cot": "return_id",
+        "gt": "@pt"
+       }
+      ]
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": false,
+      "loi": "RETURN_PRICE_BELOW_FLOOR: Giá trả 4.000 thấp hơn mức tối thiểu 7.600 (giá niêm yết 9.500, không được thấp hơn quá 20%).",
+      "ma_loi": "P0001"
+     }
+    ],
+    "ct": {
+     "hd": null,
+     "pt": [
+      {
+       "hd": null,
+       "kh": "Tap hoa VTD 1",
+       "ma": "PT-0001",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 3,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 5000,
+         "thue": 0.08,
+         "tien": 16200,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 16200,
+       "zone": null,
+       "ly_do": null,
+       "co_don": false,
+       "status": "draft",
+       "ghi_chu": null,
+       "tu_sinh": false,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": null,
+       "co_ghi_co": false,
+       "ly_do_huy": null,
+       "nguoi_lap": "owner",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": false,
+       "hoan_thanh_boi": null
+      }
+     ],
+     "don": null,
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       30.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "so_dong": 1
+      }
+     ],
+     "cong_no": null,
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g70g_doi_thanh_tra",
+   "buoc": [
+    {
+     "buoc": "pos",
+     "nguoi": "sales_a",
+     "p": {
+      "customer_id": "@C1",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 0,
+        "vat_rate": 0.08,
+        "is_exchange": true
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "ghi",
+     "nguoi": "sales_a",
+     "cau": "UPDATE return_lines SET is_exchange = false WHERE return_id = :pt",
+     "cong": {
+      "bang": "return_lines",
+      "hanh_dong": "update",
+      "gia_tri": {
+       "is_exchange": false
+      },
+      "loc": [
+       {
+        "op": "eq",
+        "cot": "return_id",
+        "gt": "@pt"
+       }
+      ]
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": false,
+      "loi": "RETURN_PRICE_BELOW_FLOOR: Giá trả 0 thấp hơn mức tối thiểu 7.600 (giá niêm yết 9.500, không được thấp hơn quá 20%).",
+      "ma_loi": "P0001"
+     }
+    ],
+    "ct": {
+     "hd": null,
+     "pt": [
+      {
+       "hd": null,
+       "kh": "Tap hoa VTD 1",
+       "ma": "PT-0001",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": true,
+         "gia": 0,
+         "thue": 0.08,
+         "tien": 0,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 0,
+       "zone": null,
+       "ly_do": null,
+       "co_don": false,
+       "status": "draft",
+       "ghi_chu": null,
+       "tu_sinh": false,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": null,
+       "co_ghi_co": false,
+       "ly_do_huy": null,
+       "nguoi_lap": "sales_a",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": false,
+       "hoan_thanh_boi": null
+      }
+     ],
+     "don": null,
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       30.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [],
+     "cong_no": null,
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g70h_tra_kem_don",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "a75838d2-0050-5f2d-9573-90f0ed21e86b",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 19000,
+       "vat": 1520,
+       "total": 12960
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": {
+       "reason": "damaged"
+      },
+      "return_lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 7000,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": false,
+      "loi": "RETURN_PRICE_BELOW_FLOOR: Giá trả 7.000 thấp hơn mức tối thiểu 7.600 (giá niêm yết 9.500, không được thấp hơn quá 20%).",
+      "ma_loi": "P0001"
+     }
+    ],
+    "ct": {
+     "hd": null,
+     "pt": null,
+     "don": null,
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       30.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [],
+     "cong_no": null,
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g70i_tra_them_luc_xuat",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "d982083a-4b25-52c7-9801-87e4699bd45f",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 19000,
+       "vat": 1520,
+       "total": 20520
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "manager",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {
+      "return_adds": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 7000,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": false,
+      "loi": "RETURN_PRICE_BELOW_FLOOR: Giá trả 7.000 thấp hơn mức tối thiểu 7.600 (giá niêm yết 9.500, không được thấp hơn quá 20%).",
+      "ma_loi": "P0001"
+     }
+    ],
+    "ct": {
+     "hd": null,
+     "pt": null,
+     "don": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "status": "submitted",
+       "lan_sua": 0,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         2,
+         0
+        ]
+       ],
+       "nk_doi_khach": null
+      }
+     ],
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       30.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [],
+     "cong_no": null,
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g71a_doi_khach",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "9b589db5-6786-5d6a-9fc8-57e9d802c15c",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 19000,
+       "vat": 1520,
+       "total": 20520
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {
+      "customer_id": "@C2"
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "cancelled",
+       "subtotal": 19000,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "sales_user": "sales_a"
+      },
+      {
+       "kh": "Tap hoa VTD 2",
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "posted",
+       "subtotal": 19000,
+       "huy_ly_do": null,
+       "sales_user": "sales_a"
+      }
+     ],
+     "pt": null,
+     "don": [
+      {
+       "kh": "Tap hoa VTD 2",
+       "status": "completed",
+       "lan_sua": 1,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         2,
+         2.0
+        ]
+       ],
+       "nk_doi_khach": [
+        {
+         "to": "Tap hoa VTD 2",
+         "from": "Tap hoa VTD 1"
+        }
+       ]
+      }
+     ],
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       28.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "cong_no": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 2",
+       "nv": "sales_a",
+       "pt": null,
+       "da_thu": 0,
+       "dau_ky": false,
+       "status": "open",
+       "so_tien": 20520
+      }
+     ],
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g71b_doi_khach_cung_khach",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "3d4c031b-e8db-51b6-87e0-8dd42b75c771",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 19000,
+       "vat": 1520,
+       "total": 20520
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {
+      "customer_id": "@C1"
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "cancelled",
+       "subtotal": 19000,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "sales_user": "sales_a"
+      },
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "posted",
+       "subtotal": 19000,
+       "huy_ly_do": null,
+       "sales_user": "sales_a"
+      }
+     ],
+     "pt": null,
+     "don": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "status": "completed",
+       "lan_sua": 0,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         2,
+         2.0
+        ]
+       ],
+       "nk_doi_khach": null
+      }
+     ],
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       28.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "cong_no": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 1",
+       "nv": "sales_a",
+       "pt": null,
+       "da_thu": 0,
+       "dau_ky": false,
+       "status": "open",
+       "so_tien": 20520
+      }
+     ],
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g71c_khach_khong_co",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "c00bf286-b3a5-5ab3-a8f8-6510e282937c",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 19000,
+       "vat": 1520,
+       "total": 20520
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {
+      "customer_id": "@P1"
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": false,
+      "loi": "REISSUE_KHACH_KHONG_HOP_LE: không tìm thấy khách hàng mới, hoặc bạn không được bán cho khách này",
+      "ma_loi": "P0001"
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "posted",
+       "subtotal": 19000,
+       "huy_ly_do": null,
+       "sales_user": "sales_a"
+      }
+     ],
+     "pt": null,
+     "don": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "status": "completed",
+       "lan_sua": 0,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         2,
+         2.0
+        ]
+       ],
+       "nk_doi_khach": null
+      }
+     ],
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       28.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "cong_no": [
+      {
+       "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
+       "nv": "sales_a",
+       "pt": null,
+       "da_thu": 0,
+       "dau_ky": false,
+       "status": "open",
+       "so_tien": 20520
+      }
+     ],
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g71d_da_thu",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "88a7c9a9-264f-5da3-9773-a3fe86d0b981",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 19000,
+       "vat": 1520,
+       "total": 20520
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "goi",
+     "nguoi": "owner",
+     "ten": "create_cash_receipt",
+     "sql": "jsonb_build_object('customer_id', @C1, 'method', 'cash', 'lines', jsonb_build_array(jsonb_build_object('receivable_id', (SELECT id FROM receivables WHERE invoice_id = :hd), 'amount', 1000)))",
+     "ts": {
+      "p": {
+       "customer_id": "@C1",
+       "method": "cash",
+       "lines": [
+        {
+         "receivable_id": "@no",
+         "amount": 1000
+        }
+       ]
+      }
+     }
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {
+      "customer_id": "@C2"
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": false,
+      "loi": "REISSUE_DOI_KHACH_DA_THU: hoá đơn đã thu tiền của khách cũ — huỷ phiếu thu trước rồi mới đổi khách",
+      "ma_loi": "P0001"
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "posted",
+       "subtotal": 19000,
+       "huy_ly_do": null,
+       "sales_user": "sales_a"
+      }
+     ],
+     "pt": null,
+     "don": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "status": "completed",
+       "lan_sua": 0,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         2,
+         2.0
+        ]
+       ],
+       "nk_doi_khach": null
+      }
+     ],
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       28.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "cong_no": [
+      {
+       "hd": "HD-0001",
+       "kh": "Tap hoa VTD 1",
+       "nv": "sales_a",
+       "pt": null,
+       "da_thu": 1000,
+       "dau_ky": false,
+       "status": "partial",
+       "so_tien": 20520
+      }
+     ],
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g71e_doi_khach_phieu_cho",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "8afdad17-c2e2-5c64-a2d9-ee755de6e52d",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 38000,
+       "vat": 3040,
+       "total": 30780
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 4,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 38000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": {
+       "reason": "damaged"
+      },
+      "return_lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 9500,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {
+      "customer_id": "@C2"
+     }
+    },
+    {
+     "buoc": "hoan",
+     "nguoi": "owner",
+     "zone": "sale",
+     "ngay": null
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "vat": 3040,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 4,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 38000,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 41040,
+       "status": "cancelled",
+       "subtotal": 38000,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "sales_user": "sales_a"
+      },
+      {
+       "kh": "Tap hoa VTD 2",
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "vat": 3040,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 4,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 38000,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 41040,
+       "status": "posted",
+       "subtotal": 38000,
+       "huy_ly_do": null,
+       "sales_user": "sales_a"
+      }
+     ],
+     "pt": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 2",
+       "ma": "PT-0001",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "thue": 0.08,
+         "tien": 10260,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 10260,
+       "zone": "sale",
+       "ly_do": "damaged",
+       "co_don": true,
+       "status": "completed",
+       "ghi_chu": null,
+       "tu_sinh": true,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": "@hom_nay",
+       "co_ghi_co": true,
+       "ly_do_huy": null,
+       "nguoi_lap": "sales_a",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": true,
+       "hoan_thanh_boi": "owner"
+      }
+     ],
+     "don": [
+      {
+       "kh": "Tap hoa VTD 2",
+       "status": "completed",
+       "lan_sua": 1,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         4,
+         4.0
+        ]
+       ],
+       "nk_doi_khach": [
+        {
+         "to": "Tap hoa VTD 2",
+         "from": "Tap hoa VTD 1"
+        }
+       ]
+      }
+     ],
+     "nhap": [
+      [
+       "PT-0001",
+       "VTD-P1",
+       1.0,
+       8000
+      ]
+     ],
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       26.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       51.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true
+      }
+     ],
+     "cong_no": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 2",
+       "nv": "sales_a",
+       "pt": null,
+       "da_thu": 0,
+       "dau_ky": false,
+       "status": "open",
+       "so_tien": 30780
+      }
+     ],
+     "phieu_kho": [
+      {
+       "dong": [
+        [
+         "VTD-P1",
+         "Lon",
+         1,
+         1.0,
+         8000
+        ]
+       ],
+       "loai": "import",
+       "status": "posted",
+       "ghi_chu": "Nhập lại từ phiếu trả <id>"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "ma": "g71f_doi_khach_giu_nhap_kho",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "8afdad17-c2e2-5c64-a2d9-ee755de6e52d",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 38000,
+       "vat": 3040,
+       "total": 30780
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 4,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 38000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": {
+       "reason": "damaged"
+      },
+      "return_lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 9500,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "hoan",
+     "nguoi": "owner",
+     "zone": "sale",
+     "ngay": null
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {
+      "customer_id": "@C2",
+      "tra_da_nhap": "giu"
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "vat": 3040,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 4,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 38000,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 41040,
+       "status": "cancelled",
+       "subtotal": 38000,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "sales_user": "sales_a"
+      },
+      {
+       "kh": "Tap hoa VTD 2",
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "vat": 3040,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 4,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 38000,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 41040,
+       "status": "posted",
+       "subtotal": 38000,
+       "huy_ly_do": null,
+       "sales_user": "sales_a"
+      }
+     ],
+     "pt": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 2",
+       "ma": "PT-0001",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "thue": 0.08,
+         "tien": 10260,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 10260,
+       "zone": "sale",
+       "ly_do": "damaged",
+       "co_don": true,
+       "status": "completed",
+       "ghi_chu": null,
+       "tu_sinh": true,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": "@hom_nay",
+       "co_ghi_co": true,
+       "ly_do_huy": null,
+       "nguoi_lap": "sales_a",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": true,
+       "hoan_thanh_boi": "owner"
+      }
+     ],
+     "don": [
+      {
+       "kh": "Tap hoa VTD 2",
+       "status": "completed",
+       "lan_sua": 1,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         4,
+         4.0
+        ]
+       ],
+       "nk_doi_khach": [
+        {
+         "to": "Tap hoa VTD 2",
+         "from": "Tap hoa VTD 1"
+        }
+       ]
+      }
+     ],
+     "nhap": [
+      [
+       "PT-0001",
+       "VTD-P1",
+       1.0,
+       8000
+      ]
+     ],
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       26.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       51.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "cong_no": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 2",
+       "nv": "sales_a",
+       "pt": null,
+       "da_thu": 0,
+       "dau_ky": false,
+       "status": "open",
+       "so_tien": 30780
+      }
+     ],
+     "phieu_kho": [
+      {
+       "dong": [
+        [
+         "VTD-P1",
+         "Lon",
+         1,
+         1.0,
+         8000
+        ]
+       ],
+       "loai": "import",
+       "status": "posted",
+       "ghi_chu": "Nhập lại từ phiếu trả <id>"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "ma": "g71g_doi_khach_lam_lai",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "8afdad17-c2e2-5c64-a2d9-ee755de6e52d",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 38000,
+       "vat": 3040,
+       "total": 30780
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 4,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 38000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": {
+       "reason": "damaged"
+      },
+      "return_lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 9500,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "hoan",
+     "nguoi": "owner",
+     "zone": "sale",
+     "ngay": null
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {
+      "customer_id": "@C2",
+      "tra_da_nhap": "lam_lai"
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "vat": 3040,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 4,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 38000,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 41040,
+       "status": "cancelled",
+       "subtotal": 38000,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "sales_user": "sales_a"
+      },
+      {
+       "kh": "Tap hoa VTD 2",
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "vat": 3040,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 4,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 38000,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 41040,
+       "status": "posted",
+       "subtotal": 38000,
+       "huy_ly_do": null,
+       "sales_user": "sales_a"
+      }
+     ],
+     "pt": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 2",
+       "ma": "PT-0001",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "thue": 0.08,
+         "tien": 10260,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 10260,
+       "zone": "sale",
+       "ly_do": "damaged",
+       "co_don": true,
+       "status": "submitted",
+       "ghi_chu": null,
+       "tu_sinh": true,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": "@hom_nay",
+       "co_ghi_co": false,
+       "ly_do_huy": null,
+       "nguoi_lap": "sales_a",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": false,
+       "hoan_thanh_boi": null
+      }
+     ],
+     "don": [
+      {
+       "kh": "Tap hoa VTD 2",
+       "status": "completed",
+       "lan_sua": 1,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         4,
+         4.0
+        ]
+       ],
+       "nk_doi_khach": [
+        {
+         "to": "Tap hoa VTD 2",
+         "from": "Tap hoa VTD 1"
+        }
+       ]
+      }
+     ],
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       26.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "cong_no": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 2",
+       "nv": "sales_a",
+       "pt": null,
+       "da_thu": 0,
+       "dau_ky": false,
+       "status": "open",
+       "so_tien": 30780
+      }
+     ],
+     "phieu_kho": [
+      {
+       "dong": [
+        [
+         "VTD-P1",
+         "Lon",
+         1,
+         1.0,
+         0
+        ]
+       ],
+       "loai": "export",
+       "status": "posted",
+       "ghi_chu": "Đảo phiếu trả <id>"
+      },
+      {
+       "dong": [
+        [
+         "VTD-P1",
+         "Lon",
+         1,
+         1.0,
+         8000
+        ]
+       ],
+       "loai": "import",
+       "status": "posted",
+       "ghi_chu": "Nhập lại từ phiếu trả <id> (đã đảo)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "ma": "g71h_doi_khach_phieu_tu_lap_da_xong",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "224fd1b8-c9b8-55a5-9780-b324fd4727b6",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 19000,
+       "vat": 1520,
+       "total": 20520
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "pos",
+     "nguoi": "owner",
+     "p": {
+      "customer_id": "@C1",
+      "invoice_id": "@hd",
+      "complete": true,
+      "zone": "sale",
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 9500,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {
+      "customer_id": "@C2"
+     }
+    },
+    {
+     "buoc": "huy_pt",
+     "nguoi": "owner",
+     "ly_do": "x"
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "cancelled",
+       "subtotal": 19000,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "sales_user": "sales_a"
+      },
+      {
+       "kh": "Tap hoa VTD 2",
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "posted",
+       "subtotal": 19000,
+       "huy_ly_do": null,
+       "sales_user": "sales_a"
+      }
+     ],
+     "pt": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 2",
+       "ma": "PT-0001",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "thue": 0.08,
+         "tien": 10260,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 10260,
+       "zone": "sale",
+       "ly_do": null,
+       "co_don": false,
+       "status": "cancelled",
+       "ghi_chu": null,
+       "tu_sinh": false,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": null,
+       "co_ghi_co": false,
+       "ly_do_huy": "x",
+       "nguoi_lap": "owner",
+       "co_huy_luc": true,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": true,
+       "hoan_thanh_boi": "owner"
+      }
+     ],
+     "don": [
+      {
+       "kh": "Tap hoa VTD 2",
+       "status": "completed",
+       "lan_sua": 1,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         2,
+         2.0
+        ]
+       ],
+       "nk_doi_khach": [
+        {
+         "to": "Tap hoa VTD 2",
+         "from": "Tap hoa VTD 1"
+        }
+       ]
+      }
+     ],
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       28.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "cong_no": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 2",
+       "nv": "sales_a",
+       "pt": null,
+       "da_thu": 0,
+       "dau_ky": false,
+       "status": "open",
+       "so_tien": 20520
+      }
+     ],
+     "phieu_kho": [
+      {
+       "dong": [
+        [
+         "VTD-P1",
+         "Lon",
+         1,
+         1.0,
+         0
+        ]
+       ],
+       "loai": "export",
+       "status": "posted",
+       "ghi_chu": "Đảo phiếu trả <id>"
+      },
+      {
+       "dong": [
+        [
+         "VTD-P1",
+         "Lon",
+         1,
+         1.0,
+         8000
+        ]
+       ],
+       "loai": "import",
+       "status": "posted",
+       "ghi_chu": "Nhập lại từ phiếu trả <id> (đã đảo)"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "ma": "g71i_doi_khach_tra_them",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "d0b3ce33-0f1a-5328-90fc-81eec0ab3739",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 19000,
+       "vat": 1520,
+       "total": 20520
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {
+      "customer_id": "@C2",
+      "return_adds": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 1,
+        "unit_price": 10000,
+        "vat_rate": 0.08,
+        "is_exchange": false
+       }
+      ]
+     }
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "cancelled",
+       "subtotal": 19000,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "sales_user": "sales_a"
+      },
+      {
+       "kh": "Tap hoa VTD 2",
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "posted",
+       "subtotal": 19000,
+       "huy_ly_do": null,
+       "sales_user": "sales_a"
+      }
+     ],
+     "pt": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 2",
+       "ma": "PT-0001",
+       "nv": "sales_a",
+       "dong": [
+        {
+         "dv": "Lon",
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 10000,
+         "thue": 0.08,
+         "tien": 10800,
+         "ly_do": null,
+         "ghi_chu": null
+        }
+       ],
+       "tien": 10800,
+       "zone": null,
+       "ly_do": "damaged",
+       "co_don": true,
+       "status": "submitted",
+       "ghi_chu": null,
+       "tu_sinh": true,
+       "ngay_tra": "@hom_nay",
+       "ngay_tru": "@hom_nay",
+       "co_ghi_co": false,
+       "ly_do_huy": null,
+       "nguoi_lap": "owner",
+       "co_huy_luc": false,
+       "ghi_co_12h": false,
+       "co_hoan_thanh": false,
+       "hoan_thanh_boi": null
+      }
+     ],
+     "don": [
+      {
+       "kh": "Tap hoa VTD 2",
+       "status": "completed",
+       "lan_sua": 1,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         2,
+         2.0
+        ]
+       ],
+       "nk_doi_khach": [
+        {
+         "to": "Tap hoa VTD 2",
+         "from": "Tap hoa VTD 1"
+        }
+       ]
+      }
+     ],
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       28.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "cong_no": [
+      {
+       "hd": "HD-0001-1",
+       "kh": "Tap hoa VTD 2",
+       "nv": "sales_a",
+       "pt": null,
+       "da_thu": 0,
+       "dau_ky": false,
+       "status": "open",
+       "so_tien": 9720
+      }
+     ],
+     "phieu_kho": null
+    }
+   }
+  },
+  {
+   "ma": "g71k_doi_khach_roi_huy",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "0d88839a-8aba-5ff0-b5d0-033571fecb78",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 19000,
+       "vat": 1520,
+       "total": 20520
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "manager",
+     "dong": [
+      [
+       0,
+       {}
+      ]
+     ],
+     "p": {
+      "customer_id": "@C2"
+     }
+    },
+    {
+     "buoc": "huy",
+     "nguoi": "owner",
+     "ly_do": "x"
+    }
+   ],
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "kh": "Tap hoa VTD 1",
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "cancelled",
+       "subtotal": 19000,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "sales_user": "sales_a"
+      },
+      {
+       "kh": "Tap hoa VTD 2",
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "vat": 1520,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 20520,
+       "status": "cancelled",
+       "subtotal": 19000,
+       "huy_ly_do": "x",
+       "sales_user": "sales_a"
+      }
+     ],
+     "pt": null,
+     "don": [
+      {
+       "kh": "Tap hoa VTD 2",
+       "status": "cancelled",
+       "lan_sua": 1,
+       "dong_don": [
+        [
+         "VTD-P1",
+         "Lon",
+         2,
+         0
+        ]
+       ],
+       "nk_doi_khach": [
+        {
+         "to": "Tap hoa VTD 2",
+         "from": "Tap hoa VTD 1"
+        }
+       ]
+      }
+     ],
+     "nhap": null,
+     "lo_moi": null,
+     "ton_lo": {
+      "L1-CU@sale": [
+       30.0,
+       8000
+      ],
+      "L4-DAU@sale": [
+       10.0,
+       4000
+      ],
+      "L3-CAN-DATE@date": [
+       20.0,
+       7900
+      ],
+      "L5-DAU-DATE@date": [
+       6.0,
+       3900
+      ],
+      "L2-MOI-HAN-SOM@sale": [
+       50.0,
+       8200
+      ]
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "order_status": "cancelled",
+       "import_entry_id": true
+      }
+     ],
      "cong_no": null,
      "phieu_kho": null
     }

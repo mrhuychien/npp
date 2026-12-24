@@ -1,5 +1,5 @@
 """Cổng: order_status_history / order_activity_log (NPP Nhat Ky Don) — đúng câu màn chi tiết đơn của nppsale gửi
-(orders/[id]/page.tsx), lồng người đổi / người làm, RLS: lịch sử theo đơn thấy được, nhật ký dòng cho mọi NV của NPP.
+(orders/[id]/page.tsx), lồng người đổi / người làm, RLS: lịch sử theo đơn thấy được, nhật ký theo quyền xem đơn (mig 262).
 
 	bench --site poc.local run-tests --module nppsale.tests.test_cong_nhat_ky_don
 """
@@ -65,7 +65,9 @@ class TestCongNhatKyDon(IntegrationTestCase):
 		cau_nk = {"bang": "order_activity_log", "select": "id, order_line_id, action, workflow_stage, changes, created_at, actor_id, "
 			"actor:users!actor_id(full_name)", "loc": [{"op": "eq", "cot": "order_id", "gt": don}],
 			"thu_tu": [{"cot": "created_at", "tang": False}], "limit": 100}
-		nk = doc(cau_nk, self._nc("sales_b"))["data"]  # mọi NV của NPP (org_id = user_org_id())
+		nk = doc(cau_nk, self._nc("sales_a"))["data"]
+		self.assertEqual(doc(cau_nk, self._nc("owner"))["data"], nk)
+		self.assertEqual(doc(cau_nk, self._nc("sales_b"))["data"], [])  # mig 262: nhật ký theo quyền xem đơn
 		hanh_dong = [x["action"] for x in nk]
 		self.assertTrue({"invoice_posted", "invoice_cancelled", "cancel_after_complete"} <= set(hanh_dong), hanh_dong)
 		self.assertTrue(all(hanh_dong), hanh_dong)  # chỉ dòng nhật ký hành động — dòng đổi trạng thái thuộc order_status_history

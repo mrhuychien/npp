@@ -82,51 +82,89 @@ def _gioi_han(p_offset, p_limit) -> tuple[int, int]:
 	return max(int(p_offset or 0), 0), min(max(int(p_limit or 50), 1), 200)
 
 
-@rpc("khach_thieu_anh", ghi=False)
-def khach_thieu_anh(p_tab: str = "all", p_offset: int = 0, p_limit: int = 50):
-	"""Điểm bán đang hoạt động còn thiếu ảnh / vị trí (mig 253): lọc + đếm ảnh + phân trang trên máy chủ, mỗi dòng kèm total_count."""
+def _loc_nv(p_nv) -> tuple[str, dict]:
+	"""Lọc theo NV CHÍNH đang làm (mig 264): trống → mọi khách; `_none` → chưa có NV chính; còn lại → NV ấy."""
+	if p_nv is None:
+		return "1 = 1", {}
+	pc = ("SELECT 1 FROM `tabNPP Phan Cong Khach` ca WHERE ca.`khach` = c.`name` AND ca.`vai_tro` = 'primary' AND ca.`trang_thai` = 'active'")
+	if p_nv == "_none":
+		return f"NOT EXISTS ({pc})", {}
+	return f"EXISTS ({pc} AND ca.`nhan_vien` = %(loc_nv)s)", {"loc_nv": str(p_nv)}
+
+
+# Một dòng khách kèm số ảnh / vị trí / duyệt / yêu cầu đang chờ — mọi hàm Điểm bán cần cập nhật cùng đọc (đếm = danh sách)
+_KHACH_ANH = """SELECT c.`name` AS id, c.`customer_name` AS store_name, c.`npp_dia_chi` AS address, c.`npp_sdt` AS phone,
+		NULLIF(c.`npp_vi_do`, 0) AS gps_lat, NULLIF(c.`npp_kinh_do`, 0) AS gps_lng,
+		(SELECT COUNT(*) FROM `tabNPP Anh Diem Ban` p WHERE p.`khach` = c.`name`) AS photo_count,
+		(c.`npp_duyet_anh_luc` IS NOT NULL) AS da_duyet, c.`npp_duyet_anh_luc` AS duyet_luc, c.`npp_duyet_anh_boi` AS duyet_boi,
+		(SELECT COUNT(*) FROM `tabNPP Yeu Cau Anh Diem Ban` r WHERE r.`khach` = c.`name` AND r.`trang_thai` = 'pending') AS so_yeu_cau
+	FROM `tabCustomer` c
+	WHERE IFNULL(c.`npp_trang_thai`, 'active') = 'active'"""
+_THIEU_VT = "(kh.gps_lat IS NULL OR kh.gps_lng IS NULL)"
+_LOC_ANH = {
+	"all": f"(kh.photo_count = 0 OR {_THIEU_VT})", "no_photo": "kh.photo_count = 0", "no_gps": _THIEU_VT,
+	"cho_duyet": f"(kh.so_yeu_cau > 0 OR (NOT kh.da_duyet AND (kh.photo_count > 0 OR NOT {_THIEU_VT})))",
+}
+
+
+def _ds_diem_ban(dieu: str, p_offset, p_limit, p_nv, xep: str = "kh.store_name, kh.id") -> list[dict]:
 	nc = hien_tai()
 	ve, tham = _ve_khach_sql(nc)
-	tab = p_tab or "all"
-	dieu = {"no_photo": "kh.photo_count = 0", "no_gps": "kh.gps_lat IS NULL OR kh.gps_lng IS NULL"}.get(
-		tab, "kh.photo_count = 0 OR kh.gps_lat IS NULL OR kh.gps_lng IS NULL")
+	loc, tham_nv = _loc_nv(p_nv)
 	bo, lay = _gioi_han(p_offset, p_limit)
-	ds = frappe.db.sql(f"""
-		SELECT kh.*, COUNT(*) OVER () AS total_count FROM (
-			SELECT c.`name` AS id, c.`customer_name` AS store_name, c.`npp_dia_chi` AS address, c.`npp_sdt` AS phone,
-				NULLIF(c.`npp_vi_do`, 0) AS gps_lat, NULLIF(c.`npp_kinh_do`, 0) AS gps_lng,
-				(SELECT COUNT(*) FROM `tabNPP Anh Diem Ban` p WHERE p.`khach` = c.`name`) AS photo_count
-			FROM `tabCustomer` c
-			WHERE IFNULL(c.`npp_trang_thai`, 'active') = 'active' AND ({ve})
-		) kh
-		WHERE {dieu}
-		ORDER BY kh.store_name, kh.id
-		LIMIT {lay} OFFSET {bo}
-	""", tham, as_dict=True)
-	return [{**r, "gps_lat": float(r.gps_lat) if r.gps_lat is not None else None, "gps_lng": float(r.gps_lng) if r.gps_lng is not None else None,
-		"photo_count": int(r.photo_count), "total_count": int(r.total_count)} for r in ds]
+	ds = frappe.db.sql(f"""SELECT kh.*, COUNT(*) OVER () AS total_count FROM ({_KHACH_ANH} AND ({ve}) AND {loc}) kh
+		WHERE {dieu} ORDER BY {xep} LIMIT {lay} OFFSET {bo}""", {**tham, **tham_nv}, as_dict=True)
+	return [{"id": r.id, "store_name": r.store_name, "address": r.address, "phone": r.phone,
+		"gps_lat": float(r.gps_lat) if r.gps_lat is not None else None, "gps_lng": float(r.gps_lng) if r.gps_lng is not None else None,
+		"photo_count": int(r.photo_count), "da_duyet": bool(r.da_duyet), "so_yeu_cau": int(r.so_yeu_cau), "duyet_luc": r.duyet_luc,
+		"duyet_boi": r.duyet_boi, "total_count": int(r.total_count)} for r in ds]
+
+
+def _chi_cot(ds: list[dict], *bo: str) -> list[dict]:
+	return [{k: v for k, v in r.items() if k not in bo} for r in ds]
+
+
+@rpc("khach_thieu_anh", ghi=False)
+def khach_thieu_anh(p_tab: str = "all", p_offset: int = 0, p_limit: int = 50, p_nv: str | None = None):
+	"""Điểm bán đang hoạt động còn thiếu ảnh / vị trí (mig 253, lọc NV chính mig 264): lọc + đếm ảnh + phân trang trên máy chủ."""
+	return _chi_cot(_ds_diem_ban(_LOC_ANH[p_tab if p_tab in ("no_photo", "no_gps") else "all"], p_offset, p_limit, p_nv),
+		"da_duyet", "so_yeu_cau", "duyet_luc", "duyet_boi")
 
 
 @rpc("khach_cho_duyet_anh", ghi=False)
-def khach_cho_duyet_anh(p_offset: int = 0, p_limit: int = 50):
-	"""Điểm bán chờ duyệt ảnh + vị trí (mig 244 / 253): có yêu cầu đổi đang chờ, hoặc chưa duyệt mà đã có ảnh / vị trí."""
-	nc = hien_tai()
-	ve, tham = _ve_khach_sql(nc)
-	bo, lay = _gioi_han(p_offset, p_limit)
-	ds = frappe.db.sql(f"""
-		SELECT kh.*, COUNT(*) OVER () AS total_count FROM (
-			SELECT c.`name` AS id, c.`customer_name` AS store_name, c.`npp_dia_chi` AS address, c.`npp_sdt` AS phone,
-				NULLIF(c.`npp_vi_do`, 0) AS gps_lat, NULLIF(c.`npp_kinh_do`, 0) AS gps_lng,
-				(SELECT COUNT(*) FROM `tabNPP Anh Diem Ban` p WHERE p.`khach` = c.`name`) AS photo_count,
-				(c.`npp_duyet_anh_luc` IS NOT NULL) AS da_duyet,
-				(SELECT COUNT(*) FROM `tabNPP Yeu Cau Anh Diem Ban` r WHERE r.`khach` = c.`name` AND r.`trang_thai` = 'pending') AS so_yeu_cau
-			FROM `tabCustomer` c
-			WHERE IFNULL(c.`npp_trang_thai`, 'active') = 'active' AND ({ve})
-		) kh
-		WHERE kh.so_yeu_cau > 0 OR (NOT kh.da_duyet AND (kh.photo_count > 0 OR (kh.gps_lat IS NOT NULL AND kh.gps_lng IS NOT NULL)))
-		ORDER BY kh.store_name, kh.id
-		LIMIT {lay} OFFSET {bo}
-	""", tham, as_dict=True)
-	return [{**r, "gps_lat": float(r.gps_lat) if r.gps_lat is not None else None, "gps_lng": float(r.gps_lng) if r.gps_lng is not None else None,
-		"photo_count": int(r.photo_count), "da_duyet": bool(r.da_duyet), "so_yeu_cau": int(r.so_yeu_cau), "total_count": int(r.total_count)}
-		for r in ds]
+def khach_cho_duyet_anh(p_offset: int = 0, p_limit: int = 50, p_nv: str | None = None):
+	"""Điểm bán chờ duyệt ảnh + vị trí (mig 244 / 253 / 264): có yêu cầu đổi đang chờ, hoặc chưa duyệt mà đã có ảnh / vị trí."""
+	return _chi_cot(_ds_diem_ban(_LOC_ANH["cho_duyet"], p_offset, p_limit, p_nv), "duyet_luc", "duyet_boi")
+
+
+@rpc("khach_da_duyet_anh", ghi=False)
+def khach_da_duyet_anh(p_offset: int = 0, p_limit: int = 50, p_nv: str | None = None):
+	"""Điểm bán ĐÃ duyệt ảnh + vị trí (mig 267), mới duyệt trước; kèm số yêu cầu đổi đang chờ, lúc + tên người duyệt."""
+	from nppsale.cong.truy_van import chuan_gia_tri
+
+	ds = _ds_diem_ban("kh.da_duyet", p_offset, p_limit, p_nv, "kh.duyet_luc DESC, kh.store_name, kh.id")
+	ten = {r.name: r.ho_ten for r in frappe.get_all("NPP Nhan Vien", filters={"name": ("in", list({r["duyet_boi"] for r in ds if r["duyet_boi"]}))},
+		fields=["name", "ho_ten"])} if ds else {}
+	return [{**r, "duyet_luc": chuan_gia_tri("gio", r["duyet_luc"]), "nguoi_duyet": ten.get(r["duyet_boi"])} for r in _chi_cot(ds, "da_duyet")]
+
+
+def _dem_theo_nv(cot: str, sau: str = "") -> list[dict]:
+	"""Đếm trên cùng tập khách với danh sách, theo NV chính đang làm (hai NV chính — dữ liệu lệch — đếm cho cả hai); nv_id trống = chưa phân công."""
+	ve, tham = _ve_khach_sql(hien_tai())
+	return frappe.db.sql(f"""SELECT ca.`nhan_vien` AS nv_id, {cot} FROM ({_KHACH_ANH} AND ({ve})) kh
+		LEFT JOIN `tabNPP Phan Cong Khach` ca ON ca.`khach` = kh.id AND ca.`vai_tro` = 'primary' AND ca.`trang_thai` = 'active'
+		GROUP BY ca.`nhan_vien` {sau}""", tham, as_dict=True)
+
+
+@rpc("khach_thieu_anh_theo_nv", ghi=False)
+def khach_thieu_anh_theo_nv():
+	"""Số điểm bán cần cập nhật theo NV chính đang làm (mig 264)."""
+	ds = _dem_theo_nv(f"""SUM({_LOC_ANH['all']}) AS so_thieu, SUM({_LOC_ANH['no_photo']}) AS so_chua_anh, SUM({_LOC_ANH['no_gps']}) AS so_chua_vi_tri,
+		SUM({_LOC_ANH['cho_duyet']}) AS so_cho_duyet""", "HAVING so_thieu > 0 OR so_cho_duyet > 0")
+	return [{k: (v if k == "nv_id" else int(v or 0)) for k, v in r.items()} for r in ds]
+
+
+@rpc("khach_da_duyet_theo_nv", ghi=False)
+def khach_da_duyet_theo_nv():
+	"""Số điểm bán đã duyệt theo NV chính đang làm (mig 267)."""
+	return [{"nv_id": r.nv_id, "so_da_duyet": int(r.n)} for r in _dem_theo_nv("SUM(kh.da_duyet) AS n", "HAVING n > 0")]

@@ -279,19 +279,22 @@
      "quy_doi": {
       "Thùng": 24
      },
-     "vat": 0
+     "vat": 0,
+     "gia_von": 8000
     },
     "SP2": {
      "ten": "Dầu ăn",
      "dv_co_so": "Chai",
      "quy_doi": {},
-     "vat": 0
+     "vat": 0,
+     "gia_von": 60000
     },
     "B:SPB": {
      "ten": "Hàng B",
      "dv_co_so": "Cái",
      "quy_doi": {},
-     "vat": 0
+     "vat": 0,
+     "gia_von": 1000
     }
    },
    "ncc": {
@@ -362,6 +365,10 @@
       "thùng": 24
      },
      "gia_ban": 20000,
+     "gia_von": 15000,
+     "gia_nhap": {
+      "thùng": 300000
+     },
      "bang_gia_chung": {
       "thùng": 450000,
       "hộp": 20000
@@ -11610,16 +11617,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ]
@@ -11867,8 +11877,8 @@
         "rev": 1111200,
         "ret": 309440,
         "net": 801760,
-        "cost": 561000,
-        "gp": 240760,
+        "cost": 547000,
+        "gp": 254760,
         "nInv": 3,
         "nCust": 3,
         "avg": 267253.333333
@@ -11878,8 +11888,8 @@
          "rev": 774000,
          "ret": 290000,
          "net": 484000,
-         "cost": 345000,
-         "gp": 139000,
+         "cost": 331000,
+         "gp": 153000,
          "nInv": 2,
          "nCust": 2,
          "avg": 242000
@@ -11895,14 +11905,13 @@
          "avg": 317760
         }
        },
-       "gia_von_xuat": 935000,
        "nv_reports_sales": [
         {
          "id": "nv.an@sobc.vn",
          "orders": 2,
          "revenue": 484000,
-         "cogs": 340000,
-         "profit": 144000
+         "cogs": 331000,
+         "profit": 153000
         },
         {
          "id": "nv.binh@sobc.vn",
@@ -11912,32 +11921,6 @@
          "profit": 101760
         }
        ],
-       "gia_von_co_so": {
-        "SP1": 7000,
-        "SP2": 3000,
-        "SP3": 333.333333
-       },
-       "gia_von_tra": {
-        "PT-0001": {
-         "total": 26000,
-         "byProduct": {
-          "SP1": 21000,
-          "SP3": 5000
-         }
-        },
-        "PT-0002": {
-         "total": 12000,
-         "byProduct": {
-          "SP2": 12000
-         }
-        },
-        "PT-0003": {
-         "total": 168000,
-         "byProduct": {
-          "SP1": 168000
-         }
-        }
-       },
        "thu_tu_hd": [
         "HD-0005",
         "HD-0002",
@@ -12079,402 +12062,7 @@
          "ngay": "2026-11-20",
          "sl": 2,
          "tien": 20000,
-         "gia_von": 0,
-         "giam_don": 0,
-         "niem_yet": 20000,
-         "tien_tt": 20000,
-         "thieu_gv": false
-        }
-       ],
-       "sl_mat_hang": {
-        "SP1": {
-         "sl": 96,
-         "chu": "4 thung"
-        },
-        "SP2": {
-         "sl": 30,
-         "chu": "30 goi"
-        }
-       },
-       "hang_ban_nv": [
-        {
-         "id": "nv.an@sobc.vn",
-         "qty": 82,
-         "sl_hien": "82",
-         "don_vi": "đơn vị",
-         "listed": 770000,
-         "revenue": 774000,
-         "diff": 0,
-         "docDiscount": 0,
-         "thueLamTron": 4000,
-         "returnQty": 29,
-         "sl_tra_hien": "29",
-         "returnValue": 290000,
-         "returnListed": 290000,
-         "diffReturn": 0,
-         "netRevenue": 484000,
-         "diffNet": 0,
-         "tongChenh": 0,
-         "products": [
-          {
-           "sku": "SP1",
-           "qty": 72,
-           "listed": 720000,
-           "revenue": 720000,
-           "diff": 0,
-           "returnQty": 29,
-           "returnValue": 290000,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "thung",
-             "heSo": 24,
-             "qty": 3,
-             "returnQty": 1,
-             "giaBang": 240000,
-             "giaBan": 240000,
-             "listed": 720000,
-             "revenue": 720000,
-             "diff": 0,
-             "returnValue": 240000,
-             "diffReturn": 0
-            },
-            {
-             "unit": "lon",
-             "heSo": 1,
-             "qty": 0,
-             "returnQty": 5,
-             "giaBang": 10000,
-             "giaBan": null,
-             "listed": 0,
-             "revenue": 0,
-             "diff": 0,
-             "returnValue": 50000,
-             "diffReturn": 0
-            }
-           ]
-          },
-          {
-           "sku": "SP2",
-           "qty": 10,
-           "listed": 50000,
-           "revenue": 50000,
-           "diff": 0,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "goi",
-             "heSo": 1,
-             "qty": 10,
-             "returnQty": 0,
-             "giaBang": 5000,
-             "giaBan": 5000,
-             "listed": 50000,
-             "revenue": 50000,
-             "diff": 0,
-             "returnValue": 0,
-             "diffReturn": 0
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "id": "nv.binh@sobc.vn",
-         "qty": 44,
-         "sl_hien": "44",
-         "don_vi": "đơn vị",
-         "listed": 340000,
-         "revenue": 337200,
-         "diff": 0,
-         "docDiscount": 10000,
-         "thueLamTron": 7200,
-         "returnQty": 4,
-         "sl_tra_hien": "4",
-         "returnValue": 19440,
-         "returnListed": 20000,
-         "diffReturn": 2000,
-         "netRevenue": 317760,
-         "diffNet": 2000,
-         "tongChenh": -8000,
-         "products": [
-          {
-           "sku": "SP1",
-           "qty": 24,
-           "listed": 240000,
-           "revenue": 250000,
-           "diff": 10000,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "thung",
-             "heSo": 24,
-             "qty": 1,
-             "returnQty": 0,
-             "giaBang": 240000,
-             "giaBan": 250000,
-             "listed": 240000,
-             "revenue": 250000,
-             "diff": 10000,
-             "returnValue": 0,
-             "diffReturn": 0
-            }
-           ]
-          },
-          {
-           "sku": "SP2",
-           "qty": 20,
-           "listed": 100000,
-           "revenue": 90000,
-           "diff": -10000,
-           "returnQty": 4,
-           "returnValue": 19440,
-           "diffReturn": 2000,
-           "donVi": [
-            {
-             "unit": "goi",
-             "heSo": 1,
-             "qty": 20,
-             "returnQty": 4,
-             "giaBang": 5000,
-             "giaBan": 4500,
-             "listed": 100000,
-             "revenue": 90000,
-             "diff": -10000,
-             "returnValue": 19440,
-             "diffReturn": 2000
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": {
-       "tong": {
-        "rev": 1111200,
-        "ret": 309440,
-        "net": 801760,
-        "cost": 561000,
-        "gp": 240760,
-        "nInv": 3,
-        "nCust": 3,
-        "avg": 267253.333333
-       },
-       "theo_nv": {
-        "nv.an@sobc.vn": {
-         "rev": 774000,
-         "ret": 290000,
-         "net": 484000,
-         "cost": 345000,
-         "gp": 139000,
-         "nInv": 2,
-         "nCust": 2,
-         "avg": 242000
-        },
-        "nv.binh@sobc.vn": {
-         "rev": 337200,
-         "ret": 19440,
-         "net": 317760,
-         "cost": 216000,
-         "gp": 101760,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 317760
-        }
-       },
-       "gia_von_xuat": 767000,
-       "nv_reports_sales": [
-        {
-         "id": "nv.an@sobc.vn",
-         "orders": 2,
-         "revenue": 484000,
-         "cogs": 340000,
-         "profit": 144000
-        },
-        {
-         "id": "nv.binh@sobc.vn",
-         "orders": 1,
-         "revenue": 317760,
-         "cogs": 216000,
-         "profit": 101760
-        }
-       ],
-       "gia_von_co_so": {
-        "SP1": 7000,
-        "SP2": 3000,
-        "SP3": 333.333333
-       },
-       "gia_von_tra": {
-        "PT-0001": {
-         "total": 26000,
-         "byProduct": {
-          "SP1": 21000,
-          "SP3": 5000
-         }
-        },
-        "PT-0002": {
-         "total": 12000,
-         "byProduct": {
-          "SP2": 12000
-         }
-        },
-        "PT-0003": {
-         "total": 168000,
-         "byProduct": {
-          "SP1": 168000
-         }
-        }
-       },
-       "thu_tu_hd": [
-        "HD-0005",
-        "HD-0002",
-        "HD-0001"
-       ],
-       "nv_phieu_tra": {
-        "PT-0001": "nv.an@sobc.vn",
-        "PT-0002": "nv.binh@sobc.vn",
-        "PT-0003": "nv.an@sobc.vn",
-        "PT-0007": "nv.an@sobc.vn"
-       },
-       "dong": [
-        {
-         "loai": 1,
-         "ct": "HD-0001",
-         "sp": "SP1",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000001",
-         "ngay": "2026-11-03",
-         "sl": 48,
-         "tien": 483623,
-         "gia_von": 336000,
-         "giam_don": 0,
-         "niem_yet": 480000,
-         "tien_tt": 480000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-0001",
-         "sp": "SP2",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000001",
-         "ngay": "2026-11-03",
-         "sl": 10,
-         "tien": 50377,
-         "gia_von": 30000,
-         "giam_don": 0,
-         "niem_yet": 50000,
-         "tien_tt": 50000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-0002",
-         "sp": "SP1",
-         "nv": "nv.binh@sobc.vn",
-         "kh": "0911000002",
-         "ngay": "2026-11-10",
-         "sl": 24,
-         "tien": 247941,
-         "gia_von": 168000,
-         "giam_don": 7353,
-         "niem_yet": 240000,
-         "tien_tt": 250000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-0002",
-         "sp": "SP2",
-         "nv": "nv.binh@sobc.vn",
-         "kh": "0911000002",
-         "ngay": "2026-11-10",
-         "sl": 20,
-         "tien": 89259,
-         "gia_von": 60000,
-         "giam_don": 2647,
-         "niem_yet": 100000,
-         "tien_tt": 90000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-0005",
-         "sp": "SP1",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000003",
-         "ngay": "2026-11-20",
-         "sl": 24,
-         "tien": 240000,
-         "gia_von": 168000,
-         "giam_don": 0,
-         "niem_yet": 240000,
-         "tien_tt": 240000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "PT-0001",
-         "sp": "SP1",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000001",
-         "ngay": "2026-11-03",
-         "sl": 3,
-         "tien": 30000,
-         "gia_von": 21000,
-         "giam_don": 0,
-         "niem_yet": 30000,
-         "tien_tt": 30000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "PT-0002",
-         "sp": "SP2",
-         "nv": "nv.binh@sobc.vn",
-         "kh": "0911000002",
-         "ngay": "2026-11-12",
-         "sl": 4,
-         "tien": 19440,
-         "gia_von": 12000,
-         "giam_don": 0,
-         "niem_yet": 20000,
-         "tien_tt": 18000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "PT-0003",
-         "sp": "SP1",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000003",
-         "ngay": "2026-11-14",
-         "sl": 24,
-         "tien": 240000,
-         "gia_von": 168000,
-         "giam_don": 0,
-         "niem_yet": 240000,
-         "tien_tt": 240000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "PT-0007",
-         "sp": "SP1",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000003",
-         "ngay": "2026-11-20",
-         "sl": 2,
-         "tien": 20000,
-         "gia_von": 0,
+         "gia_von": 14000,
          "giam_don": 0,
          "niem_yet": 20000,
          "tien_tt": 20000,
@@ -12673,32 +12261,13 @@
       1111200,
       309440,
       801760,
-      561000,
-      240760,
+      547000,
+      254760,
       3,
       3
      ],
-     "khop": true
-    },
-    {
-     "muc": "giaVonXuat",
-     "dac_ta": 935000,
-     "chay": 935000,
-     "khop": true
-    },
-    {
-     "muc": "giaVonCoSo SP1 / SP2 / SP3",
-     "dac_ta": [
-      7000,
-      3000,
-      333.333333
-     ],
-     "chay": [
-      7000,
-      3000,
-      333.333333
-     ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "NV An rev / ret / net / cost / gp / nInv / nCust",
@@ -12715,12 +12284,13 @@
       774000,
       290000,
       484000,
-      345000,
-      139000,
+      331000,
+      153000,
       2,
       2
      ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "NV Bình rev / ret / net / cost / gp",
@@ -12775,12 +12345,6 @@
       2647
      ],
      "khop": true
-    },
-    {
-     "muc": "màn tài chính: giaVonXuat − Σ gv_tra",
-     "dac_ta": 729000,
-     "chay": 729000,
-     "khop": true
     }
    ]
   },
@@ -12809,16 +12373,19 @@
         {
          "sl": 192,
          "tien": 1344000,
+         "sl_gia": 192,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -13193,8 +12760,8 @@
         "rev": 774000,
         "ret": 290000,
         "net": 484000,
-        "cost": 345000,
-        "gp": 139000,
+        "cost": 301000,
+        "gp": 183000,
         "nInv": 2,
         "nCust": 2,
         "avg": 242000
@@ -13204,43 +12771,22 @@
          "rev": 774000,
          "ret": 290000,
          "net": 484000,
-         "cost": 345000,
-         "gp": 139000,
+         "cost": 301000,
+         "gp": 183000,
          "nInv": 2,
          "nCust": 2,
          "avg": 242000
         }
        },
-       "gia_von_xuat": 1439000,
        "nv_reports_sales": [
         {
          "id": "nv.an@sobc.vn",
          "orders": 2,
          "revenue": 484000,
-         "cogs": 340000,
-         "profit": 144000
+         "cogs": 301000,
+         "profit": 183000
         }
        ],
-       "gia_von_co_so": {
-        "SP1": 7000,
-        "SP2": 3000,
-        "SP3": 333.333333
-       },
-       "gia_von_tra": {
-        "PT-0001": {
-         "total": 26000,
-         "byProduct": {
-          "SP1": 21000,
-          "SP3": 5000
-         }
-        },
-        "PT-0003": {
-         "total": 168000,
-         "byProduct": {
-          "SP1": 168000
-         }
-        }
-       },
        "thu_tu_hd": [
         "HD-0005",
         "HD-0001"
@@ -13275,11 +12821,11 @@
          "ngay": "2026-11-03",
          "sl": 10,
          "tien": 50377,
-         "gia_von": 30000,
+         "gia_von": 0,
          "giam_don": 0,
          "niem_yet": 50000,
          "tien_tt": 50000,
-         "thieu_gv": false
+         "thieu_gv": true
         },
         {
          "loai": 1,
@@ -13335,7 +12881,7 @@
          "ngay": "2026-11-20",
          "sl": 2,
          "tien": 20000,
-         "gia_von": 0,
+         "gia_von": 14000,
          "giam_don": 0,
          "niem_yet": 20000,
          "tien_tt": 20000,
@@ -13349,20 +12895,20 @@
         },
         "SP2": {
          "sl": 10,
-         "chu": "10 goi"
+         "chu": "10 "
         }
        },
        "hang_ban_nv": [
         {
          "id": "nv.an@sobc.vn",
-         "qty": 82,
-         "sl_hien": "82",
+         "qty": 72,
+         "sl_hien": "72",
          "don_vi": "đơn vị",
-         "listed": 770000,
+         "listed": 720000,
          "revenue": 774000,
          "diff": 0,
          "docDiscount": 0,
-         "thueLamTron": 4000,
+         "thueLamTron": 54000,
          "returnQty": 29,
          "sl_tra_hien": "29",
          "returnValue": 290000,
@@ -13409,31 +12955,6 @@
              "diffReturn": 0
             }
            ]
-          },
-          {
-           "sku": "SP2",
-           "qty": 10,
-           "listed": 50000,
-           "revenue": 50000,
-           "diff": 0,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "goi",
-             "heSo": 1,
-             "qty": 10,
-             "returnQty": 0,
-             "giaBang": 5000,
-             "giaBan": 5000,
-             "listed": 50000,
-             "revenue": 50000,
-             "diff": 0,
-             "returnValue": 0,
-             "diffReturn": 0
-            }
-           ]
           }
          ]
         }
@@ -13465,7 +12986,6 @@
          "avg": 242000
         }
        },
-       "gia_von_xuat": 0,
        "nv_reports_sales": [
         {
          "id": "nv.an@sobc.vn",
@@ -13475,26 +12995,6 @@
          "profit": 484000
         }
        ],
-       "gia_von_co_so": {
-        "SP1": 0,
-        "SP2": 0,
-        "SP3": 0
-       },
-       "gia_von_tra": {
-        "PT-0001": {
-         "total": 0,
-         "byProduct": {
-          "SP1": 0,
-          "SP3": 0
-         }
-        },
-        "PT-0003": {
-         "total": 0,
-         "byProduct": {
-          "SP1": 0
-         }
-        }
-       },
        "thu_tu_hd": [
         "HD-0005",
         "HD-0001"
@@ -13603,20 +13103,20 @@
         },
         "SP2": {
          "sl": 10,
-         "chu": "10 goi"
+         "chu": "10 "
         }
        },
        "hang_ban_nv": [
         {
          "id": "nv.an@sobc.vn",
-         "qty": 82,
-         "sl_hien": "82",
+         "qty": 72,
+         "sl_hien": "72",
          "don_vi": "đơn vị",
-         "listed": 770000,
+         "listed": 720000,
          "revenue": 774000,
          "diff": 0,
          "docDiscount": 0,
-         "thueLamTron": 4000,
+         "thueLamTron": 54000,
          "returnQty": 29,
          "sl_tra_hien": "29",
          "returnValue": 290000,
@@ -13660,31 +13160,6 @@
              "revenue": 0,
              "diff": 0,
              "returnValue": 50000,
-             "diffReturn": 0
-            }
-           ]
-          },
-          {
-           "sku": "SP2",
-           "qty": 10,
-           "listed": 50000,
-           "revenue": 50000,
-           "diff": 0,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "goi",
-             "heSo": 1,
-             "qty": 10,
-             "returnQty": 0,
-             "giaBang": 5000,
-             "giaBan": 5000,
-             "listed": 50000,
-             "revenue": 50000,
-             "diff": 0,
-             "returnValue": 0,
              "diffReturn": 0
             }
            ]
@@ -13830,18 +13305,17 @@
      "khop": true
     },
     {
-     "muc": "TS net / cost / giaVonXuat",
+     "muc": "TS net / cost",
      "dac_ta": [
       484000,
-      345000,
-      1439000
+      345000
      ],
      "chay": [
       484000,
-      345000,
-      1439000
+      301000
      ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     }
    ]
   },
@@ -13869,16 +13343,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -14390,16 +13867,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -14595,16 +14075,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -15116,16 +14599,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -15637,16 +15123,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -16296,6 +15785,125 @@
         {
          "sl": 48,
          "tien": 336000,
+         "sl_gia": 48,
+         "product_id": "SP1"
+        },
+        {
+         "sl": 10,
+         "tien": 30000,
+         "sl_gia": 10,
+         "product_id": "SP2"
+        },
+        {
+         "sl": 5,
+         "tien": 5000,
+         "sl_gia": 5,
+         "product_id": "SP3"
+        }
+       ],
+       "hd": [
+        {
+         "id": "HD-0001",
+         "vat": 4000,
+         "total": 534000,
+         "status": "posted",
+         "order_id": "DH-0001",
+         "subtotal": 530000,
+         "posted_by": "chu@sobc.vn",
+         "customer_id": "0911000001",
+         "invoice_code": "HD-0001",
+         "invoice_date": "2026-11-03",
+         "payment_terms": "COD",
+         "sales_user_id": "nv.an@sobc.vn"
+        }
+       ],
+       "tra": [
+        {
+         "id": "PT-0001",
+         "ma": "PT-0001",
+         "reason": "damaged",
+         "status": "completed",
+         "created_at": "2026-11-16T20:50:47+07:00",
+         "invoice_id": "HD-0001",
+         "customer_id": "0911000001",
+         "revenue_date": "2026-11-03",
+         "sales_user_id": "nv.an@sobc.vn",
+         "credit_note_amount": 30000,
+         "credit_with_invoice": true
+        }
+       ],
+       "gv_tra": [
+        {
+         "tien": 21000,
+         "return_id": "PT-0001",
+         "product_id": "SP1"
+        },
+        {
+         "tien": 5000,
+         "return_id": "PT-0001",
+         "product_id": "SP3"
+        }
+       ],
+       "dong_hd": [
+        {
+         "id": "HD-0001/SP1/thung",
+         "quantity": 2,
+         "unit_name": "thung",
+         "invoice_id": "HD-0001",
+         "line_total": 480000,
+         "product_id": "SP1",
+         "unit_price": 240000,
+         "is_exchange": false,
+         "line_discount": 0,
+         "order_line_id": "DH-0001/SP1/thung",
+         "conversion_factor": 24
+        },
+        {
+         "id": "HD-0001/SP2/goi",
+         "quantity": 10,
+         "unit_name": "goi",
+         "invoice_id": "HD-0001",
+         "line_total": 50000,
+         "product_id": "SP2",
+         "unit_price": 5000,
+         "is_exchange": false,
+         "line_discount": 0,
+         "order_line_id": "DH-0001/SP2/goi",
+         "conversion_factor": 1
+        },
+        {
+         "id": "HD-0001/SP3/goi/doi",
+         "quantity": 5,
+         "unit_name": "goi",
+         "invoice_id": "HD-0001",
+         "line_total": 0,
+         "product_id": "SP3",
+         "unit_price": 0,
+         "is_exchange": true,
+         "line_discount": 0,
+         "order_line_id": null,
+         "conversion_factor": 1
+        }
+       ],
+       "dong_tra": [
+        {
+         "quantity": 3,
+         "return_id": "PT-0001",
+         "unit_name": "lon",
+         "line_total": 30000,
+         "product_id": "SP1",
+         "unit_price": 10000
+        }
+       ]
+      }
+     },
+     "mong_frappe": {
+      "ok": true,
+      "kq": {
+       "gv": [
+        {
+         "sl": 48,
+         "tien": 336000,
          "product_id": "SP1"
         },
         {
@@ -16415,6 +16023,76 @@
      },
      "gio": "2026-11-17T08:00:00+07:00",
      "mong": {
+      "ok": true,
+      "kq": {
+       "gv": [
+        {
+         "sl": 24,
+         "tien": 168000,
+         "sl_gia": 24,
+         "product_id": "SP1"
+        }
+       ],
+       "hd": [
+        {
+         "id": "HD-0005",
+         "vat": 0,
+         "total": 240000,
+         "status": "posted",
+         "order_id": "DH-0005",
+         "subtotal": 240000,
+         "posted_by": "chu@sobc.vn",
+         "customer_id": "0911000003",
+         "invoice_code": "HD-0005",
+         "invoice_date": "2026-11-20",
+         "payment_terms": "COD",
+         "sales_user_id": "nv.an@sobc.vn"
+        }
+       ],
+       "tra": [
+        {
+         "id": "PT-0007",
+         "ma": "PT-0007",
+         "reason": "near_expiry",
+         "status": "submitted",
+         "created_at": "2026-11-16T20:59:34+07:00",
+         "invoice_id": "HD-0005",
+         "customer_id": "0911000003",
+         "revenue_date": "2026-11-20",
+         "sales_user_id": "nv.an@sobc.vn",
+         "credit_note_amount": 20000,
+         "credit_with_invoice": true
+        }
+       ],
+       "gv_tra": [],
+       "dong_hd": [
+        {
+         "id": "HD-0005/SP1/thung",
+         "quantity": 1,
+         "unit_name": "thung",
+         "invoice_id": "HD-0005",
+         "line_total": 240000,
+         "product_id": "SP1",
+         "unit_price": 240000,
+         "is_exchange": false,
+         "line_discount": 0,
+         "order_line_id": "DH-0005/SP1/thung",
+         "conversion_factor": 24
+        }
+       ],
+       "dong_tra": [
+        {
+         "quantity": 2,
+         "return_id": "PT-0007",
+         "unit_name": "lon",
+         "line_total": 20000,
+         "product_id": "SP1",
+         "unit_price": 10000
+        }
+       ]
+      }
+     },
+     "mong_frappe": {
       "ok": true,
       "kq": {
        "gv": [
@@ -16800,6 +16478,53 @@
      },
      "gio": "2026-11-17T08:00:00+07:00",
      "mong": {
+      "ok": true,
+      "kq": {
+       "gv": [
+        {
+         "sl": 5,
+         "tien": 0,
+         "sl_gia": 0,
+         "product_id": "SP2"
+        }
+       ],
+       "hd": [],
+       "tra": [
+        {
+         "id": "PT-0006",
+         "ma": "PT-0006",
+         "reason": "expired",
+         "status": "completed",
+         "created_at": "2026-11-16T20:53:19+07:00",
+         "invoice_id": null,
+         "customer_id": "0911000002",
+         "revenue_date": "2026-12-02",
+         "sales_user_id": "nv.binh@sobc.vn",
+         "credit_note_amount": 10800,
+         "credit_with_invoice": false
+        }
+       ],
+       "gv_tra": [
+        {
+         "tien": 6000,
+         "return_id": "PT-0006",
+         "product_id": "SP2"
+        }
+       ],
+       "dong_hd": [],
+       "dong_tra": [
+        {
+         "quantity": 2,
+         "return_id": "PT-0006",
+         "unit_name": "goi",
+         "line_total": 10800,
+         "product_id": "SP2",
+         "unit_price": 5000
+        }
+       ]
+      }
+     },
+     "mong_frappe": {
       "ok": true,
       "kq": {
        "gv": [
@@ -17213,16 +16938,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 28,
          "tien": 84000,
+         "sl_gia": 28,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -17734,16 +17462,19 @@
         {
          "sl": 216,
          "tien": 1512000,
+         "sl_gia": 216,
          "product_id": "SP1"
         },
         {
          "sl": 48,
          "tien": 144000,
+         "sl_gia": 48,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -18162,8 +17893,8 @@
         "rev": 1101480,
         "ret": 309440,
         "net": 792040,
-        "cost": 555000,
-        "gp": 237040,
+        "cost": 541000,
+        "gp": 251040,
         "nInv": 3,
         "nCust": 3,
         "avg": 264013.333333
@@ -18173,8 +17904,8 @@
          "rev": 774000,
          "ret": 290000,
          "net": 484000,
-         "cost": 345000,
-         "gp": 139000,
+         "cost": 331000,
+         "gp": 153000,
          "nInv": 2,
          "nCust": 2,
          "avg": 242000
@@ -18190,14 +17921,13 @@
          "avg": 308040
         }
        },
-       "gia_von_xuat": 929000,
        "nv_reports_sales": [
         {
          "id": "nv.an@sobc.vn",
          "orders": 2,
          "revenue": 484000,
-         "cogs": 340000,
-         "profit": 144000
+         "cogs": 331000,
+         "profit": 153000
         },
         {
          "id": "nv.binh@sobc.vn",
@@ -18207,32 +17937,6 @@
          "profit": 98040
         }
        ],
-       "gia_von_co_so": {
-        "SP1": 7000,
-        "SP2": 3000,
-        "SP3": 333.333333
-       },
-       "gia_von_tra": {
-        "PT-0001": {
-         "total": 26000,
-         "byProduct": {
-          "SP1": 21000,
-          "SP3": 5000
-         }
-        },
-        "PT-0002": {
-         "total": 12000,
-         "byProduct": {
-          "SP2": 12000
-         }
-        },
-        "PT-0003": {
-         "total": 168000,
-         "byProduct": {
-          "SP1": 168000
-         }
-        }
-       },
        "thu_tu_hd": [
         "HD-0005",
         "HD-0002-1",
@@ -18374,402 +18078,7 @@
          "ngay": "2026-11-20",
          "sl": 2,
          "tien": 20000,
-         "gia_von": 0,
-         "giam_don": 0,
-         "niem_yet": 20000,
-         "tien_tt": 20000,
-         "thieu_gv": false
-        }
-       ],
-       "sl_mat_hang": {
-        "SP1": {
-         "sl": 96,
-         "chu": "4 thung"
-        },
-        "SP2": {
-         "sl": 28,
-         "chu": "28 goi"
-        }
-       },
-       "hang_ban_nv": [
-        {
-         "id": "nv.an@sobc.vn",
-         "qty": 82,
-         "sl_hien": "82",
-         "don_vi": "đơn vị",
-         "listed": 770000,
-         "revenue": 774000,
-         "diff": 0,
-         "docDiscount": 0,
-         "thueLamTron": 4000,
-         "returnQty": 29,
-         "sl_tra_hien": "29",
-         "returnValue": 290000,
-         "returnListed": 290000,
-         "diffReturn": 0,
-         "netRevenue": 484000,
-         "diffNet": 0,
-         "tongChenh": 0,
-         "products": [
-          {
-           "sku": "SP1",
-           "qty": 72,
-           "listed": 720000,
-           "revenue": 720000,
-           "diff": 0,
-           "returnQty": 29,
-           "returnValue": 290000,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "thung",
-             "heSo": 24,
-             "qty": 3,
-             "returnQty": 1,
-             "giaBang": 240000,
-             "giaBan": 240000,
-             "listed": 720000,
-             "revenue": 720000,
-             "diff": 0,
-             "returnValue": 240000,
-             "diffReturn": 0
-            },
-            {
-             "unit": "lon",
-             "heSo": 1,
-             "qty": 0,
-             "returnQty": 5,
-             "giaBang": 10000,
-             "giaBan": null,
-             "listed": 0,
-             "revenue": 0,
-             "diff": 0,
-             "returnValue": 50000,
-             "diffReturn": 0
-            }
-           ]
-          },
-          {
-           "sku": "SP2",
-           "qty": 10,
-           "listed": 50000,
-           "revenue": 50000,
-           "diff": 0,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "goi",
-             "heSo": 1,
-             "qty": 10,
-             "returnQty": 0,
-             "giaBang": 5000,
-             "giaBan": 5000,
-             "listed": 50000,
-             "revenue": 50000,
-             "diff": 0,
-             "returnValue": 0,
-             "diffReturn": 0
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "id": "nv.binh@sobc.vn",
-         "qty": 42,
-         "sl_hien": "42",
-         "don_vi": "đơn vị",
-         "listed": 330000,
-         "revenue": 327480,
-         "diff": 1000,
-         "docDiscount": 10000,
-         "thueLamTron": 6480,
-         "returnQty": 4,
-         "sl_tra_hien": "4",
-         "returnValue": 19440,
-         "returnListed": 20000,
-         "diffReturn": 2000,
-         "netRevenue": 308040,
-         "diffNet": 3000,
-         "tongChenh": -7000,
-         "products": [
-          {
-           "sku": "SP1",
-           "qty": 24,
-           "listed": 240000,
-           "revenue": 250000,
-           "diff": 10000,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "thung",
-             "heSo": 24,
-             "qty": 1,
-             "returnQty": 0,
-             "giaBang": 240000,
-             "giaBan": 250000,
-             "listed": 240000,
-             "revenue": 250000,
-             "diff": 10000,
-             "returnValue": 0,
-             "diffReturn": 0
-            }
-           ]
-          },
-          {
-           "sku": "SP2",
-           "qty": 18,
-           "listed": 90000,
-           "revenue": 81000,
-           "diff": -9000,
-           "returnQty": 4,
-           "returnValue": 19440,
-           "diffReturn": 2000,
-           "donVi": [
-            {
-             "unit": "goi",
-             "heSo": 1,
-             "qty": 18,
-             "returnQty": 4,
-             "giaBang": 5000,
-             "giaBan": 4500,
-             "listed": 90000,
-             "revenue": 81000,
-             "diff": -9000,
-             "returnValue": 19440,
-             "diffReturn": 2000
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": {
-       "tong": {
-        "rev": 1101480,
-        "ret": 309440,
-        "net": 792040,
-        "cost": 555000,
-        "gp": 237040,
-        "nInv": 3,
-        "nCust": 3,
-        "avg": 264013.333333
-       },
-       "theo_nv": {
-        "nv.an@sobc.vn": {
-         "rev": 774000,
-         "ret": 290000,
-         "net": 484000,
-         "cost": 345000,
-         "gp": 139000,
-         "nInv": 2,
-         "nCust": 2,
-         "avg": 242000
-        },
-        "nv.binh@sobc.vn": {
-         "rev": 327480,
-         "ret": 19440,
-         "net": 308040,
-         "cost": 210000,
-         "gp": 98040,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 308040
-        }
-       },
-       "gia_von_xuat": 761000,
-       "nv_reports_sales": [
-        {
-         "id": "nv.an@sobc.vn",
-         "orders": 2,
-         "revenue": 484000,
-         "cogs": 340000,
-         "profit": 144000
-        },
-        {
-         "id": "nv.binh@sobc.vn",
-         "orders": 1,
-         "revenue": 308040,
-         "cogs": 210000,
-         "profit": 98040
-        }
-       ],
-       "gia_von_co_so": {
-        "SP1": 7000,
-        "SP2": 3000,
-        "SP3": 333.333333
-       },
-       "gia_von_tra": {
-        "PT-0001": {
-         "total": 26000,
-         "byProduct": {
-          "SP1": 21000,
-          "SP3": 5000
-         }
-        },
-        "PT-0002": {
-         "total": 12000,
-         "byProduct": {
-          "SP2": 12000
-         }
-        },
-        "PT-0003": {
-         "total": 168000,
-         "byProduct": {
-          "SP1": 168000
-         }
-        }
-       },
-       "thu_tu_hd": [
-        "HD-0005",
-        "HD-0002-1",
-        "HD-0001"
-       ],
-       "nv_phieu_tra": {
-        "PT-0001": "nv.an@sobc.vn",
-        "PT-0002": "nv.binh@sobc.vn",
-        "PT-0003": "nv.an@sobc.vn",
-        "PT-0007": "nv.an@sobc.vn"
-       },
-       "dong": [
-        {
-         "loai": 1,
-         "ct": "HD-0001",
-         "sp": "SP1",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000001",
-         "ngay": "2026-11-03",
-         "sl": 48,
-         "tien": 483623,
-         "gia_von": 336000,
-         "giam_don": 0,
-         "niem_yet": 480000,
-         "tien_tt": 480000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-0001",
-         "sp": "SP2",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000001",
-         "ngay": "2026-11-03",
-         "sl": 10,
-         "tien": 50377,
-         "gia_von": 30000,
-         "giam_don": 0,
-         "niem_yet": 50000,
-         "tien_tt": 50000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-0002-1",
-         "sp": "SP1",
-         "nv": "nv.binh@sobc.vn",
-         "kh": "0911000002",
-         "ngay": "2026-11-10",
-         "sl": 24,
-         "tien": 247341,
-         "gia_von": 168000,
-         "giam_don": 7553,
-         "niem_yet": 240000,
-         "tien_tt": 250000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-0002-1",
-         "sp": "SP2",
-         "nv": "nv.binh@sobc.vn",
-         "kh": "0911000002",
-         "ngay": "2026-11-10",
-         "sl": 18,
-         "tien": 80139,
-         "gia_von": 54000,
-         "giam_don": 2447,
-         "niem_yet": 90000,
-         "tien_tt": 81000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-0005",
-         "sp": "SP1",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000003",
-         "ngay": "2026-11-20",
-         "sl": 24,
-         "tien": 240000,
-         "gia_von": 168000,
-         "giam_don": 0,
-         "niem_yet": 240000,
-         "tien_tt": 240000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "PT-0001",
-         "sp": "SP1",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000001",
-         "ngay": "2026-11-03",
-         "sl": 3,
-         "tien": 30000,
-         "gia_von": 21000,
-         "giam_don": 0,
-         "niem_yet": 30000,
-         "tien_tt": 30000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "PT-0002",
-         "sp": "SP2",
-         "nv": "nv.binh@sobc.vn",
-         "kh": "0911000002",
-         "ngay": "2026-11-12",
-         "sl": 4,
-         "tien": 19440,
-         "gia_von": 12000,
-         "giam_don": 0,
-         "niem_yet": 20000,
-         "tien_tt": 18000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "PT-0003",
-         "sp": "SP1",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000003",
-         "ngay": "2026-11-14",
-         "sl": 24,
-         "tien": 240000,
-         "gia_von": 168000,
-         "giam_don": 0,
-         "niem_yet": 240000,
-         "tien_tt": 240000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "PT-0007",
-         "sp": "SP1",
-         "nv": "nv.an@sobc.vn",
-         "kh": "0911000003",
-         "ngay": "2026-11-20",
-         "sl": 2,
-         "tien": 20000,
-         "gia_von": 0,
+         "gia_von": 14000,
          "giam_don": 0,
          "niem_yet": 20000,
          "tien_tt": 20000,
@@ -19241,22 +18550,21 @@
      "khop": true
     },
     {
-     "muc": "TS rev / net / cost / gp / giaVonXuat",
+     "muc": "TS rev / net / cost / gp",
      "dac_ta": [
       1101480,
       792040,
       555000,
-      237040,
-      929000
+      237040
      ],
      "chay": [
       1101480,
       792040,
-      555000,
-      237040,
-      929000
+      541000,
+      251040
      ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "TS NV Bình rev / net / cost / gp",
@@ -19387,16 +18695,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -20165,6 +19476,86 @@
         {
          "sl": 9,
          "tien": 9000,
+         "sl_gia": 9,
+         "product_id": "SP3"
+        }
+       ],
+       "hd": [
+        {
+         "id": "HD-0006",
+         "vat": 0,
+         "total": 10000,
+         "status": "posted",
+         "order_id": "DH-0006",
+         "subtotal": 10000,
+         "posted_by": "chu@sobc.vn",
+         "customer_id": "0911000001",
+         "invoice_code": "HD-0006",
+         "invoice_date": "2026-11-25",
+         "payment_terms": "COD",
+         "sales_user_id": "nv.an@sobc.vn"
+        }
+       ],
+       "tra": [
+        {
+         "id": "PT-0008",
+         "ma": "PT-0008",
+         "reason": "damaged",
+         "status": "completed",
+         "created_at": "2026-11-16T21:02:09+07:00",
+         "invoice_id": "HD-0006",
+         "customer_id": "0911000001",
+         "revenue_date": "2026-11-25",
+         "sales_user_id": "nv.an@sobc.vn",
+         "credit_note_amount": 0,
+         "credit_with_invoice": true
+        }
+       ],
+       "gv_tra": [
+        {
+         "tien": 4000,
+         "return_id": "PT-0008",
+         "product_id": "SP3"
+        }
+       ],
+       "dong_hd": [
+        {
+         "id": "HD-0006/SP3/goi",
+         "quantity": 5,
+         "unit_name": "goi",
+         "invoice_id": "HD-0006",
+         "line_total": 10000,
+         "product_id": "SP3",
+         "unit_price": 2000,
+         "is_exchange": false,
+         "line_discount": 0,
+         "order_line_id": "DH-0006/SP3/goi",
+         "conversion_factor": 1
+        },
+        {
+         "id": "HD-0006/SP3/goi/doi",
+         "quantity": 4,
+         "unit_name": "goi",
+         "invoice_id": "HD-0006",
+         "line_total": 0,
+         "product_id": "SP3",
+         "unit_price": 0,
+         "is_exchange": true,
+         "line_discount": 0,
+         "order_line_id": null,
+         "conversion_factor": 1
+        }
+       ],
+       "dong_tra": []
+      }
+     },
+     "mong_frappe": {
+      "ok": true,
+      "kq": {
+       "gv": [
+        {
+         "sl": 9,
+         "tien": 9000,
          "product_id": "SP3"
         }
        ],
@@ -20540,16 +19931,19 @@
         {
          "sl": 96,
          "tien": 672000,
+         "sl_gia": 96,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -21401,16 +20795,19 @@
         {
          "sl": 192,
          "tien": 1344000,
+         "sl_gia": 192,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -21790,16 +21187,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -22540,9 +21940,7 @@
    "bo": "S1",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)",
-    "P6-5 + cổng payable_payments (P4 — đã có) + expenses (P7 — Q14)",
-    "P6-5 + payables / payable_payments (P4 — đã có) + expenses (P7 — Q14)",
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)",
     "đã có (P3d)",
     "đã có (P4 M9 — rpc/kho.py)",
     "đã có (rpc/kho.py)"
@@ -22560,34 +21958,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 723000,
+        "cogs": 547000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 801760,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 3,
-        "returns_cogs": 212000,
-        "exp_financial": 0,
-        "exp_operating": 0,
-        "returns_value": 309440,
-        "revenue_gross": 1111200,
-        "total_expenses": 0
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 555000,
-        "exp_hr": 0,
-        "exp_tax": 0,
-        "revenue": 801760,
-        "exp_cogs": 0,
-        "exp_other": 0,
-        "order_count": 3,
-        "returns_cogs": 212000,
+        "returns_cogs": 215000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 309440,
@@ -22609,34 +21987,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 723000,
+        "cogs": 547000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 801760,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 3,
-        "returns_cogs": 212000,
-        "exp_financial": 0,
-        "exp_operating": 0,
-        "returns_value": 309440,
-        "revenue_gross": 1111200,
-        "total_expenses": 0
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 555000,
-        "exp_hr": 0,
-        "exp_tax": 0,
-        "revenue": 801760,
-        "exp_cogs": 0,
-        "exp_other": 0,
-        "order_count": 3,
-        "returns_cogs": 212000,
+        "returns_cogs": 215000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 309440,
@@ -22658,14 +22016,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 1245000,
+        "cogs": 301000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 484000,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 2,
-        "returns_cogs": 194000,
+        "returns_cogs": 203000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 290000,
@@ -22707,14 +22065,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 917000,
+        "cogs": 48000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 317760,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 1,
-        "returns_cogs": 18000,
+        "returns_cogs": 12000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 19440,
@@ -22756,26 +22114,6 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 0,
-        "exp_hr": 0,
-        "exp_tax": 0,
-        "revenue": 240000,
-        "exp_cogs": 0,
-        "exp_other": 0,
-        "order_count": 1,
-        "returns_cogs": 0,
-        "exp_financial": 0,
-        "exp_operating": 0,
-        "returns_value": 0,
-        "revenue_gross": 240000,
-        "total_expenses": 0
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
         "cogs": 168000,
         "exp_hr": 0,
         "exp_tax": 0,
@@ -22805,14 +22143,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 0,
+        "cogs": -6000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": -10800,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 0,
-        "returns_cogs": 0,
+        "returns_cogs": 6000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 10800,
@@ -23843,12 +23181,13 @@
      "chay": [
       801760,
       3,
-      723000,
+      547000,
       1111200,
       309440,
-      212000
+      215000
      ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "pnl T11 Chủ exp_* = 0",
@@ -23875,12 +23214,13 @@
      "chay": [
       484000,
       2,
-      1245000,
+      301000,
       774000,
       290000,
-      194000
+      203000
      ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "pnl T11 NV Bình",
@@ -23895,12 +23235,13 @@
      "chay": [
       317760,
       1,
-      917000,
+      48000,
       337200,
       19440,
-      18000
+      12000
      ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "pnl T10 Chủ",
@@ -23915,12 +23256,13 @@
      "chay": [
       240000,
       1,
-      0,
+      168000,
       240000,
       0,
       0
      ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "pnl T12 Chủ",
@@ -23935,18 +23277,20 @@
      "chay": [
       -10800,
       0,
-      0,
+      -6000,
       0,
       10800,
-      0
+      6000
      ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "xuất = cogs + returns_cogs (Chủ T11) = giaVonXuat VB-A05",
      "dac_ta": 935000,
-     "chay": 935000,
-     "khop": true
+     "chay": 762000,
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "cash_flow T11 Chủ / NV An / Thủ kho / NV Bình",
@@ -27125,16 +26469,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 18,
          "tien": 8000,
+         "sl_gia": 8,
          "product_id": "SP3"
         }
        ],
@@ -27431,7 +26778,7 @@
    "bo": "N",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)"
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)"
    ],
    "goi": [
     {
@@ -27446,34 +26793,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 3264000,
+        "cogs": 2400000,
         "exp_hr": 5000000,
         "exp_tax": 80000,
         "revenue": 4838500,
         "exp_cogs": 150000,
         "exp_other": 50000,
         "order_count": 3,
-        "returns_cogs": 312000,
-        "exp_financial": 0,
-        "exp_operating": 3000000,
-        "returns_value": 2102000,
-        "revenue_gross": 6940500,
-        "total_expenses": 8280000
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 2880000,
-        "exp_hr": 5000000,
-        "exp_tax": 80000,
-        "revenue": 4838500,
-        "exp_cogs": 150000,
-        "exp_other": 50000,
-        "order_count": 3,
-        "returns_cogs": 312000,
+        "returns_cogs": 552000,
         "exp_financial": 0,
         "exp_operating": 3000000,
         "returns_value": 2102000,
@@ -27495,34 +26822,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 3264000,
+        "cogs": 2400000,
         "exp_hr": 5000000,
         "exp_tax": 80000,
         "revenue": 4838500,
         "exp_cogs": 150000,
         "exp_other": 50000,
         "order_count": 3,
-        "returns_cogs": 312000,
-        "exp_financial": 0,
-        "exp_operating": 3000000,
-        "returns_value": 2102000,
-        "revenue_gross": 6940500,
-        "total_expenses": 8280000
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 2880000,
-        "exp_hr": 5000000,
-        "exp_tax": 80000,
-        "revenue": 4838500,
-        "exp_cogs": 150000,
-        "exp_other": 50000,
-        "order_count": 3,
-        "returns_cogs": 312000,
+        "returns_cogs": 552000,
         "exp_financial": 0,
         "exp_operating": 3000000,
         "returns_value": 2102000,
@@ -27544,34 +26851,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 3264000,
+        "cogs": 2400000,
         "exp_hr": 5000000,
         "exp_tax": 80000,
         "revenue": 4838500,
         "exp_cogs": 150000,
         "exp_other": 50000,
         "order_count": 3,
-        "returns_cogs": 312000,
-        "exp_financial": 0,
-        "exp_operating": 3000000,
-        "returns_value": 2102000,
-        "revenue_gross": 6940500,
-        "total_expenses": 8280000
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 2880000,
-        "exp_hr": 5000000,
-        "exp_tax": 80000,
-        "revenue": 4838500,
-        "exp_cogs": 150000,
-        "exp_other": 50000,
-        "order_count": 3,
-        "returns_cogs": 312000,
+        "returns_cogs": 552000,
         "exp_financial": 0,
         "exp_operating": 3000000,
         "returns_value": 2102000,
@@ -27612,8 +26899,8 @@
       2102000,
       4838500,
       3,
-      3264000,
-      312000,
+      2400000,
+      552000,
       150000,
       3000000,
       5000000,
@@ -27645,9 +26932,9 @@
       -6363500
      ],
      "chay": [
-      1574500,
-      -6425500,
-      -6555500
+      2438500,
+      -5561500,
+      -5691500
      ],
      "khop": false,
      "ly_do_lech": "theo cogs ở mục trên (Frappe: 1.958.500 / −6.041.500 / −6.171.500)"
@@ -27666,8 +26953,7 @@
    "bo": "N",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)",
-    "P6-5 + cổng payable_payments (P4 — đã có) + expenses (P7 — Q14)"
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)"
    ],
    "goi": [
     {
@@ -27679,26 +26965,6 @@
      },
      "gio": "2026-11-16T12:00:00+07:00",
      "mong": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 0,
-        "exp_hr": 0,
-        "exp_tax": 0,
-        "revenue": 1000000,
-        "exp_cogs": 0,
-        "exp_other": 0,
-        "order_count": 1,
-        "returns_cogs": 0,
-        "exp_financial": 100000,
-        "exp_operating": 0,
-        "returns_value": 0,
-        "revenue_gross": 1000000,
-        "total_expenses": 100000
-       }
-      ]
-     },
-     "mong_frappe": {
       "ok": true,
       "kq": [
        {
@@ -27766,7 +27032,7 @@
       0,
       1000000,
       1,
-      0,
+      384000,
       0,
       0,
       0,
@@ -27776,8 +27042,7 @@
       0,
       100000
      ],
-     "khop": false,
-     "ly_do_lech": "Q1: tờ sửa HD-0002-1 (ngày 05/10) ghi sổ phiếu xuất 01/11 → nppsale tháng 10 cogs 0; Frappe 384.000 (mong_frappe = số đặc tả)"
+     "khop": true
     },
     {
      "muc": "cash_flow T10",
@@ -27801,7 +27066,7 @@
    "bo": "N",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)"
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)"
    ],
    "goi": [
     {
@@ -27816,14 +27081,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 3876000,
+        "cogs": 1512000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 3288500,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 2,
-        "returns_cogs": 0,
+        "returns_cogs": 240000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 1652000,
@@ -27865,34 +27130,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 3264000,
+        "cogs": 2400000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 4838500,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 3,
-        "returns_cogs": 312000,
-        "exp_financial": 0,
-        "exp_operating": 0,
-        "returns_value": 2102000,
-        "revenue_gross": 6940500,
-        "total_expenses": 0
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 2880000,
-        "exp_hr": 0,
-        "exp_tax": 0,
-        "revenue": 4838500,
-        "exp_cogs": 0,
-        "exp_other": 0,
-        "order_count": 3,
-        "returns_cogs": 312000,
+        "returns_cogs": 552000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 2102000,
@@ -27934,8 +27179,8 @@
       1652000,
       3288500,
       2,
-      3876000,
-      0,
+      1512000,
+      240000,
       0,
       0,
       0,
@@ -27969,8 +27214,8 @@
       2102000,
       4838500,
       3,
-      3264000,
-      312000,
+      2400000,
+      552000,
       0,
       0,
       0,
@@ -27990,7 +27235,7 @@
    "bo": "N",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + cổng payable_payments (P4 — đã có) + expenses (P7 — Q14)"
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)"
    ],
    "goi": [
     {
@@ -28133,7 +27378,7 @@
    "bo": "N",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + payables / payable_payments (P4 — đã có) + expenses (P7 — Q14)"
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)"
    ],
    "goi": [
     {
@@ -28232,8 +27477,7 @@
    "bo": "N",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + cổng payable_payments (P4 — đã có) + expenses (P7 — Q14)",
-    "P6-5 + payables / payable_payments (P4 — đã có) + expenses (P7 — Q14)"
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)"
    ],
    "goi": [
     {
@@ -29263,8 +28507,7 @@
    "bo": "N",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + cổng payable_payments (P4 — đã có) + expenses (P7 — Q14)",
-    "P6-5 + payables / payable_payments (P4 — đã có) + expenses (P7 — Q14)",
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)",
     "đã có (P3d)",
     "đã có (P4 M3)"
    ],
@@ -31693,7 +30936,7 @@
    "bo": "N",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + payables / payable_payments (P4 — đã có) + expenses (P7 — Q14)",
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)",
     "đã có (P4 M3)"
    ],
    "goi": [
@@ -32152,9 +31395,7 @@
    "can_frappe": [
     "P6-2 (rpc/bao_cao.py) + hằng nguon_dong_xuat / nguon_dong_nhap_lai (đã có — cong/bang/kho.py)",
     "P6-3",
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)",
-    "P6-5 + cổng payable_payments (P4 — đã có) + expenses (P7 — Q14)",
-    "P6-5 + payables / payable_payments (P4 — đã có) + expenses (P7 — Q14)",
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)",
     "đã có (P3d)",
     "đã có (P4 M3)",
     "đã có (P4 M9 — rpc/kho.py)",
@@ -32730,9 +31971,7 @@
    "bo": "N",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)",
-    "P6-5 + cổng payable_payments (P4 — đã có) + expenses (P7 — Q14)",
-    "P6-5 + payables / payable_payments (P4 — đã có) + expenses (P7 — Q14)",
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)",
     "đã có (P3d)",
     "đã có (P4 M3)",
     "đã có (P4 M9 — rpc/kho.py)",
@@ -32751,34 +31990,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 3264000,
+        "cogs": 2400000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 4838500,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 3,
-        "returns_cogs": 312000,
-        "exp_financial": 0,
-        "exp_operating": 0,
-        "returns_value": 2102000,
-        "revenue_gross": 6940500,
-        "total_expenses": 0
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 2880000,
-        "exp_hr": 0,
-        "exp_tax": 0,
-        "revenue": 4838500,
-        "exp_cogs": 0,
-        "exp_other": 0,
-        "order_count": 3,
-        "returns_cogs": 312000,
+        "returns_cogs": 552000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 2102000,
@@ -33048,7 +32267,7 @@
      ],
      "chay": [
       4838500,
-      3264000,
+      2400000,
       0
      ],
      "khop": false,
@@ -33158,9 +32377,7 @@
    "bo": "N",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)",
-    "P6-5 + cổng payable_payments (P4 — đã có) + expenses (P7 — Q14)",
-    "P6-5 + payables / payable_payments (P4 — đã có) + expenses (P7 — Q14)",
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)",
     "đã có (P3d)",
     "đã có (P4 M3)",
     "đã có (P4 M9 — rpc/kho.py)"
@@ -33510,6 +32727,7 @@
         {
          "sl": 58,
          "tien": 870000,
+         "sl_gia": 58,
          "product_id": "ML1"
         }
        ],
@@ -33744,8 +32962,8 @@
         "rev": 1130000,
         "ret": 42000,
         "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
+        "cost": 700000,
+        "gp": 388000,
         "nInv": 2,
         "nCust": 1,
         "avg": 544000
@@ -33755,8 +32973,8 @@
          "rev": 920000,
          "ret": 42000,
          "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
+         "cost": 575000,
+         "gp": 303000,
          "nInv": 1,
          "nCust": 1,
          "avg": 878000
@@ -33765,41 +32983,29 @@
          "rev": 210000,
          "ret": 0,
          "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
+         "cost": 125000,
+         "gp": 85000,
          "nInv": 1,
          "nCust": 1,
          "avg": 210000
         }
        },
-       "gia_von_xuat": 870000,
        "nv_reports_sales": [
         {
          "id": "nv.a@e2e.vn",
          "orders": 1,
          "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
+         "cogs": 575000,
+         "profit": 303000
         },
         {
          "id": "nv.b@e2e.vn",
          "orders": 1,
          "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
+         "cogs": 125000,
+         "profit": 85000
         }
        ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
        "thu_tu_hd": [
         "HD-ML-A",
         "HD-ML-B"
@@ -33817,7 +33023,7 @@
          "ngay": "2026-09-29",
          "sl": 48,
          "tien": 920000,
-         "gia_von": 720000,
+         "gia_von": 600000,
          "giam_don": 20000,
          "niem_yet": 900000,
          "tien_tt": 940000,
@@ -33832,7 +33038,7 @@
          "ngay": "2026-09-29",
          "sl": 10,
          "tien": 210000,
-         "gia_von": 150000,
+         "gia_von": 125000,
          "giam_don": 0,
          "niem_yet": 200000,
          "tien_tt": 210000,
@@ -33847,239 +33053,7 @@
          "ngay": "2026-09-29",
          "sl": 2,
          "tien": 42000,
-         "gia_von": 30000,
-         "giam_don": 0,
-         "niem_yet": 40000,
-         "tien_tt": 42000,
-         "thieu_gv": false
-        }
-       ],
-       "sl_mat_hang": {
-        "ML1": {
-         "sl": 58,
-         "chu": "2 thùng 10 hộp"
-        }
-       },
-       "hang_ban_nv": [
-        {
-         "id": "nv.a@e2e.vn",
-         "qty": 48,
-         "sl_hien": "48",
-         "don_vi": "đơn vị",
-         "listed": 900000,
-         "revenue": 920000,
-         "diff": 40000,
-         "docDiscount": 20000,
-         "thueLamTron": 0,
-         "returnQty": 2,
-         "sl_tra_hien": "2",
-         "returnValue": 42000,
-         "returnListed": 40000,
-         "diffReturn": -2000,
-         "netRevenue": 878000,
-         "diffNet": 38000,
-         "tongChenh": 18000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 48,
-           "listed": 900000,
-           "revenue": 940000,
-           "diff": 40000,
-           "returnQty": 2,
-           "returnValue": 42000,
-           "diffReturn": -2000,
-           "donVi": [
-            {
-             "unit": "thùng",
-             "heSo": 24,
-             "qty": 2,
-             "returnQty": 0,
-             "giaBang": 450000,
-             "giaBan": 470000,
-             "listed": 900000,
-             "revenue": 940000,
-             "diff": 40000,
-             "returnValue": 0,
-             "diffReturn": 0
-            },
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 0,
-             "returnQty": 2,
-             "giaBang": 20000,
-             "giaBan": null,
-             "listed": 0,
-             "revenue": 0,
-             "diff": 0,
-             "returnValue": 42000,
-             "diffReturn": -2000
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "qty": 10,
-         "sl_hien": "10",
-         "don_vi": "đơn vị",
-         "listed": 200000,
-         "revenue": 210000,
-         "diff": 10000,
-         "docDiscount": 0,
-         "thueLamTron": 0,
-         "returnQty": 0,
-         "sl_tra_hien": "0",
-         "returnValue": 0,
-         "returnListed": 0,
-         "diffReturn": 0,
-         "netRevenue": 210000,
-         "diffNet": 10000,
-         "tongChenh": 10000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 10,
-           "listed": 200000,
-           "revenue": 210000,
-           "diff": 10000,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 10,
-             "returnQty": 0,
-             "giaBang": 20000,
-             "giaBan": 21000,
-             "listed": 200000,
-             "revenue": 210000,
-             "diff": 10000,
-             "returnValue": 0,
-             "diffReturn": 0
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": {
-       "tong": {
-        "rev": 1130000,
-        "ret": 42000,
-        "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
-        "nInv": 2,
-        "nCust": 1,
-        "avg": 544000
-       },
-       "theo_nv": {
-        "nv.a@e2e.vn": {
-         "rev": 920000,
-         "ret": 42000,
-         "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 878000
-        },
-        "nv.b@e2e.vn": {
-         "rev": 210000,
-         "ret": 0,
-         "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 210000
-        }
-       },
-       "gia_von_xuat": 915000,
-       "nv_reports_sales": [
-        {
-         "id": "nv.a@e2e.vn",
-         "orders": 1,
-         "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "orders": 1,
-         "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
-        }
-       ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
-       "thu_tu_hd": [
-        "HD-ML-A",
-        "HD-ML-B"
-       ],
-       "nv_phieu_tra": {
-        "TR-ML-1": "nv.a@e2e.vn"
-       },
-       "dong": [
-        {
-         "loai": 1,
-         "ct": "HD-ML-A",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 48,
-         "tien": 920000,
-         "gia_von": 720000,
-         "giam_don": 20000,
-         "niem_yet": 900000,
-         "tien_tt": 940000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-ML-B",
-         "sp": "ML1",
-         "nv": "nv.b@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 10,
-         "tien": 210000,
-         "gia_von": 150000,
-         "giam_don": 0,
-         "niem_yet": 200000,
-         "tien_tt": 210000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "TR-ML-1",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 2,
-         "tien": 42000,
-         "gia_von": 30000,
+         "gia_von": 25000,
          "giam_don": 0,
          "niem_yet": 40000,
          "tien_tt": 42000,
@@ -34269,21 +33243,10 @@
       1088000,
       2,
       1,
-      248000
+      388000
      ],
-     "khop": true
-    },
-    {
-     "muc": "TS giá vốn xuất / giá vốn trả",
-     "dac_ta": [
-      870000,
-      30000
-     ],
-     "chay": [
-      870000,
-      30000
-     ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "TS Mặt hàng ML1",
@@ -34315,9 +33278,10 @@
       920000,
       42000,
       878000,
-      188000
+      303000
      ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "TS NV B rev / ret / net / gp",
@@ -34331,9 +33295,10 @@
       210000,
       0,
       210000,
-      60000
+      85000
      ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "TS NV A Theo bảng giá / chênh bán / giảm đơn / thuế+làm tròn / chênh trả / chênh thuần / tổng chênh",
@@ -34400,6 +33365,7 @@
         {
          "sl": 58,
          "tien": 870000,
+         "sl_gia": 58,
          "product_id": "ML1"
         }
        ],
@@ -34634,8 +33600,8 @@
         "rev": 1130000,
         "ret": 42000,
         "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
+        "cost": 700000,
+        "gp": 388000,
         "nInv": 2,
         "nCust": 1,
         "avg": 544000
@@ -34645,8 +33611,8 @@
          "rev": 920000,
          "ret": 42000,
          "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
+         "cost": 575000,
+         "gp": 303000,
          "nInv": 1,
          "nCust": 1,
          "avg": 878000
@@ -34655,41 +33621,29 @@
          "rev": 210000,
          "ret": 0,
          "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
+         "cost": 125000,
+         "gp": 85000,
          "nInv": 1,
          "nCust": 1,
          "avg": 210000
         }
        },
-       "gia_von_xuat": 870000,
        "nv_reports_sales": [
         {
          "id": "nv.a@e2e.vn",
          "orders": 1,
          "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
+         "cogs": 575000,
+         "profit": 303000
         },
         {
          "id": "nv.b@e2e.vn",
          "orders": 1,
          "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
+         "cogs": 125000,
+         "profit": 85000
         }
        ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
        "thu_tu_hd": [
         "HD-ML-A",
         "HD-ML-B"
@@ -34707,7 +33661,7 @@
          "ngay": "2026-09-29",
          "sl": 48,
          "tien": 920000,
-         "gia_von": 720000,
+         "gia_von": 600000,
          "giam_don": 20000,
          "niem_yet": 900000,
          "tien_tt": 940000,
@@ -34722,7 +33676,7 @@
          "ngay": "2026-09-29",
          "sl": 10,
          "tien": 210000,
-         "gia_von": 150000,
+         "gia_von": 125000,
          "giam_don": 0,
          "niem_yet": 200000,
          "tien_tt": 210000,
@@ -34737,239 +33691,7 @@
          "ngay": "2026-09-29",
          "sl": 2,
          "tien": 42000,
-         "gia_von": 30000,
-         "giam_don": 0,
-         "niem_yet": 40000,
-         "tien_tt": 42000,
-         "thieu_gv": false
-        }
-       ],
-       "sl_mat_hang": {
-        "ML1": {
-         "sl": 58,
-         "chu": "2 thùng 10 hộp"
-        }
-       },
-       "hang_ban_nv": [
-        {
-         "id": "nv.a@e2e.vn",
-         "qty": 48,
-         "sl_hien": "48",
-         "don_vi": "đơn vị",
-         "listed": 900000,
-         "revenue": 920000,
-         "diff": 40000,
-         "docDiscount": 20000,
-         "thueLamTron": 0,
-         "returnQty": 2,
-         "sl_tra_hien": "2",
-         "returnValue": 42000,
-         "returnListed": 40000,
-         "diffReturn": -2000,
-         "netRevenue": 878000,
-         "diffNet": 38000,
-         "tongChenh": 18000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 48,
-           "listed": 900000,
-           "revenue": 940000,
-           "diff": 40000,
-           "returnQty": 2,
-           "returnValue": 42000,
-           "diffReturn": -2000,
-           "donVi": [
-            {
-             "unit": "thùng",
-             "heSo": 24,
-             "qty": 2,
-             "returnQty": 0,
-             "giaBang": 450000,
-             "giaBan": 470000,
-             "listed": 900000,
-             "revenue": 940000,
-             "diff": 40000,
-             "returnValue": 0,
-             "diffReturn": 0
-            },
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 0,
-             "returnQty": 2,
-             "giaBang": 20000,
-             "giaBan": null,
-             "listed": 0,
-             "revenue": 0,
-             "diff": 0,
-             "returnValue": 42000,
-             "diffReturn": -2000
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "qty": 10,
-         "sl_hien": "10",
-         "don_vi": "đơn vị",
-         "listed": 200000,
-         "revenue": 210000,
-         "diff": 10000,
-         "docDiscount": 0,
-         "thueLamTron": 0,
-         "returnQty": 0,
-         "sl_tra_hien": "0",
-         "returnValue": 0,
-         "returnListed": 0,
-         "diffReturn": 0,
-         "netRevenue": 210000,
-         "diffNet": 10000,
-         "tongChenh": 10000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 10,
-           "listed": 200000,
-           "revenue": 210000,
-           "diff": 10000,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 10,
-             "returnQty": 0,
-             "giaBang": 20000,
-             "giaBan": 21000,
-             "listed": 200000,
-             "revenue": 210000,
-             "diff": 10000,
-             "returnValue": 0,
-             "diffReturn": 0
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": {
-       "tong": {
-        "rev": 1130000,
-        "ret": 42000,
-        "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
-        "nInv": 2,
-        "nCust": 1,
-        "avg": 544000
-       },
-       "theo_nv": {
-        "nv.a@e2e.vn": {
-         "rev": 920000,
-         "ret": 42000,
-         "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 878000
-        },
-        "nv.b@e2e.vn": {
-         "rev": 210000,
-         "ret": 0,
-         "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 210000
-        }
-       },
-       "gia_von_xuat": 915000,
-       "nv_reports_sales": [
-        {
-         "id": "nv.a@e2e.vn",
-         "orders": 1,
-         "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "orders": 1,
-         "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
-        }
-       ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
-       "thu_tu_hd": [
-        "HD-ML-A",
-        "HD-ML-B"
-       ],
-       "nv_phieu_tra": {
-        "TR-ML-1": "nv.a@e2e.vn"
-       },
-       "dong": [
-        {
-         "loai": 1,
-         "ct": "HD-ML-A",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 48,
-         "tien": 920000,
-         "gia_von": 720000,
-         "giam_don": 20000,
-         "niem_yet": 900000,
-         "tien_tt": 940000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-ML-B",
-         "sp": "ML1",
-         "nv": "nv.b@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 10,
-         "tien": 210000,
-         "gia_von": 150000,
-         "giam_don": 0,
-         "niem_yet": 200000,
-         "tien_tt": 210000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "TR-ML-1",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 2,
-         "tien": 42000,
-         "gia_von": 30000,
+         "gia_von": 25000,
          "giam_don": 0,
          "niem_yet": 40000,
          "tien_tt": 42000,
@@ -35156,16 +33878,19 @@
         {
          "sl": 192,
          "tien": 1344000,
+         "sl_gia": 192,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -35790,6 +34515,7 @@
         {
          "sl": 58,
          "tien": 870000,
+         "sl_gia": 58,
          "product_id": "ML1"
         }
        ],
@@ -36024,8 +34750,8 @@
         "rev": 1130000,
         "ret": 42000,
         "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
+        "cost": 700000,
+        "gp": 388000,
         "nInv": 2,
         "nCust": 1,
         "avg": 544000
@@ -36035,8 +34761,8 @@
          "rev": 920000,
          "ret": 42000,
          "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
+         "cost": 575000,
+         "gp": 303000,
          "nInv": 1,
          "nCust": 1,
          "avg": 878000
@@ -36045,41 +34771,29 @@
          "rev": 210000,
          "ret": 0,
          "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
+         "cost": 125000,
+         "gp": 85000,
          "nInv": 1,
          "nCust": 1,
          "avg": 210000
         }
        },
-       "gia_von_xuat": 870000,
        "nv_reports_sales": [
         {
          "id": "nv.a@e2e.vn",
          "orders": 1,
          "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
+         "cogs": 575000,
+         "profit": 303000
         },
         {
          "id": "nv.b@e2e.vn",
          "orders": 1,
          "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
+         "cogs": 125000,
+         "profit": 85000
         }
        ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
        "thu_tu_hd": [
         "HD-ML-A",
         "HD-ML-B"
@@ -36097,7 +34811,7 @@
          "ngay": "2026-09-29",
          "sl": 48,
          "tien": 920000,
-         "gia_von": 720000,
+         "gia_von": 600000,
          "giam_don": 20000,
          "niem_yet": 900000,
          "tien_tt": 940000,
@@ -36112,7 +34826,7 @@
          "ngay": "2026-09-29",
          "sl": 10,
          "tien": 210000,
-         "gia_von": 150000,
+         "gia_von": 125000,
          "giam_don": 0,
          "niem_yet": 200000,
          "tien_tt": 210000,
@@ -36127,239 +34841,7 @@
          "ngay": "2026-09-29",
          "sl": 2,
          "tien": 42000,
-         "gia_von": 30000,
-         "giam_don": 0,
-         "niem_yet": 40000,
-         "tien_tt": 42000,
-         "thieu_gv": false
-        }
-       ],
-       "sl_mat_hang": {
-        "ML1": {
-         "sl": 58,
-         "chu": "2 thùng 10 hộp"
-        }
-       },
-       "hang_ban_nv": [
-        {
-         "id": "nv.a@e2e.vn",
-         "qty": 48,
-         "sl_hien": "48",
-         "don_vi": "đơn vị",
-         "listed": 900000,
-         "revenue": 920000,
-         "diff": 40000,
-         "docDiscount": 20000,
-         "thueLamTron": 0,
-         "returnQty": 2,
-         "sl_tra_hien": "2",
-         "returnValue": 42000,
-         "returnListed": 40000,
-         "diffReturn": -2000,
-         "netRevenue": 878000,
-         "diffNet": 38000,
-         "tongChenh": 18000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 48,
-           "listed": 900000,
-           "revenue": 940000,
-           "diff": 40000,
-           "returnQty": 2,
-           "returnValue": 42000,
-           "diffReturn": -2000,
-           "donVi": [
-            {
-             "unit": "thùng",
-             "heSo": 24,
-             "qty": 2,
-             "returnQty": 0,
-             "giaBang": 450000,
-             "giaBan": 470000,
-             "listed": 900000,
-             "revenue": 940000,
-             "diff": 40000,
-             "returnValue": 0,
-             "diffReturn": 0
-            },
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 0,
-             "returnQty": 2,
-             "giaBang": 20000,
-             "giaBan": null,
-             "listed": 0,
-             "revenue": 0,
-             "diff": 0,
-             "returnValue": 42000,
-             "diffReturn": -2000
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "qty": 10,
-         "sl_hien": "10",
-         "don_vi": "đơn vị",
-         "listed": 200000,
-         "revenue": 210000,
-         "diff": 10000,
-         "docDiscount": 0,
-         "thueLamTron": 0,
-         "returnQty": 0,
-         "sl_tra_hien": "0",
-         "returnValue": 0,
-         "returnListed": 0,
-         "diffReturn": 0,
-         "netRevenue": 210000,
-         "diffNet": 10000,
-         "tongChenh": 10000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 10,
-           "listed": 200000,
-           "revenue": 210000,
-           "diff": 10000,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 10,
-             "returnQty": 0,
-             "giaBang": 20000,
-             "giaBan": 21000,
-             "listed": 200000,
-             "revenue": 210000,
-             "diff": 10000,
-             "returnValue": 0,
-             "diffReturn": 0
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": {
-       "tong": {
-        "rev": 1130000,
-        "ret": 42000,
-        "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
-        "nInv": 2,
-        "nCust": 1,
-        "avg": 544000
-       },
-       "theo_nv": {
-        "nv.a@e2e.vn": {
-         "rev": 920000,
-         "ret": 42000,
-         "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 878000
-        },
-        "nv.b@e2e.vn": {
-         "rev": 210000,
-         "ret": 0,
-         "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 210000
-        }
-       },
-       "gia_von_xuat": 915000,
-       "nv_reports_sales": [
-        {
-         "id": "nv.a@e2e.vn",
-         "orders": 1,
-         "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "orders": 1,
-         "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
-        }
-       ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
-       "thu_tu_hd": [
-        "HD-ML-A",
-        "HD-ML-B"
-       ],
-       "nv_phieu_tra": {
-        "TR-ML-1": "nv.a@e2e.vn"
-       },
-       "dong": [
-        {
-         "loai": 1,
-         "ct": "HD-ML-A",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 48,
-         "tien": 920000,
-         "gia_von": 720000,
-         "giam_don": 20000,
-         "niem_yet": 900000,
-         "tien_tt": 940000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-ML-B",
-         "sp": "ML1",
-         "nv": "nv.b@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 10,
-         "tien": 210000,
-         "gia_von": 150000,
-         "giam_don": 0,
-         "niem_yet": 200000,
-         "tien_tt": 210000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "TR-ML-1",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 2,
-         "tien": 42000,
-         "gia_von": 30000,
+         "gia_von": 25000,
          "giam_don": 0,
          "niem_yet": 40000,
          "tien_tt": 42000,
@@ -36559,7 +35041,7 @@
    "nguon": "chay_that",
    "can_frappe": [
     "P6-2 (rpc/bao_cao.py) + hằng nguon_dong_xuat / nguon_dong_nhap_lai (đã có — cong/bang/kho.py)",
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)"
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)"
    ],
    "goi": [
     {
@@ -36631,16 +35113,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ]
@@ -36692,26 +35177,6 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 0,
-        "exp_hr": 0,
-        "exp_tax": 0,
-        "revenue": 240000,
-        "exp_cogs": 0,
-        "exp_other": 0,
-        "order_count": 1,
-        "returns_cogs": 0,
-        "exp_financial": 0,
-        "exp_operating": 0,
-        "returns_value": 0,
-        "revenue_gross": 240000,
-        "total_expenses": 0
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
         "cogs": 168000,
         "exp_hr": 0,
         "exp_tax": 0,
@@ -36741,34 +35206,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 723000,
+        "cogs": 547000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 801760,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 3,
-        "returns_cogs": 212000,
-        "exp_financial": 0,
-        "exp_operating": 0,
-        "returns_value": 309440,
-        "revenue_gross": 1111200,
-        "total_expenses": 0
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 555000,
-        "exp_hr": 0,
-        "exp_tax": 0,
-        "revenue": 801760,
-        "exp_cogs": 0,
-        "exp_other": 0,
-        "order_count": 3,
-        "returns_cogs": 212000,
+        "returns_cogs": 215000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 309440,
@@ -36813,15 +35258,17 @@
      ],
      "chay": [
       240000,
-      0
+      168000
      ],
-     "khop": true
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "pnl T11 cogs",
      "dac_ta": 723000,
-     "chay": 723000,
-     "khop": true
+     "chay": 547000,
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     }
    ]
   },
@@ -36832,7 +35279,7 @@
    "nguon": "chay_that",
    "can_frappe": [
     "P6-2 (rpc/bao_cao.py) + hằng nguon_dong_xuat / nguon_dong_nhap_lai (đã có — cong/bang/kho.py)",
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)",
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)",
     "cổng bảng đã có (P3 / P4)"
    ],
    "goi": [
@@ -36928,14 +35375,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": -15000,
+        "cogs": 0,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 0,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 0,
-        "returns_cogs": 15000,
+        "returns_cogs": 0,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 0,
@@ -36957,14 +35404,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 0,
+        "cogs": -26000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": -39440,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 0,
-        "returns_cogs": 0,
+        "returns_cogs": 26000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 39440,
@@ -37167,6 +35614,106 @@
         {
          "sl": 24,
          "tien": 168000,
+         "sl_gia": 24,
+         "product_id": "SP1"
+        },
+        {
+         "sl": 20,
+         "tien": 60000,
+         "sl_gia": 20,
+         "product_id": "SP2"
+        }
+       ],
+       "hd": [
+        {
+         "id": "HD-0002",
+         "vat": 7200,
+         "total": 337200,
+         "status": "posted",
+         "order_id": "DH-0002",
+         "subtotal": 330000,
+         "posted_by": "chu@sobc.vn",
+         "customer_id": "0911000002",
+         "invoice_code": "HD-0002",
+         "invoice_date": "2026-11-10",
+         "payment_terms": "COD",
+         "sales_user_id": "nv.binh@sobc.vn"
+        }
+       ],
+       "tra": [
+        {
+         "id": "PT-0008",
+         "ma": "PT-0008",
+         "reason": "damaged",
+         "status": "completed",
+         "created_at": "2026-11-15T09:50:00+07:00",
+         "invoice_id": null,
+         "customer_id": "0911000001",
+         "revenue_date": "2026-11-10",
+         "sales_user_id": "nv.an@sobc.vn",
+         "credit_note_amount": 20000,
+         "credit_with_invoice": false
+        }
+       ],
+       "gv_tra": [
+        {
+         "tien": 14000,
+         "return_id": "PT-0008",
+         "product_id": "SP1"
+        },
+        {
+         "tien": 1000,
+         "return_id": "PT-0008",
+         "product_id": "SP3"
+        }
+       ],
+       "dong_hd": [
+        {
+         "id": "HD-0002/SP1/thung",
+         "quantity": 1,
+         "unit_name": "thung",
+         "invoice_id": "HD-0002",
+         "line_total": 250000,
+         "product_id": "SP1",
+         "unit_price": 250000,
+         "is_exchange": false,
+         "line_discount": 0,
+         "order_line_id": "DH-0002/SP1/thung",
+         "conversion_factor": 24
+        },
+        {
+         "id": "HD-0002/SP2/goi",
+         "quantity": 20,
+         "unit_name": "goi",
+         "invoice_id": "HD-0002",
+         "line_total": 90000,
+         "product_id": "SP2",
+         "unit_price": 4500,
+         "is_exchange": false,
+         "line_discount": 0,
+         "order_line_id": "DH-0002/SP2/goi",
+         "conversion_factor": 1
+        }
+       ],
+       "dong_tra": [
+        {
+         "quantity": 2,
+         "return_id": "PT-0008",
+         "unit_name": "lon",
+         "line_total": 20000,
+         "product_id": "SP1",
+         "unit_price": 10000
+        }
+       ]
+      }
+     },
+     "mong_frappe": {
+      "ok": true,
+      "kq": {
+       "gv": [
+        {
+         "sl": 24,
+         "tien": 168000,
          "product_id": "SP1"
         },
         {
@@ -37322,14 +35869,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": -15000,
+        "cogs": 0,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 0,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 0,
-        "returns_cogs": 15000,
+        "returns_cogs": 0,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 0,
@@ -37507,8 +36054,9 @@
     {
      "muc": "finance_pnl(15/11).returns_cogs trước",
      "dac_ta": 15000,
-     "chay": 15000,
-     "khop": true
+     "chay": 0,
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "finance_pnl(12/11) returns_value / returns_cogs (đặc tả chỉ tính PT-0008)",
@@ -37518,7 +36066,7 @@
      ],
      "chay": [
       39440,
-      0
+      26000
      ],
      "khop": false,
      "ly_do_lech": "đặc tả (◇) bỏ sót PT-0002 (tự lập, revenue_date 12/11 của Sổ BC): 39.440 = 20.000 (PT-0008) + 19.440 (PT-0002)"
@@ -37564,8 +36112,9 @@
     {
      "muc": "finance_pnl(15/11).returns_cogs sau",
      "dac_ta": 15000,
-     "chay": 15000,
-     "khop": true
+     "chay": 0,
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     }
    ]
   },
@@ -37580,7 +36129,7 @@
    ],
    "can_frappe": [
     "P6-2 (rpc/bao_cao.py) + hằng nguon_dong_xuat / nguon_dong_nhap_lai (đã có — cong/bang/kho.py)",
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)",
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)",
     "cổng bảng đã có (P3 / P4)",
     "cổng stock_entries / stock_entry_lines (P4 — ref_order_ids kiểu json, notes dựng từ Link) + mã TS nap-kho.ts"
    ],
@@ -37608,16 +36157,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 35,
          "tien": 105000,
+         "sl_gia": 35,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ]
@@ -37680,6 +36232,27 @@
         {
          "sl": 5,
          "tien": 0,
+         "sl_gia": 0,
+         "product_id": "SP2"
+        }
+       ]
+      }
+     },
+     "mong_frappe": {
+      "ok": true,
+      "kq": {
+       "_khoa": [
+        "dong_hd",
+        "dong_tra",
+        "gv",
+        "gv_tra",
+        "hd",
+        "tra"
+       ],
+       "gv": [
+        {
+         "sl": 5,
+         "tien": 0,
          "product_id": "SP2"
         }
        ]
@@ -37701,34 +36274,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 738000,
+        "cogs": 547000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 801760,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 3,
-        "returns_cogs": 212000,
-        "exp_financial": 0,
-        "exp_operating": 0,
-        "returns_value": 309440,
-        "revenue_gross": 1111200,
-        "total_expenses": 0
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 570000,
-        "exp_hr": 0,
-        "exp_tax": 0,
-        "revenue": 801760,
-        "exp_cogs": 0,
-        "exp_other": 0,
-        "order_count": 3,
-        "returns_cogs": 212000,
+        "returns_cogs": 215000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 309440,
@@ -37750,14 +36303,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 0,
+        "cogs": -6000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": -10800,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 0,
-        "returns_cogs": 0,
+        "returns_cogs": 6000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 10800,
@@ -37975,8 +36528,9 @@
     {
      "muc": "pnl T11 cogs",
      "dac_ta": 738000,
-     "chay": 738000,
-     "khop": true
+     "chay": 547000,
+     "khop": false,
+     "ly_do_lech": "mig 266: giá vốn = SL × giá nhập theo ngày hoá đơn / ngày trừ doanh số, không theo phiếu xuất như lúc viết đặc tả"
     },
     {
      "muc": "T12 gv",
@@ -38030,8 +36584,7 @@
    "nguon": "chay_that",
    "can_frappe": [
     "P6-2 (rpc/bao_cao.py) + hằng nguon_dong_xuat / nguon_dong_nhap_lai (đã có — cong/bang/kho.py)",
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)",
-    "P6-5 + payables / payable_payments (P4 — đã có) + expenses (P7 — Q14)",
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)",
     "đã có (P4 M9 — rpc/kho.py)",
     "đã có (rpc/kho.py)"
    ],
@@ -38059,16 +36612,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -38355,14 +36911,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 723000,
+        "cogs": 547000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 801760,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 3,
-        "returns_cogs": 212000,
+        "returns_cogs": 215000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 309440,
@@ -38472,16 +37028,19 @@
         {
          "sl": 120,
          "tien": 840000,
+         "sl_gia": 120,
          "product_id": "SP1"
         },
         {
          "sl": 30,
          "tien": 90000,
+         "sl_gia": 30,
          "product_id": "SP2"
         },
         {
          "sl": 15,
          "tien": 5000,
+         "sl_gia": 5,
          "product_id": "SP3"
         }
        ],
@@ -38678,34 +37237,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 723000,
+        "cogs": 547000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 801760,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 3,
-        "returns_cogs": 212000,
-        "exp_financial": 0,
-        "exp_operating": 0,
-        "returns_value": 309440,
-        "revenue_gross": 1111200,
-        "total_expenses": 0
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 555000,
-        "exp_hr": 0,
-        "exp_tax": 0,
-        "revenue": 801760,
-        "exp_cogs": 0,
-        "exp_other": 0,
-        "order_count": 3,
-        "returns_cogs": 212000,
+        "returns_cogs": 215000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 309440,
@@ -38773,7 +37312,7 @@
    "can_frappe": [
     "P6-2 (rpc/bao_cao.py) + hằng nguon_dong_xuat / nguon_dong_nhap_lai (đã có — cong/bang/kho.py)",
     "P6-3",
-    "P6-5 + cổng expenses / expense_categories (P7 — Q14: tới khi có thì hàm ném PGRST202)",
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)",
     "tờ HĐ cũ H3 (Sales Invoice is_opening = 'Yes', K1 500.000, posting_date 05/11, giữ mã HĐ cũ) lập TAY trong bài — công cụ nhập NPP LS của P8 chưa có (soát SOAT-VBC-08); bước S10 #2 ghi 'frappe' cách dựng",
     "đã có (P3d)",
     "đã có (P4 M9 — rpc/kho.py)"
@@ -38936,34 +37475,14 @@
       "ok": true,
       "kq": [
        {
-        "cogs": 723000,
+        "cogs": 547000,
         "exp_hr": 0,
         "exp_tax": 0,
         "revenue": 801760,
         "exp_cogs": 0,
         "exp_other": 0,
         "order_count": 3,
-        "returns_cogs": 212000,
-        "exp_financial": 0,
-        "exp_operating": 0,
-        "returns_value": 309440,
-        "revenue_gross": 1111200,
-        "total_expenses": 0
-       }
-      ]
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": [
-       {
-        "cogs": 555000,
-        "exp_hr": 0,
-        "exp_tax": 0,
-        "revenue": 801760,
-        "exp_cogs": 0,
-        "exp_other": 0,
-        "order_count": 3,
-        "returns_cogs": 212000,
+        "returns_cogs": 215000,
         "exp_financial": 0,
         "exp_operating": 0,
         "returns_value": 309440,
@@ -39253,7 +37772,7 @@
    "bo": "S11",
    "nguon": "chay_that",
    "can_frappe": [
-    "P6-5 + cổng payable_payments (P4 — đã có) + expenses (P7 — Q14)",
+    "P6-5 (đã có — nppsale.rpc.tai_chinh)",
     "cổng bảng đã có (P3 / P4)"
    ],
    "goi": [
@@ -39454,6 +37973,7 @@
         {
          "sl": 58,
          "tien": 870000,
+         "sl_gia": 58,
          "product_id": "ML1"
         }
        ],
@@ -39702,8 +38222,8 @@
         "rev": 1130000,
         "ret": 42000,
         "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
+        "cost": 700000,
+        "gp": 388000,
         "nInv": 2,
         "nCust": 1,
         "avg": 544000
@@ -39713,8 +38233,8 @@
          "rev": 920000,
          "ret": 42000,
          "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
+         "cost": 575000,
+         "gp": 303000,
          "nInv": 1,
          "nCust": 1,
          "avg": 878000
@@ -39723,41 +38243,29 @@
          "rev": 210000,
          "ret": 0,
          "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
+         "cost": 125000,
+         "gp": 85000,
          "nInv": 1,
          "nCust": 1,
          "avg": 210000
         }
        },
-       "gia_von_xuat": 870000,
        "nv_reports_sales": [
         {
          "id": "nv.a@e2e.vn",
          "orders": 1,
          "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
+         "cogs": 575000,
+         "profit": 303000
         },
         {
          "id": "nv.b@e2e.vn",
          "orders": 1,
          "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
+         "cogs": 125000,
+         "profit": 85000
         }
        ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
        "thu_tu_hd": [
         "HD-ML-A",
         "HD-ML-B"
@@ -39775,7 +38283,7 @@
          "ngay": "2026-09-29",
          "sl": 48,
          "tien": 920000,
-         "gia_von": 720000,
+         "gia_von": 600000,
          "giam_don": 20000,
          "niem_yet": 920000,
          "tien_tt": 940000,
@@ -39790,7 +38298,7 @@
          "ngay": "2026-09-29",
          "sl": 10,
          "tien": 210000,
-         "gia_von": 150000,
+         "gia_von": 125000,
          "giam_don": 0,
          "niem_yet": 200000,
          "tien_tt": 210000,
@@ -39805,239 +38313,7 @@
          "ngay": "2026-09-29",
          "sl": 2,
          "tien": 42000,
-         "gia_von": 30000,
-         "giam_don": 0,
-         "niem_yet": 40000,
-         "tien_tt": 42000,
-         "thieu_gv": false
-        }
-       ],
-       "sl_mat_hang": {
-        "ML1": {
-         "sl": 58,
-         "chu": "2 thùng 10 hộp"
-        }
-       },
-       "hang_ban_nv": [
-        {
-         "id": "nv.a@e2e.vn",
-         "qty": 48,
-         "sl_hien": "48",
-         "don_vi": "đơn vị",
-         "listed": 920000,
-         "revenue": 920000,
-         "diff": 20000,
-         "docDiscount": 20000,
-         "thueLamTron": 0,
-         "returnQty": 2,
-         "sl_tra_hien": "2",
-         "returnValue": 42000,
-         "returnListed": 40000,
-         "diffReturn": -2000,
-         "netRevenue": 878000,
-         "diffNet": 18000,
-         "tongChenh": -2000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 48,
-           "listed": 920000,
-           "revenue": 940000,
-           "diff": 20000,
-           "returnQty": 2,
-           "returnValue": 42000,
-           "diffReturn": -2000,
-           "donVi": [
-            {
-             "unit": "thùng",
-             "heSo": 24,
-             "qty": 2,
-             "returnQty": 0,
-             "giaBang": 460000,
-             "giaBan": 470000,
-             "listed": 920000,
-             "revenue": 940000,
-             "diff": 20000,
-             "returnValue": 0,
-             "diffReturn": 0
-            },
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 0,
-             "returnQty": 2,
-             "giaBang": 20000,
-             "giaBan": null,
-             "listed": 0,
-             "revenue": 0,
-             "diff": 0,
-             "returnValue": 42000,
-             "diffReturn": -2000
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "qty": 10,
-         "sl_hien": "10",
-         "don_vi": "đơn vị",
-         "listed": 200000,
-         "revenue": 210000,
-         "diff": 10000,
-         "docDiscount": 0,
-         "thueLamTron": 0,
-         "returnQty": 0,
-         "sl_tra_hien": "0",
-         "returnValue": 0,
-         "returnListed": 0,
-         "diffReturn": 0,
-         "netRevenue": 210000,
-         "diffNet": 10000,
-         "tongChenh": 10000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 10,
-           "listed": 200000,
-           "revenue": 210000,
-           "diff": 10000,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 10,
-             "returnQty": 0,
-             "giaBang": 20000,
-             "giaBan": 21000,
-             "listed": 200000,
-             "revenue": 210000,
-             "diff": 10000,
-             "returnValue": 0,
-             "diffReturn": 0
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": {
-       "tong": {
-        "rev": 1130000,
-        "ret": 42000,
-        "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
-        "nInv": 2,
-        "nCust": 1,
-        "avg": 544000
-       },
-       "theo_nv": {
-        "nv.a@e2e.vn": {
-         "rev": 920000,
-         "ret": 42000,
-         "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 878000
-        },
-        "nv.b@e2e.vn": {
-         "rev": 210000,
-         "ret": 0,
-         "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 210000
-        }
-       },
-       "gia_von_xuat": 915000,
-       "nv_reports_sales": [
-        {
-         "id": "nv.a@e2e.vn",
-         "orders": 1,
-         "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "orders": 1,
-         "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
-        }
-       ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
-       "thu_tu_hd": [
-        "HD-ML-A",
-        "HD-ML-B"
-       ],
-       "nv_phieu_tra": {
-        "TR-ML-1": "nv.a@e2e.vn"
-       },
-       "dong": [
-        {
-         "loai": 1,
-         "ct": "HD-ML-A",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 48,
-         "tien": 920000,
-         "gia_von": 720000,
-         "giam_don": 20000,
-         "niem_yet": 920000,
-         "tien_tt": 940000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-ML-B",
-         "sp": "ML1",
-         "nv": "nv.b@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 10,
-         "tien": 210000,
-         "gia_von": 150000,
-         "giam_don": 0,
-         "niem_yet": 200000,
-         "tien_tt": 210000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "TR-ML-1",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 2,
-         "tien": 42000,
-         "gia_von": 30000,
+         "gia_von": 25000,
          "giam_don": 0,
          "niem_yet": 40000,
          "tien_tt": 42000,
@@ -40179,8 +38455,8 @@
         "rev": 1130000,
         "ret": 42000,
         "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
+        "cost": 700000,
+        "gp": 388000,
         "nInv": 2,
         "nCust": 1,
         "avg": 544000
@@ -40190,8 +38466,8 @@
          "rev": 920000,
          "ret": 42000,
          "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
+         "cost": 575000,
+         "gp": 303000,
          "nInv": 1,
          "nCust": 1,
          "avg": 878000
@@ -40200,41 +38476,29 @@
          "rev": 210000,
          "ret": 0,
          "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
+         "cost": 125000,
+         "gp": 85000,
          "nInv": 1,
          "nCust": 1,
          "avg": 210000
         }
        },
-       "gia_von_xuat": 870000,
        "nv_reports_sales": [
         {
          "id": "nv.a@e2e.vn",
          "orders": 1,
          "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
+         "cogs": 575000,
+         "profit": 303000
         },
         {
          "id": "nv.b@e2e.vn",
          "orders": 1,
          "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
+         "cogs": 125000,
+         "profit": 85000
         }
        ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
        "thu_tu_hd": [
         "HD-ML-A",
         "HD-ML-B"
@@ -40252,7 +38516,7 @@
          "ngay": "2026-09-29",
          "sl": 48,
          "tien": 920000,
-         "gia_von": 720000,
+         "gia_von": 600000,
          "giam_don": 20000,
          "niem_yet": 960000,
          "tien_tt": 940000,
@@ -40267,7 +38531,7 @@
          "ngay": "2026-09-29",
          "sl": 10,
          "tien": 210000,
-         "gia_von": 150000,
+         "gia_von": 125000,
          "giam_don": 0,
          "niem_yet": 200000,
          "tien_tt": 210000,
@@ -40282,239 +38546,7 @@
          "ngay": "2026-09-29",
          "sl": 2,
          "tien": 42000,
-         "gia_von": 30000,
-         "giam_don": 0,
-         "niem_yet": 40000,
-         "tien_tt": 42000,
-         "thieu_gv": false
-        }
-       ],
-       "sl_mat_hang": {
-        "ML1": {
-         "sl": 58,
-         "chu": "2 thùng 10 hộp"
-        }
-       },
-       "hang_ban_nv": [
-        {
-         "id": "nv.a@e2e.vn",
-         "qty": 48,
-         "sl_hien": "48",
-         "don_vi": "đơn vị",
-         "listed": 960000,
-         "revenue": 920000,
-         "diff": -20000,
-         "docDiscount": 20000,
-         "thueLamTron": 0,
-         "returnQty": 2,
-         "sl_tra_hien": "2",
-         "returnValue": 42000,
-         "returnListed": 40000,
-         "diffReturn": -2000,
-         "netRevenue": 878000,
-         "diffNet": -22000,
-         "tongChenh": -42000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 48,
-           "listed": 960000,
-           "revenue": 940000,
-           "diff": -20000,
-           "returnQty": 2,
-           "returnValue": 42000,
-           "diffReturn": -2000,
-           "donVi": [
-            {
-             "unit": "thùng",
-             "heSo": 24,
-             "qty": 2,
-             "returnQty": 0,
-             "giaBang": 480000,
-             "giaBan": 470000,
-             "listed": 960000,
-             "revenue": 940000,
-             "diff": -20000,
-             "returnValue": 0,
-             "diffReturn": 0
-            },
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 0,
-             "returnQty": 2,
-             "giaBang": 20000,
-             "giaBan": null,
-             "listed": 0,
-             "revenue": 0,
-             "diff": 0,
-             "returnValue": 42000,
-             "diffReturn": -2000
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "qty": 10,
-         "sl_hien": "10",
-         "don_vi": "đơn vị",
-         "listed": 200000,
-         "revenue": 210000,
-         "diff": 10000,
-         "docDiscount": 0,
-         "thueLamTron": 0,
-         "returnQty": 0,
-         "sl_tra_hien": "0",
-         "returnValue": 0,
-         "returnListed": 0,
-         "diffReturn": 0,
-         "netRevenue": 210000,
-         "diffNet": 10000,
-         "tongChenh": 10000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 10,
-           "listed": 200000,
-           "revenue": 210000,
-           "diff": 10000,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 10,
-             "returnQty": 0,
-             "giaBang": 20000,
-             "giaBan": 21000,
-             "listed": 200000,
-             "revenue": 210000,
-             "diff": 10000,
-             "returnValue": 0,
-             "diffReturn": 0
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": {
-       "tong": {
-        "rev": 1130000,
-        "ret": 42000,
-        "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
-        "nInv": 2,
-        "nCust": 1,
-        "avg": 544000
-       },
-       "theo_nv": {
-        "nv.a@e2e.vn": {
-         "rev": 920000,
-         "ret": 42000,
-         "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 878000
-        },
-        "nv.b@e2e.vn": {
-         "rev": 210000,
-         "ret": 0,
-         "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 210000
-        }
-       },
-       "gia_von_xuat": 915000,
-       "nv_reports_sales": [
-        {
-         "id": "nv.a@e2e.vn",
-         "orders": 1,
-         "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "orders": 1,
-         "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
-        }
-       ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
-       "thu_tu_hd": [
-        "HD-ML-A",
-        "HD-ML-B"
-       ],
-       "nv_phieu_tra": {
-        "TR-ML-1": "nv.a@e2e.vn"
-       },
-       "dong": [
-        {
-         "loai": 1,
-         "ct": "HD-ML-A",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 48,
-         "tien": 920000,
-         "gia_von": 720000,
-         "giam_don": 20000,
-         "niem_yet": 960000,
-         "tien_tt": 940000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-ML-B",
-         "sp": "ML1",
-         "nv": "nv.b@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 10,
-         "tien": 210000,
-         "gia_von": 150000,
-         "giam_don": 0,
-         "niem_yet": 200000,
-         "tien_tt": 210000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "TR-ML-1",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 2,
-         "tien": 42000,
-         "gia_von": 30000,
+         "gia_von": 25000,
          "giam_don": 0,
          "niem_yet": 40000,
          "tien_tt": 42000,
@@ -40703,6 +38735,7 @@
         {
          "sl": 58,
          "tien": 870000,
+         "sl_gia": 58,
          "product_id": "ML1"
         }
        ],
@@ -40937,8 +38970,8 @@
         "rev": 1130000,
         "ret": 42000,
         "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
+        "cost": 700000,
+        "gp": 388000,
         "nInv": 2,
         "nCust": 1,
         "avg": 544000
@@ -40948,8 +38981,8 @@
          "rev": 920000,
          "ret": 42000,
          "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
+         "cost": 575000,
+         "gp": 303000,
          "nInv": 1,
          "nCust": 1,
          "avg": 878000
@@ -40958,41 +38991,29 @@
          "rev": 210000,
          "ret": 0,
          "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
+         "cost": 125000,
+         "gp": 85000,
          "nInv": 1,
          "nCust": 1,
          "avg": 210000
         }
        },
-       "gia_von_xuat": 870000,
        "nv_reports_sales": [
         {
          "id": "nv.a@e2e.vn",
          "orders": 1,
          "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
+         "cogs": 575000,
+         "profit": 303000
         },
         {
          "id": "nv.b@e2e.vn",
          "orders": 1,
          "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
+         "cogs": 125000,
+         "profit": 85000
         }
        ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
        "thu_tu_hd": [
         "HD-ML-A",
         "HD-ML-B"
@@ -41010,7 +39031,7 @@
          "ngay": "2026-09-29",
          "sl": 48,
          "tien": 920000,
-         "gia_von": 720000,
+         "gia_von": 600000,
          "giam_don": 20000,
          "niem_yet": 900000,
          "tien_tt": 940000,
@@ -41025,7 +39046,7 @@
          "ngay": "2026-09-29",
          "sl": 10,
          "tien": 210000,
-         "gia_von": 150000,
+         "gia_von": 125000,
          "giam_don": 0,
          "niem_yet": 200000,
          "tien_tt": 210000,
@@ -41040,239 +39061,7 @@
          "ngay": "2026-09-29",
          "sl": 2,
          "tien": 42000,
-         "gia_von": 30000,
-         "giam_don": 0,
-         "niem_yet": 40000,
-         "tien_tt": 42000,
-         "thieu_gv": false
-        }
-       ],
-       "sl_mat_hang": {
-        "ML1": {
-         "sl": 58,
-         "chu": "2 thùng 10 hộp"
-        }
-       },
-       "hang_ban_nv": [
-        {
-         "id": "nv.a@e2e.vn",
-         "qty": 48,
-         "sl_hien": "48",
-         "don_vi": "đơn vị",
-         "listed": 900000,
-         "revenue": 920000,
-         "diff": 40000,
-         "docDiscount": 20000,
-         "thueLamTron": 0,
-         "returnQty": 2,
-         "sl_tra_hien": "2",
-         "returnValue": 42000,
-         "returnListed": 40000,
-         "diffReturn": -2000,
-         "netRevenue": 878000,
-         "diffNet": 38000,
-         "tongChenh": 18000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 48,
-           "listed": 900000,
-           "revenue": 940000,
-           "diff": 40000,
-           "returnQty": 2,
-           "returnValue": 42000,
-           "diffReturn": -2000,
-           "donVi": [
-            {
-             "unit": "thùng",
-             "heSo": 24,
-             "qty": 2,
-             "returnQty": 0,
-             "giaBang": 450000,
-             "giaBan": 470000,
-             "listed": 900000,
-             "revenue": 940000,
-             "diff": 40000,
-             "returnValue": 0,
-             "diffReturn": 0
-            },
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 0,
-             "returnQty": 2,
-             "giaBang": 20000,
-             "giaBan": null,
-             "listed": 0,
-             "revenue": 0,
-             "diff": 0,
-             "returnValue": 42000,
-             "diffReturn": -2000
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "qty": 10,
-         "sl_hien": "10",
-         "don_vi": "đơn vị",
-         "listed": 200000,
-         "revenue": 210000,
-         "diff": 10000,
-         "docDiscount": 0,
-         "thueLamTron": 0,
-         "returnQty": 0,
-         "sl_tra_hien": "0",
-         "returnValue": 0,
-         "returnListed": 0,
-         "diffReturn": 0,
-         "netRevenue": 210000,
-         "diffNet": 10000,
-         "tongChenh": 10000,
-         "products": [
-          {
-           "sku": "ML1",
-           "qty": 10,
-           "listed": 200000,
-           "revenue": 210000,
-           "diff": 10000,
-           "returnQty": 0,
-           "returnValue": 0,
-           "diffReturn": 0,
-           "donVi": [
-            {
-             "unit": "hộp",
-             "heSo": 1,
-             "qty": 10,
-             "returnQty": 0,
-             "giaBang": 20000,
-             "giaBan": 21000,
-             "listed": 200000,
-             "revenue": 210000,
-             "diff": 10000,
-             "returnValue": 0,
-             "diffReturn": 0
-            }
-           ]
-          }
-         ]
-        }
-       ]
-      }
-     },
-     "mong_frappe": {
-      "ok": true,
-      "kq": {
-       "tong": {
-        "rev": 1130000,
-        "ret": 42000,
-        "net": 1088000,
-        "cost": 840000,
-        "gp": 248000,
-        "nInv": 2,
-        "nCust": 1,
-        "avg": 544000
-       },
-       "theo_nv": {
-        "nv.a@e2e.vn": {
-         "rev": 920000,
-         "ret": 42000,
-         "net": 878000,
-         "cost": 690000,
-         "gp": 188000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 878000
-        },
-        "nv.b@e2e.vn": {
-         "rev": 210000,
-         "ret": 0,
-         "net": 210000,
-         "cost": 150000,
-         "gp": 60000,
-         "nInv": 1,
-         "nCust": 1,
-         "avg": 210000
-        }
-       },
-       "gia_von_xuat": 915000,
-       "nv_reports_sales": [
-        {
-         "id": "nv.a@e2e.vn",
-         "orders": 1,
-         "revenue": 878000,
-         "cogs": 690000,
-         "profit": 188000
-        },
-        {
-         "id": "nv.b@e2e.vn",
-         "orders": 1,
-         "revenue": 210000,
-         "cogs": 150000,
-         "profit": 60000
-        }
-       ],
-       "gia_von_co_so": {
-        "ML1": 15000
-       },
-       "gia_von_tra": {
-        "TR-ML-1": {
-         "total": 30000,
-         "byProduct": {
-          "ML1": 30000
-         }
-        }
-       },
-       "thu_tu_hd": [
-        "HD-ML-A",
-        "HD-ML-B"
-       ],
-       "nv_phieu_tra": {
-        "TR-ML-1": "nv.a@e2e.vn"
-       },
-       "dong": [
-        {
-         "loai": 1,
-         "ct": "HD-ML-A",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 48,
-         "tien": 920000,
-         "gia_von": 720000,
-         "giam_don": 20000,
-         "niem_yet": 900000,
-         "tien_tt": 940000,
-         "thieu_gv": false
-        },
-        {
-         "loai": 1,
-         "ct": "HD-ML-B",
-         "sp": "ML1",
-         "nv": "nv.b@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 10,
-         "tien": 210000,
-         "gia_von": 150000,
-         "giam_don": 0,
-         "niem_yet": 200000,
-         "tien_tt": 210000,
-         "thieu_gv": false
-        },
-        {
-         "loai": -1,
-         "ct": "TR-ML-1",
-         "sp": "ML1",
-         "nv": "nv.a@e2e.vn",
-         "kh": "0912000001",
-         "ngay": "2026-09-29",
-         "sl": 2,
-         "tien": 42000,
-         "gia_von": 30000,
+         "gia_von": 25000,
          "giam_don": 0,
          "niem_yet": 40000,
          "tien_tt": 42000,

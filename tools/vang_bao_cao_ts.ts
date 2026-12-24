@@ -13,8 +13,7 @@
  *  - SL mặt hàng dạng "2 thùng 10 hộp": `tachDonVi` + `chuDonVi` (lib/orders/pick-list.ts); phần tổng hợp NV: `hienTongSL` + `DON_VI_TONG`.
  *  - /reports/sales tab Nhân viên (soát VB-E02 — màn được kiểm, KHÔNG phải /bao-cao/ban-hang): CHÉP đúng useMemo `employeeRows` của
  *    app/(dashboard)/reports/sales/page.tsx:504-552 (không lọc; đầu vào = `docSoBanKy` — mot.hd / mot.dongHd đã bỏ dòng đổi / mot.tra /
- *    mot.giaVonTra / mot.giaVonCoSo; productMap từ products(id, base_unit, primary_supplier_id, units)) rồi gọi nguyên `congLoiNhuanNhanVien`
- *    + `soLuongCoSoDongHd`; `nvPhieuTra` = `nhanVienPhieuTra(returns, invoices)` như :489.
+ *    bảng giá nhập; giá vốn theo GIÁ NHẬP — mig 266: `soGiaVon` / `giaVonCacDong` / `giaVonTraTheoPhieu`) rồi gọi nguyên `congLoiNhuanNhanVien`; `nvPhieuTra` = `nhanVienPhieuTra(returns, invoices)` như :489.
  *  - Báo cáo tổng hợp › Kho, XNT (soát VB-E08 — lớp lỗi S13: `ref_order_ids` chuỗi '[]' làm xuất lẻ / trả NCC thành "Xuất bán"): CHÉP vòng
  *    phân loại của `napBienDong` (lib/bao-cao/nap-kho.ts:216-236 — hàm gốc đọc Supabase) trên phiếu kho + dòng do bộ sinh đọc, rồi gọi nguyên
  *    `tinhXnt` với tồn hiện tại theo lô (như man-kho.tsx:169-177).
@@ -23,10 +22,11 @@ import { readFileSync } from "node:fs"
 import { tuMotLuot, dungDongBan } from "@/lib/bao-cao/nap-ban-hang"
 import { congBan, danhMucRong } from "@/lib/bao-cao/cong"
 import { nhanVienPhieuTra, congHangBanNhanVien, chotTienChungTu, congLoiNhuanNhanVien } from "@/lib/analytics/hang-ban-nhan-vien"
-import { giamGiaHoaDon, soLuongCoSoDongHd } from "@/lib/analytics/sales"
+import { giamGiaHoaDon } from "@/lib/analytics/sales"
 import { tachDonVi, chuDonVi } from "@/lib/orders/pick-list"
 import { hienTongSL, DON_VI_TONG } from "@/lib/analytics/sl-theo-don-vi"
 import { soLuongCoSoDongKho, vnDateOf } from "@/lib/analytics/sales"
+import { giaVonCacDong, giaVonTraTheoPhieu, soGiaVon } from "@/lib/analytics/gia-von-nhap"
 import { tinhXnt, type BienDong, type LoaiBienDong } from "@/lib/bao-cao/nap-kho"
 
 type SpTho = {
@@ -37,6 +37,8 @@ type SpTho = {
 	primary_supplier_id?: string | null
 	base_unit: string | null
 	sell_price?: number | string | null
+	cost_price?: number | string | null
+	gia_nhap?: { unit_name: string; price: number | string }[] | null
 	units?: { unit_name: string; conversion: number | string }[] | null
 	price_lists?: { unit_name: string; price: number | string; group_id: string | null }[] | null
 }
@@ -93,6 +95,8 @@ function danhMucSp(sp: SpTho[]) {
 			donVi,
 			giaBan: Number(p.sell_price) || 0,
 			bangGia: (p.price_lists || []).filter((g) => !g.group_id).map((g) => ({ ten: g.unit_name, gia: Number(g.price) || 0 })),
+			giaNhap: (p.gia_nhap ?? []).map((g) => ({ unit_name: g.unit_name, price: Number(g.price) || 0 })),
+			giaVonMacDinh: Number(p.cost_price) || 0,
 		} as never)
 	}
 	return dm
@@ -107,8 +111,6 @@ function mot(ca: Ca) {
 		dongHd: tho.dongHd,
 		tra: tho.tra.map((r) => ({ ...r, ...(tho.traThem.get(r.id) ?? {}) })) as never,
 		dongTra: tho.dongTra,
-		giaVonCoSo: tho.giaVonCoSo,
-		giaVonTra: tho.giaVonTra,
 		nvTra,
 		dm,
 	})
@@ -172,22 +174,15 @@ function mot(ca: Ca) {
 		a.push(l)
 		lineByInvoice.set(l.invoice_id, a)
 	}
-	const productMap = new Map(ca.san_pham.map((p) => [p.id, { id: p.id, base_unit: p.base_unit, primary_supplier_id: p.primary_supplier_id ?? null,
-		units: p.units ?? [] }]))
-	const avgCost = tho.giaVonCoSo
-	const giaVonHoaDon = (invoiceId: string) => {
-		let cogs = 0
-		for (const l of lineByInvoice.get(invoiceId) || []) {
-			cogs += soLuongCoSoDongHd(l as never, productMap.get(l.product_id) as never) * (avgCost.get(l.product_id) || 0)
-		}
-		return cogs
-	}
+	const soGv = soGiaVon(ca.san_pham as never, new Map(ca.san_pham.map((p) => [p.id, (p.gia_nhap ?? []).map((g) => ({ unit_name: g.unit_name,
+		price: Number(g.price) || 0 }))])) as never)
+	const giaVonHoaDon = (invoiceId: string) => giaVonCacDong(lineByInvoice.get(invoiceId) as never, soGv)
 	const nvReportsSales = congLoiNhuanNhanVien({
 		hoaDon: tho.hd as never,
 		giaVonHoaDon,
 		phieuTra: tho.tra as never,
 		nvPhieuTra: nvTra,
-		giaVonTra: tho.giaVonTra,
+		giaVonTra: giaVonTraTheoPhieu(tho.dongTra as never, soGv),
 		matHangQua: undefined,
 	}).map((r) => ({ id: r.id, orders: r.orders, revenue: r.revenue, cogs: r.cogs, profit: r.profit }))
 
@@ -195,9 +190,6 @@ function mot(ca: Ca) {
 		ma: ca.ma,
 		tong: congBan(out.dong),
 		theo_nv: theoNv,
-		gia_von_xuat: tho.giaVonXuat,
-		gia_von_co_so: Object.fromEntries(tho.giaVonCoSo),
-		gia_von_tra: Object.fromEntries([...tho.giaVonTra].map(([k, v]) => [k, { total: v.total, byProduct: Object.fromEntries(v.byProduct) }])),
 		thu_tu_hd: tho.hd.map((h) => h.id),
 		nv_phieu_tra: Object.fromEntries(nvTra),
 		dong: out.dong.map((l) => ({

@@ -1,4 +1,5 @@
 /** Điểm vào của portal nppsale trên Frappe: React Router dưới basename "/nppsale" (route sinh từ src/app bằng scripts/tao-route.mjs). */
+import "./phong-chu.css"
 import { createRoot } from "react-dom/client"
 import { createBrowserRouter, RouterProvider } from "react-router-dom"
 import { routes } from "./routes.generated"

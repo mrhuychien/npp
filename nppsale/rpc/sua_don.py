@@ -53,7 +53,7 @@ CHUYEN = {  # check_order_status_transition (mig 124 / 217)
 	"closed": ("partially_invoiced", "submitted", "completed"),
 }
 _COT_DONG = {"product_id": "hang", "unit_name": "don_vi", "quantity": "sl", "unit_price": "gia", "line_discount": "giam",
-	"conversion_factor": "he_so", "note": "ghi_chu", "vat_rate": "thue"}
+	"conversion_factor": "he_so", "note": "ghi_chu", "vat_rate": "thue", "discount_pct": "pct", "gross_unit_price": "gia_goc"}
 _COT_DONG_BO_QUA = {"id", "line_total", "batch_id", "sort_order", "created_at", "org_id"}
 
 
@@ -89,7 +89,8 @@ def _giam_hien_tai(so) -> int:
 
 def _dong_cua(r) -> dict:
 	return {"hang": r.item_code, "don_vi": r.uom, "sl": flt(r.qty), "gia": flt(r.rate), "giam": flt(r.npp_giam_dong),
-		"he_so": flt(r.conversion_factor), "ghi_chu": r.additional_notes or None, "thue": r.npp_thue_suat}
+		"he_so": flt(r.conversion_factor), "ghi_chu": r.additional_notes or None, "thue": r.npp_thue_suat,
+		"pct": flt(r.npp_giam_pct) or None, "gia_goc": flt(r.npp_gia_truoc_giam) or None}
 
 
 def _kiem_thue(d: dict):
@@ -104,6 +105,12 @@ def _kiem_thue(d: dict):
 	if x < 0 or x > 1:
 		raise LoiCong("23514", 'new row for relation "sales_order_lines" violates check constraint "sales_order_lines_vat_rate_check"')
 	d["thue"] = x
+
+
+def _kiem_pct(pct, bang: str, gia_goc=None):
+	"""CHECK …_discount_pct_check (mig 268): NULL hoặc 0 < % ≤ 100 (cột numeric(5,2)); giá trước giảm không âm."""
+	if (pct is not None and not 0 < round(flt(pct), 2) <= 100) or (gia_goc is not None and flt(gia_goc) < 0):
+		raise LoiCong("23514", f'new row for relation "{bang}" violates check constraint "{bang}_discount_pct_check"')
 
 
 def _kiem_hang_ton_tai(ds: list[dict]):
@@ -147,7 +154,7 @@ def them_dong(ds: list[dict], nc) -> list[str]:
 			"hang": _chu(gt.get("product_id")), "don_vi": _chu(gt.get("unit_name")), "sl": _so(gt.get("quantity")),
 			"gia": _so(gt.get("unit_price")), "giam": _so(gt.get("line_discount"), 0) or 0,
 			"he_so": _so(gt.get("conversion_factor"), 1) if gt.get("conversion_factor") is not None else 1,
-			"ghi_chu": _chu(gt.get("note")), "thue": gt.get("vat_rate"),
+			"ghi_chu": _chu(gt.get("note")), "thue": gt.get("vat_rate"), "pct": _so(gt.get("discount_pct")), "gia_goc": _so(gt.get("gross_unit_price")),
 		}
 		_don_vi_rong(d)
 		if so is not None:
@@ -159,6 +166,7 @@ def them_dong(ds: list[dict], nc) -> list[str]:
 		if so is None or not _ghi_duoc_dong(nc, so):
 			raise _rls("sales_order_lines")
 		_kiem_thue(d)
+		_kiem_pct(d["pct"], "sales_order_lines", d["gia_goc"])
 		d["gia_bang"] = gia_bang
 		moi.append((so, d))
 	_kiem_hang_ton_tai([d for _so_, d in moi])
@@ -195,7 +203,7 @@ def sua_dong(gt: dict, ids: list[str], nc) -> list[str]:
 		d = dict(cu)
 		for k, v in gt.items():
 			if k in _COT_DONG:
-				d[_COT_DONG[k]] = _so(v) if _COT_DONG[k] in ("sl", "gia", "giam", "he_so") else (v if k == "vat_rate" else _chu(v))
+				d[_COT_DONG[k]] = _so(v) if _COT_DONG[k] in ("sl", "gia", "giam", "he_so", "pct", "gia_goc") else (v if k == "vat_rate" else _chu(v))
 		if "line_discount" in gt and gt["line_discount"] is None:
 			d["giam"] = 0
 		if "conversion_factor" in gt and gt["conversion_factor"] is None:
@@ -213,6 +221,7 @@ def sua_dong(gt: dict, ids: list[str], nc) -> list[str]:
 			L.kiem_dong(d["sl"], d["gia"], d["giam"], q=q, gia_bang=gia_bang,
 				cu={"sl": cu["sl"], "gia": cu["gia"], "giam_dong": cu["giam"]} if cung else None)
 		_kiem_thue(d)
+		_kiem_pct(d["pct"], "sales_order_lines", d["gia_goc"])
 		d["gia_bang"] = gia_bang
 		da_sua.append((so, r, cu, d))
 	_kiem_hang_ton_tai([d for *_x, d in da_sua])
@@ -267,7 +276,7 @@ def xoa_dong(ids: list[str], nc) -> list[str]:
 
 # ------------------------------------------------------------------------------------------------ sales_orders
 _COT_DAU = {"customer_id", "payment_terms", "expected_delivery", "subtotal", "vat", "total", "notes", "status", "approval_reason",
-	"sales_user_id", "cancel_reason", "cancelled_at", "cancelled_by", "order_date", "discount"}
+	"sales_user_id", "cancel_reason", "cancelled_at", "cancelled_by", "order_date", "discount", "discount_pct"}
 _COT_DAU_BO_QUA = {"id", "org_id", "order_code", "order_seq", "edit_no", "created_at", "created_by", "updated_at", "tim_kd",
 	"client_request_id", "approved_by", "approved_at", "current_workflow_stage", "merged_into", "submitted_at", "completed_at",
 	"completed_by", "closed_at", "closed_by"}
@@ -351,6 +360,11 @@ def sua_dau_don(gt: dict, ids: list[str], nc) -> list[str]:
 				doi["npp_huy_luc"] = now_datetime()
 		if nguoi != so.npp_nhan_vien:
 			doi["npp_nhan_vien"] = nguoi
+		if "discount_pct" in gt:  # % giảm cả đơn như đã gõ (mig 268) — chỉ để hiện, không tính là một lần sửa
+			pct = _so(gt["discount_pct"])
+			_kiem_pct(pct, "sales_orders")
+			if flt(pct) != flt(so.npp_giam_pct):
+				doi["npp_giam_pct"] = flt(pct)
 		tien = {"subtotal", "vat", "total"} & set(gt)
 		if tien:
 			sub = _so(gt.get("subtotal"), 0) if "subtotal" in gt else sub_cu

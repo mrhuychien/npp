@@ -323,6 +323,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -332,9 +333,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -344,9 +347,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -372,6 +377,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -502,6 +508,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 30400,
        "dong": [
         {
@@ -511,9 +518,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 380000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -539,6 +548,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -663,6 +673,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 36800,
        "dong": [
         {
@@ -672,9 +683,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 230000,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 460000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -700,6 +713,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -840,6 +854,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 1260,
        "dong": [
         {
@@ -849,9 +864,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 9500,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -861,9 +878,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -889,6 +908,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -1024,6 +1044,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 1520,
        "dong": [
         {
@@ -1033,9 +1054,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -1061,6 +1084,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -1202,6 +1226,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2520,
        "dong": [
         {
@@ -1211,9 +1236,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -1223,9 +1250,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 10000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -1251,6 +1280,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -1375,6 +1405,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 18240,
        "dong": [
         {
@@ -1384,9 +1415,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 228000,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 228000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -1412,6 +1445,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -1536,6 +1570,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 18240,
        "dong": [
         {
@@ -1545,9 +1580,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 228000,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 228000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -1573,6 +1610,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -1694,6 +1732,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 4560,
        "dong": [
         {
@@ -1703,9 +1742,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 57000,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 57000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -1731,6 +1772,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -1852,6 +1894,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 1520,
        "dong": [
         {
@@ -1861,9 +1904,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -1889,6 +1934,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -2001,6 +2047,7 @@
     "ct": {
      "hd": null,
      "don": {
+      "pct": null,
       "status": "submitted",
       "lich_su": [
        [
@@ -2097,6 +2144,7 @@
     "ct": {
      "hd": null,
      "don": {
+      "pct": null,
       "status": "submitted",
       "lich_su": [
        [
@@ -2193,6 +2241,7 @@
     "ct": {
      "hd": null,
      "don": {
+      "pct": null,
       "status": "submitted",
       "lich_su": [
        [
@@ -2301,6 +2350,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 68400,
        "dong": [
         {
@@ -2310,9 +2360,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 855000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -2338,6 +2390,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -2478,6 +2531,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -2487,9 +2541,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -2499,9 +2555,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -2527,6 +2585,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -2654,6 +2713,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 1520,
        "dong": [
         {
@@ -2663,9 +2723,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -2691,6 +2753,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -2831,6 +2894,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -2840,9 +2904,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -2852,9 +2918,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -2880,6 +2948,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -3028,6 +3097,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 1450,
        "dong": [
         {
@@ -3037,9 +3107,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.05,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -3049,9 +3121,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -3077,6 +3151,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -3225,6 +3300,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay+27",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -3234,9 +3310,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -3246,9 +3324,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -3274,6 +3354,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -3406,6 +3487,7 @@
     "ct": {
      "hd": null,
      "don": {
+      "pct": null,
       "status": "submitted",
       "lich_su": [
        [
@@ -3522,6 +3604,7 @@
     "ct": {
      "hd": null,
      "don": {
+      "pct": null,
       "status": "submitted",
       "lich_su": [
        [
@@ -3638,6 +3721,7 @@
     "ct": {
      "hd": null,
      "don": {
+      "pct": null,
       "status": "submitted",
       "lich_su": [
        [
@@ -3766,6 +3850,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -3775,9 +3860,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -3787,9 +3874,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -3815,6 +3904,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -3947,6 +4037,7 @@
     "ct": {
      "hd": null,
      "don": {
+      "pct": null,
       "status": "draft",
       "lich_su": null,
       "dong_don": [
@@ -4090,6 +4181,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -4099,9 +4191,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -4111,9 +4205,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -4139,6 +4235,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -4269,6 +4366,7 @@
     "ct": {
      "hd": null,
      "don": {
+      "pct": null,
       "status": "submitted",
       "lich_su": [
        [
@@ -4384,6 +4482,7 @@
     "ct": {
      "hd": null,
      "don": {
+      "pct": null,
       "status": "submitted",
       "lich_su": [
        [
@@ -4520,6 +4619,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -4529,9 +4629,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -4541,9 +4643,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -4561,6 +4665,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "cancelled",
       "lich_su": [
        [
@@ -4713,6 +4818,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 30400,
        "dong": [
         {
@@ -4722,9 +4828,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 380000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -4742,6 +4850,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "cancelled",
       "lich_su": [
        [
@@ -4895,6 +5004,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 760,
        "dong": [
         {
@@ -4904,9 +5014,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 9500,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -4924,6 +5036,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "cancelled",
       "lich_su": [
        [
@@ -5092,6 +5205,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -5101,9 +5215,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -5113,9 +5229,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -5141,6 +5259,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -5295,6 +5414,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -5304,9 +5424,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -5316,9 +5438,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -5344,6 +5468,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -5506,6 +5631,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -5515,9 +5641,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -5527,9 +5655,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -5547,6 +5677,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "cancelled",
       "lich_su": [
        [
@@ -5733,6 +5864,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -5742,9 +5874,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -5754,9 +5888,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -5774,6 +5910,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "cancelled",
       "lich_su": [
        [
@@ -5952,6 +6089,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -5961,9 +6099,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -5973,9 +6113,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -6006,6 +6148,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2780,
        "dong": [
         {
@@ -6015,9 +6158,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 28500,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -6027,9 +6172,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -6055,6 +6202,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -6231,6 +6379,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -6240,9 +6389,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -6252,9 +6403,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -6280,6 +6433,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 1520,
        "dong": [
         {
@@ -6289,9 +6443,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -6317,6 +6473,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -6495,6 +6652,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 1520,
        "dong": [
         {
@@ -6504,9 +6662,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -6537,6 +6697,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 6320,
        "dong": [
         {
@@ -6546,9 +6707,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -6558,9 +6721,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 48000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 48000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -6586,6 +6751,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -6770,6 +6936,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 1260,
        "dong": [
         {
@@ -6779,9 +6946,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 9500,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -6791,9 +6960,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -6824,6 +6995,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -6833,9 +7005,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -6845,9 +7019,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -6873,6 +7049,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -7056,6 +7233,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -7065,9 +7243,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -7077,9 +7257,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -7110,6 +7292,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 1940,
        "dong": [
         {
@@ -7119,9 +7302,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9000,
+         "pct": null,
          "giam": 500,
          "thue": 0.08,
          "tien": 18000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -7131,9 +7316,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -7159,6 +7346,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -7344,6 +7532,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay+27",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -7353,9 +7542,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -7365,9 +7556,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -7398,6 +7591,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay+27",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -7407,9 +7601,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -7419,9 +7615,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -7447,6 +7645,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -7636,6 +7835,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay+27",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -7645,9 +7845,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -7657,9 +7859,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -7690,6 +7894,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay+6",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -7699,9 +7904,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -7711,9 +7918,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -7739,6 +7948,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -7908,6 +8118,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 18400,
        "dong": [
         {
@@ -7917,9 +8128,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 230000,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 230000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -7950,6 +8163,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 36800,
        "dong": [
         {
@@ -7959,9 +8173,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 230000,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 460000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -7987,6 +8203,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -8182,6 +8399,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -8191,9 +8409,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -8203,9 +8423,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -8241,6 +8463,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 6580,
        "dong": [
         {
@@ -8250,9 +8473,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -8262,9 +8487,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -8274,9 +8501,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 57000,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 57000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -8302,6 +8531,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -8485,6 +8715,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 1520,
        "dong": [
         {
@@ -8494,9 +8725,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -8527,6 +8760,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 6080,
        "dong": [
         {
@@ -8536,9 +8770,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -8548,9 +8784,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 57000,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 57000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -8576,6 +8814,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -8740,6 +8979,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 18240,
        "dong": [
         {
@@ -8749,9 +8989,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 228000,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 228000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -8777,6 +9019,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 18000,
        "dong": [
         {
@@ -8786,9 +9029,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 225000,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 225000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -8814,6 +9059,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -9010,6 +9256,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -9019,9 +9266,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -9031,9 +9280,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -9064,6 +9315,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2780,
        "dong": [
         {
@@ -9073,9 +9325,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 28500,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -9085,9 +9339,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -9118,6 +9374,7 @@
        ],
        "ma": "HD-0001-2",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 1260,
        "dong": [
         {
@@ -9127,9 +9384,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 9500,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -9139,9 +9398,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -9167,6 +9428,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -9366,6 +9628,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -9375,9 +9638,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -9387,9 +9652,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -9420,6 +9687,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2520,
        "dong": [
         {
@@ -9429,9 +9697,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -9441,9 +9711,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 10000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -9469,6 +9741,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -9651,6 +9924,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -9660,9 +9934,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -9672,9 +9948,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -9700,6 +9978,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -9872,6 +10151,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -9881,9 +10161,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -9893,9 +10175,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -9913,6 +10197,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "cancelled",
       "lich_su": [
        [
@@ -10095,6 +10380,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -10104,9 +10390,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -10116,9 +10404,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -10144,6 +10434,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -10310,6 +10601,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -10319,9 +10611,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -10331,9 +10625,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -10359,6 +10655,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -10531,6 +10828,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -10540,9 +10838,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -10552,9 +10852,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -10585,6 +10887,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2780,
        "dong": [
         {
@@ -10594,9 +10897,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 28500,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -10606,9 +10911,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -10626,6 +10933,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "cancelled",
       "lich_su": [
        [
@@ -10810,6 +11118,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -10819,9 +11128,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -10831,9 +11142,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -10859,6 +11172,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -11012,6 +11326,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -11021,9 +11336,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -11033,9 +11350,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -11061,6 +11380,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -11214,6 +11534,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -11223,9 +11544,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -11235,9 +11558,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -11263,6 +11588,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -11418,6 +11744,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -11427,9 +11754,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -11439,9 +11768,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -11467,6 +11798,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -11622,6 +11954,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -11631,9 +11964,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -11643,9 +11978,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -11671,6 +12008,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -11826,6 +12164,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -11835,9 +12174,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -11847,9 +12188,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -11875,6 +12218,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -12030,6 +12374,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -12039,9 +12384,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -12051,9 +12398,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -12079,6 +12428,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -12234,6 +12584,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -12243,9 +12594,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -12255,9 +12608,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -12283,6 +12638,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -12438,6 +12794,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -12447,9 +12804,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -12459,9 +12818,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -12487,6 +12848,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -12648,6 +13010,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -12657,9 +13020,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -12669,9 +13034,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -12689,6 +13056,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "cancelled",
       "lich_su": [
        [
@@ -12864,6 +13232,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -12873,9 +13242,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -12885,9 +13256,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -12913,6 +13286,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -13084,6 +13458,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -13093,9 +13468,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -13105,9 +13482,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -13138,6 +13517,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -13147,9 +13527,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -13159,9 +13541,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -13187,6 +13571,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -13357,6 +13742,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -13366,9 +13752,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -13378,9 +13766,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -13406,6 +13796,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -13578,6 +13969,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -13587,9 +13979,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": false
         },
         {
@@ -13599,9 +13993,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": false
         }
        ],
@@ -13632,6 +14028,7 @@
        ],
        "ma": "HD-0001-1",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2780,
        "dong": [
         {
@@ -13641,9 +14038,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 28500,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -13653,9 +14052,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -13681,6 +14082,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -13860,6 +14262,7 @@
        ],
        "ma": "HD-0001",
        "han": "@hom_nay",
+       "pct": null,
        "vat": 2020,
        "dong": [
         {
@@ -13869,9 +14272,11 @@
          "sp": "VTD-P1",
          "doi": false,
          "gia": 9500,
+         "pct": null,
          "giam": 0,
          "thue": 0.08,
          "tien": 19000,
+         "gia_goc": null,
          "noi_don": true
         },
         {
@@ -13881,9 +14286,11 @@
          "sp": "VTD-P2",
          "doi": false,
          "gia": 5000,
+         "pct": null,
          "giam": 0,
          "thue": 0.1,
          "tien": 5000,
+         "gia_goc": null,
          "noi_don": true
         }
        ],
@@ -13909,6 +14316,7 @@
       }
      ],
      "don": {
+      "pct": null,
       "status": "completed",
       "lich_su": [
        [
@@ -13958,6 +14366,3109 @@
      ],
      "thong_bao": {
       "order_completed": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_don_pct_xuat_vang_khoa",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_giam",
+     "p": {
+      "client_request_id": "436b44ac-27bf-58e4-a1d5-761b7a19dc55",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 22800,
+       "vat": 2020,
+       "total": 24820,
+       "discount_pct": 5
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {}
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": 5.0,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 24820,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_giam",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 24820
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 22800,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      }
+     ],
+     "don": {
+      "pct": 5.0,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_don_pct_giao_thieu",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_giam",
+     "p": {
+      "client_request_id": "5f21ad3e-f3c7-53f1-af9d-149d9185df52",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 22800,
+       "vat": 2020,
+       "total": 24820,
+       "discount_pct": 5
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {
+        "quantity": 1
+       }
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {}
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         1.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": 5.0,
+       "vat": 1260,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 9500,
+         "gia_goc": null,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 15035,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_giam",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 15035
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 13775,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      }
+     ],
+     "don": {
+      "pct": 5.0,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        1.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 29.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_don_tien_xuat_vang_khoa",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_giam",
+     "p": {
+      "client_request_id": "1941f1db-032e-5160-9ac7-6fdc31dd027e",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 22800,
+       "vat": 2020,
+       "total": 24820
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {}
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": null,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 24820,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_giam",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 24820
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 22800,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      }
+     ],
+     "don": {
+      "pct": null,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_don_bo_giam",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_giam",
+     "p": {
+      "client_request_id": "836da611-156f-5198-a93c-1ebcb44d11b9",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 22800,
+       "vat": 2020,
+       "total": 24820,
+       "discount_pct": 5
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {
+      "discount": 0
+     }
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": null,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 26020,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_giam",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 26020
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 24000,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      }
+     ],
+     "don": {
+      "pct": 5.0,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_don_gui_dung_so_mang_pct",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_giam",
+     "p": {
+      "client_request_id": "9c93628c-399b-5258-b6f9-4350db22b5cf",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 22800,
+       "vat": 2020,
+       "total": 24820,
+       "discount_pct": 5
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {
+      "discount": 1200
+     }
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": 5.0,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 24820,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_giam",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 24820
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 22800,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      }
+     ],
+     "don": {
+      "pct": 5.0,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_don_gui_so_khac_bo_pct",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_giam",
+     "p": {
+      "client_request_id": "e3d7fe0c-2499-525f-8c16-a6c2cfd25f95",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 22800,
+       "vat": 2020,
+       "total": 24820,
+       "discount_pct": 5
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {
+      "discount": 1000
+     }
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": null,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 25020,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_giam",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 25020
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 23000,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      }
+     ],
+     "don": {
+      "pct": 5.0,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_pct_gui_len_va_sai",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "718379c3-2113-505d-88a9-d8ade3d0c141",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 24000,
+       "vat": 2020,
+       "total": 26020
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {
+      "discount": 2400,
+      "discount_pct": 10
+     }
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {
+      "discount": 2400,
+      "discount_pct": "10.555"
+     }
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         0.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         0.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": 10.0,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": false
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 23620,
+       "status": "cancelled",
+       "cong_no": null,
+       "ghi_chu": null,
+       "huy_boi": "owner",
+       "subtotal": 21600,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "co_huy_luc": true,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_a"
+      },
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "pct": null,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 23620,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_a",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 23620
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 21600,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_a"
+      }
+     ],
+     "don": {
+      "pct": null,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ],
+       [
+        "completed",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 2,
+      "invoice_cancelled": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_dong_pct_theo_don",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_giam",
+     "p": {
+      "client_request_id": "f77ffb8f-e219-5fd5-8a34-5858f81e0efa",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 23050,
+       "vat": 1944,
+       "total": 24994
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9025,
+        "line_discount": 950,
+        "line_total": 18050,
+        "conversion_factor": 1,
+        "vat_rate": 0.08,
+        "discount_pct": 5,
+        "gross_unit_price": 9500
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {}
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": null,
+       "vat": 1944,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9025,
+         "pct": 5.0,
+         "giam": 950,
+         "thue": 0.08,
+         "tien": 18050,
+         "gia_goc": 9500,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 24994,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_giam",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 24994
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 23050,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      }
+     ],
+     "don": {
+      "pct": null,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_dong_doi_gia_bo_pct",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_giam",
+     "p": {
+      "client_request_id": "a5f7edff-fff4-50cb-ae28-83d46da65e24",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 23050,
+       "vat": 1944,
+       "total": 24994
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9025,
+        "line_discount": 950,
+        "line_total": 18050,
+        "conversion_factor": 1,
+        "vat_rate": 0.08,
+        "discount_pct": 5,
+        "gross_unit_price": 9500
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {
+        "unit_price": 9000
+       }
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {}
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": null,
+       "vat": 1940,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9000,
+         "pct": null,
+         "giam": 950,
+         "thue": 0.08,
+         "tien": 18000,
+         "gia_goc": null,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 24940,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_giam",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 24940
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 23000,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      }
+     ],
+     "don": {
+      "pct": null,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_dong_pct_gui_len",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_a",
+     "p": {
+      "client_request_id": "ea260799-df99-59b5-b74c-a672b19a86b9",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 24000,
+       "vat": 2020,
+       "total": 26020
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {
+        "unit_price": 8550,
+        "line_discount": 1900,
+        "discount_pct": 10,
+        "gross_unit_price": 9500
+       }
+      ],
+      [
+       1,
+       {
+        "discount_pct": 101,
+        "gross_unit_price": 5000
+       }
+      ]
+     ],
+     "p": {}
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": null,
+       "vat": 1868,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 8550,
+         "pct": 10.0,
+         "giam": 1900,
+         "thue": 0.08,
+         "tien": 17100,
+         "gia_goc": 9500,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 23968,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_a",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 23968
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 22100,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_a"
+      }
+     ],
+     "don": {
+      "pct": null,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_sua_hd_giu_pct",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_giam",
+     "p": {
+      "client_request_id": "784bcf0e-8505-5dc9-86d4-fc1057008520",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 22800,
+       "vat": 2020,
+       "total": 24820,
+       "discount_pct": 5
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {
+      "discount": 1200
+     }
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         0.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         0.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": 5.0,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": false
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 24820,
+       "status": "cancelled",
+       "cong_no": null,
+       "ghi_chu": null,
+       "huy_boi": "owner",
+       "subtotal": 22800,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "co_huy_luc": true,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      },
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         0.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         0.0
+        ]
+       ],
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "pct": 5.0,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": false
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 24820,
+       "status": "cancelled",
+       "cong_no": null,
+       "ghi_chu": null,
+       "huy_boi": "owner",
+       "subtotal": 22800,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001-1",
+       "co_huy_luc": true,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      },
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001-2",
+       "han": "@hom_nay",
+       "pct": 5.0,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 24820,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_giam",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 24820
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 22800,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      }
+     ],
+     "don": {
+      "pct": 5.0,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ],
+       [
+        "completed",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ],
+       [
+        "completed",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-2",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 3,
+      "invoice_cancelled": 2
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_sua_hd_doi_so_bo_pct",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_giam",
+     "p": {
+      "client_request_id": "005c340e-adb6-5a65-a5f6-92c94cb53a0a",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 22800,
+       "vat": 2020,
+       "total": 24820,
+       "discount_pct": 5
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {
+      "discount": 1300
+     }
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         0.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         0.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": 5.0,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": false
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 24820,
+       "status": "cancelled",
+       "cong_no": null,
+       "ghi_chu": null,
+       "huy_boi": "owner",
+       "subtotal": 22800,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "co_huy_luc": true,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      },
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "pct": null,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 24720,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_giam",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 24720
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 22700,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      }
+     ],
+     "don": {
+      "pct": 5.0,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ],
+       [
+        "completed",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 2,
+      "invoice_cancelled": 1
+     },
+     "tra_ve_huy": []
+    }
+   }
+  },
+  {
+   "ma": "ck_sua_hd_bo_giam",
+   "buoc": [
+    {
+     "buoc": "tao",
+     "nguoi": "sales_giam",
+     "p": {
+      "client_request_id": "1b4a6fcd-deef-5c0d-bb25-24b9cdef106b",
+      "order": {
+       "order_code": "TAM-1",
+       "customer_id": "@C1",
+       "payment_terms": "COD",
+       "expected_delivery": null,
+       "notes": null,
+       "status": "submitted",
+       "approval_reason": null,
+       "sales_user_id": null,
+       "subtotal": 22800,
+       "vat": 2020,
+       "total": 24820,
+       "discount_pct": 5
+      },
+      "lines": [
+       {
+        "product_id": "@P1",
+        "unit_name": "Lon",
+        "quantity": 2,
+        "unit_price": 9500,
+        "line_discount": 0,
+        "line_total": 19000,
+        "conversion_factor": 1,
+        "vat_rate": 0.08
+       },
+       {
+        "product_id": "@P2",
+        "unit_name": "Chai",
+        "quantity": 1,
+        "unit_price": 5000,
+        "line_discount": 0,
+        "line_total": 5000,
+        "conversion_factor": 1,
+        "vat_rate": 0.1
+       }
+      ],
+      "returns": null,
+      "return_lines": []
+     }
+    },
+    {
+     "buoc": "xuat",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {}
+    },
+    {
+     "buoc": "sua",
+     "nguoi": "owner",
+     "dong": [
+      [
+       0,
+       {}
+      ],
+      [
+       1,
+       {}
+      ]
+     ],
+     "p": {
+      "discount": 0
+     }
+    }
+   ],
+   "cho_ban_vuot_ton": false,
+   "mong": {
+    "buoc": [
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     },
+     {
+      "ok": true
+     }
+    ],
+    "ct": {
+     "hd": [
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         0.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         0.0
+        ]
+       ],
+       "ma": "HD-0001",
+       "han": "@hom_nay",
+       "pct": 5.0,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": false
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": false
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 24820,
+       "status": "cancelled",
+       "cong_no": null,
+       "ghi_chu": null,
+       "huy_boi": "owner",
+       "subtotal": 22800,
+       "huy_ly_do": "Lập lại hóa đơn HD-0001",
+       "co_huy_luc": true,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      },
+      {
+       "lo": [
+        [
+         "VTD-P1",
+         "L1-CU",
+         2.0
+        ],
+        [
+         "VTD-P2",
+         "L4-DAU",
+         1.0
+        ]
+       ],
+       "ma": "HD-0001-1",
+       "han": "@hom_nay",
+       "pct": null,
+       "vat": 2020,
+       "dong": [
+        {
+         "dv": "Lon",
+         "hs": 1.0,
+         "sl": 2,
+         "sp": "VTD-P1",
+         "doi": false,
+         "gia": 9500,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.08,
+         "tien": 19000,
+         "gia_goc": null,
+         "noi_don": true
+        },
+        {
+         "dv": "Chai",
+         "hs": 1.0,
+         "sl": 1,
+         "sp": "VTD-P2",
+         "doi": false,
+         "gia": 5000,
+         "pct": null,
+         "giam": 0,
+         "thue": 0.1,
+         "tien": 5000,
+         "gia_goc": null,
+         "noi_don": true
+        }
+       ],
+       "ngay": "@hom_nay",
+       "total": 26020,
+       "status": "posted",
+       "cong_no": [
+        {
+         "nv": "sales_giam",
+         "han": "@hom_nay",
+         "da_thu": 0,
+         "status": "open",
+         "so_tien": 26020
+        }
+       ],
+       "ghi_chu": null,
+       "huy_boi": null,
+       "subtotal": 24000,
+       "huy_ly_do": null,
+       "co_huy_luc": false,
+       "dieu_khoan": "COD",
+       "sales_user": "sales_giam"
+      }
+     ],
+     "don": {
+      "pct": 5.0,
+      "status": "completed",
+      "lich_su": [
+       [
+        "draft",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ],
+       [
+        "completed",
+        "submitted"
+       ],
+       [
+        "submitted",
+        "completed"
+       ]
+      ],
+      "dong_don": [
+       [
+        "VTD-P1",
+        "Lon",
+        2,
+        2.0
+       ],
+       [
+        "VTD-P2",
+        "Chai",
+        1,
+        1.0
+       ]
+      ],
+      "cancel_reason": null,
+      "co_cancelled_at": false,
+      "co_completed_at": true
+     },
+     "ton_lo": {
+      "L1-CU": 28.0,
+      "L4-DAU": 9.0,
+      "L3-CAN-DATE": 20.0,
+      "L5-DAU-DATE": 6.0,
+      "L2-MOI-HAN-SOM": 50.0
+     },
+     "tra_ve": [
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      },
+      {
+       "entry_id": true,
+       "short_qty": 0,
+       "invoice_id": true,
+       "invoice_code": "HD-0001-1",
+       "order_status": "completed",
+       "receivable_id": true,
+       "near_expiry_skipped": 1
+      }
+     ],
+     "thong_bao": {
+      "order_completed": 2,
+      "invoice_cancelled": 1
      },
      "tra_ve_huy": []
     }
