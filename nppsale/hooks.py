@@ -387,6 +387,8 @@ _DUONG_APP_CU = (
 	"|suppliers|warehouse|pos|in|maintenance|backup|qr-login"
 )
 website_redirects = [
+	# Gõ tên miền trần → app (không thì ra trang đăng nhập của Frappe, đăng nhập xong vào Desk). Desk vẫn ở /login, /app.
+	{"source": "/", "target": "/nppsale", "redirect_http_status": 302},
 	{
 		"source": rf"({_DUONG_APP_CU})(/[^?]*)?(\?.*)?",
 		"target": r"/nppsale/\1\2\3",

@@ -30,3 +30,17 @@ class TestVoTrang(IntegrationTestCase):
 
 	def test_khach_khong_co_ho_so(self):
 		self.assertIsNone(ho_so_nguoi_dung("Guest"))
+
+	def test_ten_mien_tran_vao_app(self):
+		"""Gõ tên miền trần → /nppsale; trang của Desk / đăng nhập Frappe không bị kéo theo."""
+		from frappe.website.path_resolver import resolve_redirect
+
+		frappe.cache.delete_value("website_redirects")
+		for q in (None, "utm=zalo"):
+			frappe.flags.redirect_location = None
+			with self.assertRaises(frappe.Redirect) as loi:
+				resolve_redirect("", q)
+			self.assertEqual(loi.exception.http_status_code, 302)
+			self.assertEqual(frappe.flags.redirect_location, "/nppsale")
+		for p in ("login", "desk", "nppsale", "nppsale/orders"):
+			resolve_redirect(p, None)

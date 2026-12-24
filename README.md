@@ -19,7 +19,8 @@ bench build --app nppsale
 
 Chuyển sổ từ npp.sale, ngày cắt, tên miền cũ, sao lưu / khôi phục: `docs/chuyen-doi/cat_chuyen.md`.
 
-(Tên `nppsale` đặt trước URL bị bench 5.31 bỏ qua; bench tự đặt thư mục `apps/nppsale` theo `name = "nppsale"` trong `pyproject.toml` dù repo tên `npp` — chưa chạy thử từ GitHub, PoC chép thẳng app vào bench.)
+Máy chủ cần gì, lệnh cho chạy thật (nginx, supervisor, HTTPS): mục 0 của tài liệu ấy. Cài từ GitHub đã diễn tập 24/12/2026: bench tự đặt thư mục
+`apps/nppsale` theo `name` trong `pyproject.toml` dù repo tên `npp`, và tự dựng giao diện.
 
 ## Thư mục
 

@@ -36,7 +36,7 @@ NPP_CONG_THAT=http://127.0.0.1:8766 npx vitest run tests/dau-cuoi-bao-cao.test.t
 Không đặt `NPPSALE_SRC` thì `lay-nguon.mjs` clone repo trong `nguon.json` — máy build cần quyền đọc repo nppsale.
 `bench build --app nppsale` gọi `yarn build` ở gốc app → `cd portal && npm run build`.
 
-Máy chủ cần nhận URL dài (đọc là GET `?q=<JSON>`): nginx `large_client_header_buffers 4 32k;`.
+Câu đọc là GET `?q=<JSON>`; địa chỉ quá 3.500 ký tự thì `khung/api-cu.ts` tự đổi sang POST (gunicorn chặn ở 4.094) — không phải chỉnh nginx.
 
 ## Mốc test (11/11/2026, nppsale 58158b1)
 

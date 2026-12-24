@@ -5,10 +5,40 @@ Tài liệu cho người chạy máy chủ. Mọi lệnh chạy bằng người 
 Cách làm: site mới **trống** → xuất sổ cũ → rà → nhập một lần (sai là lui hết) → đối chiếu → chốt. Làm **thử trước ít nhất một lần** trên site thử với
 dữ liệu thật, so số ba ngày liền không lệch rồi mới chọn ngày thật. Nên cắt vào **ngày 01** đầu tháng.
 
+## 0. Chuẩn bị máy chủ
+
+Đã diễn tập ngày 24/12/2026 trên Ubuntu 24.04, lấy mã từ GitHub: từ bench trống tới app chạy sau nginx + gunicorn. Chưa thử trên máy có tên miền và HTTPS thật.
+
+- Ubuntu 24.04; MariaDB 10.11 (bộ mã utf8mb4), Redis, Node 24, Python 3.14, `git`, `cron`, `nginx`, `supervisor`, và `postgresql-client` ≥ 14 để xuất sổ cũ.
+- Một người dùng Linux thường (ví dụ `frappe`) — bench từ chối chạy bằng root.
+- Máy build phải ra được `github.com`, `registry.npmjs.org`, `pypi.org`: giao diện tự lấy nguồn từ repo `nppsale` lúc cài. Repo ấy chuyển sang riêng tư thì
+  máy build cần quyền đọc nó, hoặc đặt `NPPSALE_SRC=<bản clone có sẵn>`.
+
+```bash
+pip install frappe-bench
+bench init frappe-bench --frappe-branch version-16 --python python3.14
+cd frappe-bench
+```
+
+Dựng xong site (mục 1) thì cho chạy thật. nginx của Ubuntu không có sẵn định dạng nhật ký `main` mà bench dùng, thiếu là nginx không khởi động được:
+
+```bash
+echo 'log_format main '"'"'$remote_addr - $remote_user [$time_local] "$request" $status $body_bytes_sent "$http_referer" "$http_user_agent"'"'"';' | sudo tee /etc/nginx/conf.d/00-log-main.conf
+```
+
+```bash
+bench config dns_multitenant on
+sudo env "PATH=$PATH" bench setup production <người dùng>
+sudo env "PATH=$PATH" bench setup lets-encrypt <site>
+```
+
+Kiểm: `bench doctor` phải thấy worker và "Scheduler" đang bật; mở `https://<site>/nppsale` ra trang đăng nhập.
+**Bắt buộc HTTPS**: thiếu nó thì điện thoại không cho quét mã vạch, lấy vị trí, cài app ra màn hình chính.
+
 ## 1. Dựng site
 
 ```bash
-bench get-app erpnext --branch version-16
+bench get-app https://github.com/frappe/erpnext --branch version-16
 bench get-app https://github.com/mrhuychien/npp
 bench new-site <site>
 bench --site <site> install-app erpnext
@@ -17,7 +47,9 @@ bench --site <site> execute nppsale.thiet_lap.site_moi.dung --kwargs "{'ten_cong
 bench build --app nppsale
 ```
 
-Sao lưu site lúc còn trống (`bench --site <site> backup`): **nhập lại = khôi phục bản này** rồi chạy lại từ bước 3. Không có lệnh xoá sạch.
+Lệnh `site_moi.dung` lập công ty, đặt cài đặt lõi, dựng kho / thuế / bảng giá và **bật lịch chạy nền** (`bench new-site` để tắt).
+
+Sao lưu site lúc còn trống (`bench --site <site> backup`): **nhập lại = khôi phục bản này** (`bench --site <site> restore <tệp>-database.sql.gz`) rồi chạy lại từ bước 3. Không có lệnh xoá sạch.
 
 ## 2. Xuất sổ cũ (chỉ đọc)
 
