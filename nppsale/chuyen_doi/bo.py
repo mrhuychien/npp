@@ -39,7 +39,10 @@ def _dong(chu: str) -> dict:
 class Bo:
 	def __init__(self, thu_muc: str, org: str | None = None):
 		self.thu_muc = os.path.abspath(os.path.expanduser(thu_muc))
-		with open(os.path.join(self.thu_muc, "chu_ky.json"), encoding="utf-8") as f:
+		p = os.path.join(self.thu_muc, "chu_ky.json")
+		if not os.path.exists(p):  # SystemExit: `bench execute` chạy lại lệnh khi gặp lỗi khác, che mất câu báo
+			raise SystemExit(f"DỪNG: không thấy {p} — thư mục này không phải thư mục xuat.py đã xuất.")
+		with open(p, encoding="utf-8") as f:
 			self.chu_ky = json.load(f)
 		self.mui_gio = ZoneInfo(frappe.utils.get_system_timezone())
 		self.id: dict[str, str] = {}  # uuid cũ → tên bản ghi mới (khách, hàng, NCC, người dùng, nhóm khách)
@@ -49,7 +52,8 @@ class Bo:
 		if org:
 			ds = [x for x in ds if org in (x["id"], x.get("slug"))]
 		if len(ds) != 1:
-			frappe.throw("Sổ xuất có nhiều NPP — chỉ rõ org (id hoặc mã): " + ", ".join(f"{x['id']} ({x['name']})" for x in self._doc("organizations")))
+			raise SystemExit("DỪNG: sổ xuất có nhiều đơn vị hoặc mã không khớp — thêm 'org': '<id>' của một đơn vị: "
+				+ ", ".join(f"{x['id']} ({x['name']})" for x in self._doc("organizations")))
 		self.org = ds[0]
 
 	def _doc(self, ten: str) -> list[dict]:

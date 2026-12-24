@@ -150,6 +150,15 @@ class TestChuyenSo(IntegrationTestCase):
 		with self.assertRaisesRegex(SystemExit, "Chỉ nhập vào site trống"):
 			nhap.chay(self.so, ORG, NGAY, bo_qua_chan=1)
 
+	def test_thu_muc_sai_bao_mot_cau(self):
+		"""Lỗi hay gặp lúc gõ lệnh phải ra một câu: SystemExit, vì `bench execute` che lỗi khác bằng "name 'nppsale' is not defined"."""
+		from nppsale.chuyen_doi.bo import Bo
+
+		with self.assertRaisesRegex(SystemExit, "nhiều đơn vị.*NPP A.*NPP B"):
+			Bo(self.so)
+		with self.assertRaisesRegex(SystemExit, "không phải thư mục xuat.py"):
+			Bo("/khong/co")
+
 	def test_doi_chieu_bat_duoc_lech(self):
 		no = frappe.db.get_value("NPP Cong No", {"con_no": (">", 0)}, "name")
 		frappe.db.sql("UPDATE `tabNPP Cong No` SET `con_no` = `con_no` + 1000, `so_tien` = `so_tien` + 1000 WHERE `name` = %s", no)

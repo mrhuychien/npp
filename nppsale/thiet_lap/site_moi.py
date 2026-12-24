@@ -16,7 +16,17 @@ def dung(ten_cong_ty: str, viet_tat: str) -> None:
 	tai_khoan_lam_tron(ten_cong_ty)
 	frappe.db.commit()
 	_chay_het()
+	bat_lich()
 	print(f"Đã dựng site cho {ten_cong_ty}.")
+
+
+def bat_lich() -> None:
+	"""`bench new-site` để lịch chạy nền TẮT (lõi chỉ bật ở trình cài đặt, ở đây không qua): không bật thì dọn khoá chứng từ, rà kho cận date, nhắc khách,
+	đồng bộ HĐĐT, báo sao lưu hỏng đều im lặng không chạy."""
+	from frappe.utils.scheduler import enable_scheduler
+
+	enable_scheduler()
+	frappe.db.commit()
 
 
 def cong_ty(ten: str, viet_tat: str) -> None:

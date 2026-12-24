@@ -89,6 +89,18 @@ class TestThietLap(IntegrationTestCase):
 		frappe.rename_doc("Customer Group", g.name, "Nhom thu phien 2", force=True, show_alert=False)
 		self.assertGreater(phien()[0], p2[0])
 
+	def test_dung_site_bat_lich(self):
+		"""Site mới dựng bằng một lệnh phải bật lịch chạy nền (`bench new-site` để tắt — diễn tập cài từ GitHub 24/12/2026)."""
+		from unittest.mock import patch
+
+		from nppsale.thiet_lap import site_moi as M
+
+		frappe.db.set_single_value("System Settings", "enable_scheduler", 0)
+		with patch.object(M, "cong_ty"), patch.object(M, "cai_dat_loi"), patch.object(M, "tai_khoan_lam_tron"), patch("nppsale.thiet_lap._chay_het"), \
+				patch.object(frappe.db, "commit"), patch("builtins.print"):
+			M.dung("X", "X")
+		self.assertEqual(frappe.db.get_single_value("System Settings", "enable_scheduler", cache=False), 1)
+
 	def test_tk_chi_phi_phai_tra_335(self):
 		"""TK Có của phiếu chi chưa trả mang số 335 (chủ nhà 24/12/2026); TK cũ không số được gắn số, bút toán + cài đặt theo tên mới."""
 		from nppsale.thiet_lap.ban_hang import cai_dat_ban
