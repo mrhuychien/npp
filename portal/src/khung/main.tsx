@@ -4,9 +4,11 @@ import { createRoot } from "react-dom/client"
 import { createBrowserRouter, RouterProvider } from "react-router-dom"
 import { routes } from "./routes.generated"
 import { caiApiCu } from "./api-cu"
+import { caiMaUuid } from "./ma-uuid"
 import { caiCuaSo } from "./cua-so"
 
 // Trước khi bất kỳ màn nào chạy: lời gọi `/api/<route Next cũ>` → method Frappe; đường dẫn tuyệt đối → tiền tố /nppsale.
+caiMaUuid()
 caiApiCu()
 caiCuaSo()
 

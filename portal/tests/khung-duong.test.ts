@@ -50,6 +50,22 @@ describe("route /api cũ của Next → nppsale.api.tuyen.goi", () => {
   })
 })
 
+describe("crypto.randomUUID cho trình duyệt không có", () => {
+  it("sinh uuid v4 đúng dạng, không trùng; có sẵn thì không đụng", async () => {
+    const { caiMaUuid } = await import("@khung/ma-uuid")
+    const that = globalThis.crypto
+    const cu = { getRandomValues: (a: Uint8Array) => that.getRandomValues(a) } as unknown as Crypto
+    caiMaUuid(cu)
+    const ds = Array.from({ length: 200 }, () => cu.randomUUID())
+    for (const x of ds) expect(x).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+    expect(new Set(ds).size).toBe(200)
+    const san = () => "s" as any
+    const moi = { randomUUID: san, getRandomValues: () => null } as unknown as Crypto
+    caiMaUuid(moi)
+    expect(moi.randomUUID).toBe(san)
+  })
+})
+
 describe("câu đọc có địa chỉ quá dài với gunicorn (4.094 ký tự)", () => {
   const dai = { loc: [{ op: "in", cot: "id", gt: Array.from({ length: 200 }, (_, i) => `1f7f21f3-b9e3-49a9-87cc-${String(i).padStart(12, "0")}`) }] }
   it("câu ngắn và câu ghi giữ nguyên", () => {
