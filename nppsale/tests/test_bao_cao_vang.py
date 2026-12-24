@@ -895,6 +895,8 @@ class TestBaoCaoVang(IntegrationTestCase):
 				return None
 			ct = sd.nhan_cua(r["invoice_id"] or r["return_id"])
 			hd = r.get("invoice")
+			if ct is None:  # nợ đầu kỳ — cùng khoá với `_anh_chup`
+				ct = f"dk:{sd.sdt.get(r['customer_id'])}:{so(r['amount'])}"
 			return {**r, "id": f"no:{ct}", "invoice_id": sd.nhan_cua(r["invoice_id"]), "return_id": sd.nhan_cua(r["return_id"]),
 				"customer_id": sd.sdt.get(r["customer_id"]), "amount": so(r["amount"]), "paid": so(r["paid"]), "created_at": luc(r["created_at"]),
 				"invoice": hd and {**hd, "invoice_code": sd.nhan_cua(hd["invoice_code"])}}
@@ -952,8 +954,8 @@ class TestBaoCaoVang(IntegrationTestCase):
 		`export` đã ghi sổ trong cửa sổ [tu 00:00, den+1 00:00) giờ VN (`fetchCogsForRange`: SL cơ sở × giá vốn); giá vốn hàng trả = dòng phiếu nhập có
 		ghi chú NGUYÊN VĂN 'Nhập lại từ phiếu trả <id>' (`fetchReturnCosts`). Một luật với bao_cao_so_ban ⇒ cùng số. Phần giao diện (CHÍNH mã nạp
 		`napSoBan` một lượt ↔ đường lùi khi hàm trả PGRST202, qua cổng thật): portal/tests/dau-cuoi-bao-cao.test.ts."""
-		vai = frappe.db.get_value("NPP Nhan Vien", email, "vai")
-		nc = NguCanh(user=email, vai=vai)
+		vai, dang = frappe.db.get_value("NPP Nhan Vien", email, ["vai", "dang_hoat_dong"])
+		nc = NguCanh(user=email, vai=vai if dang else None)  # NV bị khoá không có vai — như cong/ngu_canh.hien_tai
 		hd = self._doc_cong("sales_invoices", ", ".join(k for k, _ in __import__("nppsale.rpc.bao_cao", fromlist=["COT_HD"]).COT_HD),
 			[{"op": "eq", "cot": "status", "gt": "posted"}, {"op": "gte", "cot": "invoice_date", "gt": tu}, {"op": "lte", "cot": "invoice_date", "gt": den}],
 			nc)

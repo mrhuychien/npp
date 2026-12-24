@@ -455,7 +455,9 @@ def _v81(t, mong):
 	"""`finance_pnl` thuộc P6 M5 (chưa có trên bản Frappe — đặc tả §5.7) → giá vốn kỳ đọc QUA CỔNG như `fetchCogsForRange` (đường lùi của giao diện
 	khi thiếu hàm): Σ |SL cơ sở| × `unit_cost` dòng phiếu `export` đã ghi sổ trong kỳ = số `finance_pnl.cogs` của nppsale (HĐ 100.000 + trả NCC 3 × giá
 	LÔ 10.000, xuất lẻ 0 — §7.3 điểm 36, §10 điểm 3). `bao_cao_so_ban` (bước 9) dựng ở P6 M1 → so THẲNG với nppsale (`gv` SL 15 / 130.000 — cùng luật)."""
-	gv = mong["buoc"][7]["tra"][0]["cogs"]
+	# từ mig 266 `finance_pnl` tính theo giá nhập (100.000 — bài riêng: test_bao_cao_vang / test_tai_chinh); giá vốn PHIẾU KHO còn ở `gv` (130.000)
+	gv = mong["buoc"][8]["tra"]["gv"][0]["tien"]
+	mong["buoc"][8]["tra"]["gv"][0].pop("sl_gia")  # khoá của mig 265, app mới không đọc
 	t["buoc"][7] = {"buoc": "gia_von_ky", "nguoi": "CHU", "tu": "@hom_nay", "den": "@hom_nay"}
 	mong["buoc"][7] = {"ok": True, "tra": {"cogs": gv}}
 
