@@ -655,7 +655,7 @@ class TestBaoCaoTongQuan(_TrenSoBC):
 		self.assertEqual(self._rpc("CHU", "dashboard_channel_revenue", {"p_period_start": "2026-11-21"})["data"], [{"channel": "GT", "total": -10800}])
 
 	def test_my_sales_target(self):
-		"""§2.11: SỐ TRƠN; tới khi P7 có DocType `NPP Cau Hinh Luong` → 0 với mọi vai (giao diện ẩn cột Chỉ tiêu / mục tiêu); có DocType → Single
+		"""§2.11: SỐ TRƠN; chưa lưu cấu hình lương → 0 với mọi vai (giao diện ẩn cột Chỉ tiêu / mục tiêu); đã lưu → Single
 		`muc_doanh_so_a` (chưa lưu → 0; KHÔNG xét `dang_dung`), int khi chẵn; NV bị khoá / người ngoài → 0. Đăng ký MỘT chỗ (P7 không khai lại), nhận
 		cả GET lẫn POST."""
 		from nppsale import rpc as R
@@ -663,7 +663,7 @@ class TestBaoCaoTongQuan(_TrenSoBC):
 		R.nap()
 		self.assertIs(R.DANG_KY["my_sales_target"].ham, BC.my_sales_target)
 		self.assertFalse(R.DANG_KY["my_sales_target"].ghi)
-		self.assertFalse(frappe.db.exists("DocType", BC.DT_CAU_HINH_LUONG))  # P7 chưa dựng — đổi bài khi P7 tới
+		frappe.db.delete("Singles", {"doctype": BC.DT_CAU_HINH_LUONG})  # chưa lưu cấu hình lương
 		for v in NGUOI_S:
 			self.assertEqual(self._rpc(v, "my_sales_target"), {"data": 0, "status": 200}, v)
 		self.assertEqual(BC.muc_tieu_doanh_so(), Decimal(0))

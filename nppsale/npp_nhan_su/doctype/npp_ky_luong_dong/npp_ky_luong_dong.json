@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "nhan_vien",
+  "luong_co_ban",
+  "ngay_cong_chuan",
+  "ngay_cong_thuc",
+  "luong_cb_hieu_luc",
+  "phu_cap",
+  "thuong_kpi",
+  "thuong_so_hd",
+  "thuong_hoat_dong",
+  "tang_ca",
+  "khau_tru",
+  "bhxh",
+  "dieu_chinh_tay",
+  "thuc_nhan",
+  "ghi_chu",
+  "chi_tiet_tinh"
+ ],
+ "fields": [
+  {
+   "fieldname": "nhan_vien",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Nhân viên",
+   "options": "NPP Nhan Vien",
+   "reqd": 1
+  },
+  {
+   "fieldname": "luong_co_ban",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Lương CB cấu hình"
+  },
+  {
+   "fieldname": "ngay_cong_chuan",
+   "fieldtype": "Float",
+   "label": "Ngày công chuẩn",
+   "precision": "2"
+  },
+  {
+   "fieldname": "ngay_cong_thuc",
+   "fieldtype": "Float",
+   "label": "Ngày công thực",
+   "precision": "2"
+  },
+  {
+   "fieldname": "luong_cb_hieu_luc",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Lương CB hiệu lực"
+  },
+  {
+   "fieldname": "phu_cap",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Phụ cấp"
+  },
+  {
+   "fieldname": "thuong_kpi",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Thưởng KPI"
+  },
+  {
+   "fieldname": "thuong_so_hd",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Thưởng số HĐ"
+  },
+  {
+   "fieldname": "thuong_hoat_dong",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Thưởng hoạt động"
+  },
+  {
+   "fieldname": "tang_ca",
+   "fieldtype": "Currency",
+   "label": "Tăng ca"
+  },
+  {
+   "fieldname": "khau_tru",
+   "fieldtype": "Currency",
+   "label": "Khấu trừ"
+  },
+  {
+   "fieldname": "bhxh",
+   "fieldtype": "Currency",
+   "label": "BHXH"
+  },
+  {
+   "fieldname": "dieu_chinh_tay",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Điều chỉnh tay"
+  },
+  {
+   "fieldname": "thuc_nhan",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Thực nhận",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ghi_chu",
+   "fieldtype": "Small Text",
+   "label": "Ghi chú"
+  },
+  {
+   "fieldname": "chi_tiet_tinh",
+   "fieldtype": "JSON",
+   "label": "Chi tiết tính",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP Nhan Su",
+ "name": "NPP Ky Luong Dong",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

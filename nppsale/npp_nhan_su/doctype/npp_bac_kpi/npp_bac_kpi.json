@@ -1,0 +1,91 @@
+{
+ "actions": [],
+ "autoname": "UUID",
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "nhan_vien",
+  "thang",
+  "doanh_so_toi_thieu",
+  "kieu_thuong",
+  "gia_tri_thuong",
+  "thu_tu"
+ ],
+ "fields": [
+  {
+   "fieldname": "nhan_vien",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Nhân viên",
+   "options": "NPP Nhan Vien"
+  },
+  {
+   "fieldname": "thang",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tháng",
+   "reqd": 1
+  },
+  {
+   "fieldname": "doanh_so_toi_thieu",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Doanh số tối thiểu",
+   "reqd": 1
+  },
+  {
+   "fieldname": "kieu_thuong",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Kiểu thưởng",
+   "options": "percent\nfixed",
+   "reqd": 1
+  },
+  {
+   "fieldname": "gia_tri_thuong",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Giá trị thưởng",
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "thu_tu",
+   "fieldtype": "Int",
+   "label": "Thứ tự"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP Nhan Su",
+ "name": "NPP Bac KPI",
+ "naming_rule": "UUID",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "nhan_vien,thang",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "nhan_vien",
+ "track_changes": 1
+}

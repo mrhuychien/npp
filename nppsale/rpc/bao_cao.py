@@ -25,7 +25,7 @@ nppsale, và CHỈ dùng các hàm phụ ở đây (một luật một chỗ):
 Hàm báo cáo đã dựng (mốc M1 — §4.2 nấc 2): `bao_cao_so_ban` (§2.1). `bao_cao_ton_kho` (§2.2) dựng ở P4 M9 — `nppsale.rpc.kho` (dùng khung ở đây).
 Mốc M2 (§4.2 nấc 3 + 4): `dashboard_summary` / `dashboard_channel_revenue` / `dashboard_top_customers` (§2.3-2.5 — INVOKER: vế RLS bảng cổng của
 người gọi, kể cả LEFT JOIN khách), `hang_khach_da_lay` (§2.9 — DEFINER: đọc thẳng sổ, tự kiểm vai, CHỈ số lượng theo đơn vị cơ sở), `my_sales_target`
-(§2.11 — trả 0 tới khi P7 có `NPP Cau Hinh Luong`; chỗ nối: `DT_CAU_HINH_LUONG` / `muc_tieu_doanh_so`).
+(§2.11 — mức A của Single `NPP Cau Hinh Luong`, chưa lưu → 0).
 """
 from __future__ import annotations
 
@@ -568,7 +568,7 @@ TRUONG_MUC_A = "muc_doanh_so_a"
 
 
 def muc_tieu_doanh_so() -> Decimal:
-	"""Chỗ nối P7: mức A đang lưu (Single chưa lưu / chưa có DocType → 0); KHÔNG xét `dang_dung` (như mig 196 MAX mọi dòng)."""
+	"""Mức A đang lưu (Single chưa lưu → 0); KHÔNG xét `dang_dung` (như mig 196 MAX mọi dòng)."""
 	if not frappe.db.exists("DocType", DT_CAU_HINH_LUONG):
 		return Decimal(0)
 	return d(frappe.db.get_single_value(DT_CAU_HINH_LUONG, TRUONG_MUC_A, cache=False))

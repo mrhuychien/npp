@@ -1,0 +1,104 @@
+{
+ "actions": [],
+ "autoname": "UUID",
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ten",
+  "loai",
+  "quy_tac",
+  "uu_tien",
+  "nhom_khach",
+  "tu_ngay",
+  "den_ngay",
+  "dang_dung"
+ ],
+ "fields": [
+  {
+   "fieldname": "ten",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tên chương trình",
+   "reqd": 1
+  },
+  {
+   "fieldname": "loai",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Loại",
+   "options": "trade_discount\nbuy_x_get_y\npayment_discount\ncumulative\ndisplay",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quy_tac",
+   "fieldtype": "JSON",
+   "label": "Quy tắc"
+  },
+  {
+   "default": "0",
+   "fieldname": "uu_tien",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Ưu tiên"
+  },
+  {
+   "fieldname": "nhom_khach",
+   "fieldtype": "Table MultiSelect",
+   "label": "Nhóm khách áp dụng",
+   "options": "NPP Khuyen Mai Nhom Khach"
+  },
+  {
+   "fieldname": "tu_ngay",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Từ ngày"
+  },
+  {
+   "fieldname": "den_ngay",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Đến ngày"
+  },
+  {
+   "default": "1",
+   "fieldname": "dang_dung",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Đang dùng"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP Ban Hang",
+ "name": "NPP Khuyen Mai",
+ "naming_rule": "UUID",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "ten,loai",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "ten",
+ "track_changes": 1
+}

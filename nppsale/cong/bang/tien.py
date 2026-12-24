@@ -208,10 +208,13 @@ class GhiKhoanThu:
 
 
 class GhiDaGo:
-	"""Bảng của luồng đã gỡ (chuyến giao): mọi ghi → LEGACY_FLOW_REMOVED."""
+	"""Bảng của luồng đã gỡ (chuyến giao…): mọi ghi → LEGACY_FLOW_REMOVED."""
+
+	def __init__(self, cau: str = "chức năng đã gỡ"):
+		self.cau = cau
 
 	def _go(self, *a, **k):
-		raise NppLoi("LEGACY_FLOW_REMOVED: chức năng đã gỡ")
+		raise NppLoi(f"LEGACY_FLOW_REMOVED: {self.cau}")
 
 	them = sua = xoa = them_hoac_sua = _go
 

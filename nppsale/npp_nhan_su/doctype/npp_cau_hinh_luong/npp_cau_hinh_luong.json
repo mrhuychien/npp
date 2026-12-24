@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "creation": "2026-11-11 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ten_cau_hinh",
+  "dang_dung",
+  "luong_co_ban",
+  "phu_cap_xang",
+  "phu_cap_dien_thoai",
+  "ngay_cong_chuan",
+  "muc_doanh_so_a",
+  "bac_thuong_pct_a",
+  "pct_vuot_100",
+  "pct_duoi_60",
+  "luat_duoi_70",
+  "vai_bo_cham_cong"
+ ],
+ "fields": [
+  {
+   "default": "Cấu hình mặc định",
+   "fieldname": "ten_cau_hinh",
+   "fieldtype": "Data",
+   "label": "Tên cấu hình"
+  },
+  {
+   "default": "1",
+   "fieldname": "dang_dung",
+   "fieldtype": "Check",
+   "label": "Đang dùng"
+  },
+  {
+   "default": "3700000",
+   "fieldname": "luong_co_ban",
+   "fieldtype": "Currency",
+   "label": "Lương cơ bản"
+  },
+  {
+   "default": "1000000",
+   "fieldname": "phu_cap_xang",
+   "fieldtype": "Currency",
+   "label": "Phụ cấp xăng"
+  },
+  {
+   "default": "300000",
+   "fieldname": "phu_cap_dien_thoai",
+   "fieldtype": "Currency",
+   "label": "Phụ cấp điện thoại"
+  },
+  {
+   "default": "26",
+   "fieldname": "ngay_cong_chuan",
+   "fieldtype": "Int",
+   "label": "Ngày công chuẩn / tháng"
+  },
+  {
+   "default": "0",
+   "fieldname": "muc_doanh_so_a",
+   "fieldtype": "Currency",
+   "label": "Mức doanh số chung (A)"
+  },
+  {
+   "fieldname": "bac_thuong_pct_a",
+   "fieldtype": "JSON",
+   "label": "Bậc thưởng theo % A"
+  },
+  {
+   "default": "5",
+   "fieldname": "pct_vuot_100",
+   "fieldtype": "Float",
+   "label": "% thưởng phần vượt 100 %"
+  },
+  {
+   "default": "6",
+   "fieldname": "pct_duoi_60",
+   "fieldtype": "Float",
+   "label": "% doanh số khi dưới 60 % A"
+  },
+  {
+   "default": "base_only",
+   "fieldname": "luat_duoi_70",
+   "fieldtype": "Data",
+   "label": "Luật dưới 70 %"
+  },
+  {
+   "default": "[\"sales\"]",
+   "fieldname": "vai_bo_cham_cong",
+   "fieldtype": "JSON",
+   "label": "Vai bỏ qua chấm công"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-11 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "NPP Nhan Su",
+ "name": "NPP Cau Hinh Luong",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
