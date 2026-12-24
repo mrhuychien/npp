@@ -3,17 +3,14 @@
  * {data, error, count, status} như supabase-js. Đường dẫn giống hệt Supabase để lớp mạng của nppsale (`fetchCoHetGio`: hàm báo
  * cáo `/rest/v1/rpc/bao_cao_*` chờ 45 giây; `do-mang`: nhật ký theo đường dẫn) nhận diện câu như cũ.
  *
- * - Đọc: GET `?q=<JSON>` (Frappe không commit GET — `fetchCoHetGio` coi là câu đọc, hết giờ được gửi lại). Yêu cầu quá dài
- *   (hiếm: danh sách `in` rất lớn) thì POST kèm `X-Npp-Doc: 1` — khi ấy bộ hẹn giờ coi như câu ghi (chờ 60 giây, không gửi lại).
+ * - Đọc: GET `?q=<JSON>` (Frappe không commit GET — `fetchCoHetGio` coi là câu đọc, hết giờ được gửi lại). Địa chỉ quá dài
+ *   với máy chủ thì `window.fetch` (khung/api-cu.ts, `docDaiThanhPost`) đổi sang POST SAU bộ hẹn giờ — vẫn là câu đọc.
  * - Ghi: POST kèm `X-Frappe-CSRF-Token`; gặp CSRFTokenError (phiên mới sau đăng nhập / QR) thì lấy token mới và gửi lại một lần.
  * - Lỗi mạng (hết giờ, huỷ, mất mạng) trả đúng dạng postgrest-js: message = "<tên lỗi>: <câu>" — để `errorMessage`, `laHetGio`,
  *   `isAbortError` của nppsale đọc như cũ.
  */
 import type { PostgrestResponse, Transport } from "./kieu"
 import { csrfHienTai, lamMoiCsrf } from "./phien"
-
-/** Độ dài tối đa của `q` gửi bằng GET (máy chủ cần nginx `large_client_header_buffers` ≥ 32k — xem tài liệu triển khai). */
-const TRAN_GET = 24000
 
 function loiMang(e: any): PostgrestResponse {
   return {
@@ -49,7 +46,7 @@ export function taoTransport(fetchFn: typeof fetch): Transport {
   async function guiMot(duong: string, than: unknown, doc: boolean, signal?: AbortSignal): Promise<Response> {
     const url = duong
     const json = JSON.stringify(than ?? {})
-    if (doc && json.length < TRAN_GET) {
+    if (doc) {
       const noi = url.includes("?") ? "&" : "?"
       return fetchFn(`${url}${noi}q=${encodeURIComponent(json)}`, { method: "GET", headers: { Accept: "application/json" }, signal, credentials: "same-origin" })
     }
@@ -59,7 +56,6 @@ export function taoTransport(fetchFn: typeof fetch): Transport {
         "Content-Type": "application/json",
         Accept: "application/json",
         "X-Frappe-CSRF-Token": csrfHienTai(),
-        ...(doc ? { "X-Npp-Doc": "1" } : {}),
       },
       body: json,
       signal,

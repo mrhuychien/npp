@@ -5,7 +5,7 @@ Vì sao không dùng /api/method/…: lớp mạng của nppsale (`fetchCoHetGio
 Giữ đúng đường dẫn thì giữ được các luật ấy mà không phải sửa mã nppsale.
 
 	GET  /rest/v1/<bảng>?q=<yêu cầu JSON>        đọc (Frappe không commit GET — gửi lại an toàn)
-	POST /rest/v1/<bảng>   thân = yêu cầu JSON    ghi; hoặc đọc dài (header X-Npp-Doc: 1)
+	POST /rest/v1/<bảng>   thân = yêu cầu JSON    ghi; đọc có địa chỉ quá dài: header X-Npp-Doc: 1, thân = {q, sau}
 	GET  /rest/v1/rpc/<hàm>?q=<tham số JSON>      hàm chỉ đọc (rpc(…, { get: true }))
 	POST /rest/v1/rpc/<hàm> thân = tham số JSON   hàm có ghi
 
@@ -50,7 +50,13 @@ def _tham(req):
 		q = req.args.get("q")
 		return json.loads(q) if q else {}
 	du = req.get_data(as_text=True)
-	return json.loads(du) if du else {}
+	tham = json.loads(du) if du else {}
+	return (tham.get("q") or {}) if _doc_dai(req) else tham
+
+
+def _doc_dai(req) -> bool:
+	"""Câu đọc mà địa chỉ quá dài với gunicorn (4.094 ký tự) — portal gửi POST, thân {q, sau} (portal/src/khung/api-cu.ts)."""
+	return req.method == "POST" and getattr(req, "headers", {}).get("X-Npp-Doc") == "1"
 
 
 def xu_ly(con, req):
@@ -64,7 +70,7 @@ def xu_ly(con, req):
 	if con.startswith("rpc/"):
 		ten = con[4:]
 		try:
-			sau = json.loads(req.args.get("sau") or "null")
+			sau = json.loads(req.get_data(as_text=True)).get("sau") if _doc_dai(req) else json.loads(req.args.get("sau") or "null")
 		except ValueError:
 			return 400, {"error": {"message": "Tham số sau không phải JSON.", "code": "PGRST100", "details": None, "hint": None}}
 		kq = api.rpc(ten=ten, tham_so=tham if isinstance(tham, dict) else {}, sau=sau)

@@ -24,6 +24,28 @@ export function doiYeuCau(url: string, init: RequestInit = {}): [string, Request
   return [CONG, { ...init, method: coThan ? "POST" : "GET", headers, credentials: "same-origin" }]
 }
 
+/**
+ * Địa chỉ dài nhất gửi bằng GET. gunicorn (máy chủ thật của bench) từ chối dòng yêu cầu quá 4.094 ký tự — trang lỗi 400, danh sách hỏng;
+ * nginx mặc định 8 KB (414). `bench serve` lúc phát triển không có trần nên không lộ (diễn tập cài máy chủ 24/12/2026).
+ */
+export const TRAN_DIA_CHI = 3500
+
+/**
+ * Câu ĐỌC của cổng dữ liệu có địa chỉ quá dài → POST kèm `X-Npp-Doc: 1`, thân = {q, sau}. Đổi ở đây, dưới bộ hẹn giờ của nppsale, để câu vẫn
+ * được coi là câu đọc (chờ 10 giây, hết giờ gửi lại một lần, không dặn "có thể đã được ghi").
+ */
+export function docDaiThanhPost(url: string, init?: RequestInit): [string, RequestInit] | null {
+  if (url.length <= TRAN_DIA_CHI || !url.startsWith("/rest/v1/") || (init?.method ?? "GET").toUpperCase() !== "GET") return null
+  const vt = url.indexOf("?")
+  const tham = new URLSearchParams(url.slice(vt + 1))
+  const doc = (k: string) => JSON.parse(tham.get(k) || "null")
+  const headers = new Headers(init?.headers ?? {})
+  headers.set("Content-Type", "application/json")
+  headers.set("X-Npp-Doc", "1")
+  headers.set("X-Frappe-CSRF-Token", csrfHienTai())
+  return [url.slice(0, vt), { ...init, method: "POST", headers, body: JSON.stringify({ q: doc("q"), sau: doc("sau") }) }]
+}
+
 let daCai = false
 
 export function caiApiCu() {
@@ -36,6 +58,8 @@ export function caiApiCu() {
       const [u, i] = doiYeuCau(url, init ?? (input instanceof Request ? { method: input.method, headers: input.headers } : {}))
       return goc(u, i)
     }
+    const dai = typeof input === "string" ? docDaiThanhPost(input, init) : null
+    if (dai) return goc(...dai)
     return goc(input, init)
   }
   // sendBeacon không gắn được header CSRF của Frappe → đường /api cũ đi bằng fetch keepalive (cũng sống qua lúc đóng trang).

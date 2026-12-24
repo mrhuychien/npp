@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest"
 import { boGocApp, duongApp } from "@khung/duong"
-import { doiYeuCau, laApiCu } from "@khung/api-cu"
+import { docDaiThanhPost, doiYeuCau, laApiCu, TRAN_DIA_CHI } from "@khung/api-cu"
 import { posTargetFor } from "@/lib/nav/pos-preview"
 import { posTargetFor as posTargetForGoc } from "@goc/lib/nav/pos-preview"
 
@@ -47,6 +47,38 @@ describe("route /api cũ của Next → nppsale.api.tuyen.goi", () => {
     expect(h.get("X-Frappe-CSRF-Token")).toBe("c1")
     const [, g] = doiYeuCau("/api/do-nap")
     expect(g.method).toBe("GET")
+  })
+})
+
+describe("câu đọc có địa chỉ quá dài với gunicorn (4.094 ký tự)", () => {
+  const dai = { loc: [{ op: "in", cot: "id", gt: Array.from({ length: 200 }, (_, i) => `1f7f21f3-b9e3-49a9-87cc-${String(i).padStart(12, "0")}`) }] }
+  it("câu ngắn và câu ghi giữ nguyên", () => {
+    expect(TRAN_DIA_CHI).toBeLessThan(4094 - "GET  HTTP/1.1".length)
+    expect(docDaiThanhPost("/rest/v1/customers?q=%7B%7D", { method: "GET" })).toBeNull()
+    expect(docDaiThanhPost("/rest/v1/x?q=" + "a".repeat(9000), { method: "POST" })).toBeNull()
+    expect(docDaiThanhPost("/assets/x?q=" + "a".repeat(9000))).toBeNull()
+  })
+  it("đi hết đường thật: client → bộ hẹn giờ → window.fetch gửi POST ngắn, giữ q + sau, kèm CSRF", async () => {
+    const goi: Array<[string, RequestInit | undefined]> = []
+    ;(window as any).fetch = vi.fn(async (u: any, i?: RequestInit) => {
+      goi.push([String(u), i])
+      return new Response(JSON.stringify({ data: [{ id: "a" }], count: 7 }), { status: 200 })
+    })
+    vi.resetModules()
+    const { caiApiCu } = await import("@khung/api-cu")
+    const { createClient } = await import("@/lib/supabase/client")
+    ;(window as any).NPP_CONTEXT = { user: "u", csrf_token: "c9" }
+    caiApiCu()
+    const r = await createClient().from("customers").select("id", { count: "exact" }).in("id", dai.loc[0].gt)
+    expect([r.data, r.count]).toEqual([[{ id: "a" }], 7])
+    await (createClient() as any).rpc("ton_kho_trang", { p: 1 }, { get: true }).in("id", dai.loc[0].gt)
+    expect(goi.map(([u, i]) => [u, i?.method])).toEqual([["/rest/v1/customers", "POST"], ["/rest/v1/rpc/ton_kho_trang", "POST"]])
+    const h = new Headers(goi[0][1]?.headers)
+    expect([h.get("X-Npp-Doc"), h.get("X-Frappe-CSRF-Token")]).toEqual(["1", "c9"])
+    expect(JSON.parse(String(goi[0][1]?.body)).q.loc[0].gt).toHaveLength(200)
+    const than = JSON.parse(String(goi[1][1]?.body))
+    expect(than.q).toEqual({ p: 1 })
+    expect(than.sau.loc[0].gt).toHaveLength(200)
   })
 })
 

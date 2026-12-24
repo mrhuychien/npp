@@ -3,6 +3,7 @@
 Khai tạm vài bảng nppsale trỏ vào DocType lõi đang có dữ liệu PoC (Sales Order, Sales Order Item, Customer, User) — sổ đăng ký
 thật nằm ở nppsale/cong/bang/ và làm theo blueprint 02."""
 import unittest
+from unittest.mock import patch
 
 import frappe
 from frappe.tests import IntegrationTestCase
@@ -109,6 +110,27 @@ class TestCongTichHop(IntegrationTestCase):
 		ket = api.truy_van({"bang": "t_sales_orders", "select": "id", "limit": 2})
 		self.assertEqual(len(ket["data"]), 2)
 		self.assertEqual(ket["status"], 200)
+
+	def test_cau_doc_dia_chi_dai_gui_post(self):
+		"""gunicorn chặn địa chỉ quá 4.094 ký tự: portal gửi câu đọc dài bằng POST thân {q, sau} — kết quả phải y như GET."""
+		import json
+		from types import SimpleNamespace
+
+		from nppsale.portal.rest import xu_ly
+
+		frappe.set_user("Administrator")
+		ids = frappe.get_all("Sales Order", pluck="name", limit=3)
+		q = {"select": "id", "loc": [{"op": "in", "cot": "id", "gt": ids + [f"khong-co-{i:030d}" for i in range(200)]}], "thu_tu": [{"cot": "id"}]}
+		doc = xu_ly("t_sales_orders", SimpleNamespace(method="GET", args={"q": json.dumps(q)}, get_data=lambda as_text=True: ""))
+		dai = xu_ly("t_sales_orders", SimpleNamespace(method="POST", args={}, headers={"X-Npp-Doc": "1"},
+			get_data=lambda as_text=True: json.dumps({"q": q, "sau": None})))
+		self.assertEqual([r["id"] for r in doc[1]["data"]], sorted(ids))
+		self.assertEqual(dai, doc)
+		# `sau` của hàm nằm trong thân, không trên địa chỉ
+		sau = {"limit": 1}
+		with patch.object(api, "rpc", return_value={"data": []}) as rpc:
+			xu_ly("rpc/f", SimpleNamespace(method="POST", args={}, headers={"X-Npp-Doc": "1"}, get_data=lambda as_text=True: json.dumps({"q": {"p": 1}, "sau": sau})))
+		rpc.assert_called_once_with(ten="f", tham_so={"p": 1}, sau=sau)
 
 	def test_tiem_sql_qua_thu_tu_bi_chan(self):
 		"""Soát P4 (tiêm SQL — nghiêm trọng): `GET /rest/v1/<bảng>?q=…` qua đúng bộ xử lý đường dẫn của portal, `thu_tu` mang khoá `sql` / `_bieu` (biểu
