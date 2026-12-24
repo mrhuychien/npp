@@ -473,7 +473,7 @@ dưới ở `mong_frappe`. **In đậm** = cần anh chốt trước khi dựng 
 | `finance_*` (P6-5) — ai thấy giá vốn / tồn | trả số cho mọi vai, giao diện che | thiếu `inventory.cost` → `cogs`, `returns_cogs`, `inventory` = null từ máy chủ (Q3) |
 | `finance_cash_flow.cash_to_suppliers` — bù trừ `offset` (Q4) | đếm khoản bù trừ như tiền ra | bù trừ ra hai dòng triệt tiêu trên `payable_payments` → không vào dòng tiền (đúng nghĩa: không đồng nào ra khỏi két) |
 | `expense_categories` — ai xoá được | chính sách FOR ALL chỉ có USING theo NPP ⇒ NV nào cũng xoá được danh mục | chỉ chủ / quản lý / kế toán, như thêm / sửa |
-| Bút toán phiếu chi (`BTC-`) | không ghi sổ | trả ngay: Nợ chi phí / Có tiền; chưa trả: Nợ chi phí / Có `tk_chi_phi_phai_tra` (TK lá "Chi phi phai tra" tự tạo — **kế toán chốt số hiệu**); trả ngày khác: thêm bút toán ngày trả. Sửa phiếu → huỷ + amend giữ số; xoá phiếu → huỷ bút toán. Phiếu hao hụt kiểm kê không có bút toán riêng (đã nằm trong phiếu xuất) |
+| Bút toán phiếu chi (`BTC-`) | không ghi sổ | trả ngay: Nợ chi phí / Có tiền; chưa trả: Nợ chi phí / Có `tk_chi_phi_phai_tra` (TK lá **335** "Chi phi phai tra" tự tạo — **chủ nhà chốt 335, 24/12/2026**); trả ngày khác: thêm bút toán ngày trả. Sửa phiếu → huỷ + amend giữ số; xoá phiếu → huỷ bút toán. Phiếu hao hụt kiểm kê không có bút toán riêng (đã nằm trong phiếu xuất) |
 
 ### P7 — nhân sự, lương, khuyến mãi, hoa hồng, bảng di sản
 

@@ -88,3 +88,37 @@ class TestThietLap(IntegrationTestCase):
 		p2 = phien()
 		frappe.rename_doc("Customer Group", g.name, "Nhom thu phien 2", force=True, show_alert=False)
 		self.assertGreater(phien()[0], p2[0])
+
+	def test_tk_chi_phi_phai_tra_335(self):
+		"""TK Có của phiếu chi chưa trả mang số 335 (chủ nhà 24/12/2026); TK cũ không số được gắn số, bút toán + cài đặt theo tên mới."""
+		from nppsale.thiet_lap.ban_hang import cai_dat_ban
+		from nppsale.thiet_lap import kho_mua as K
+
+		cd = cai_dat_ban()
+		ct, abbr = cd.get("cong_ty"), cd.get("abbr")
+		ten = f"335 - Chi phi phai tra - {abbr}"
+		self.assertEqual(frappe.db.get_single_value("NPP Cai Dat", "tk_chi_phi_phai_tra", cache=False), ten)
+		self.assertEqual(K._tk_chi_phi_phai_tra(cd), ten)
+		# site cũ: TK không số đang được cài đặt trỏ tới
+		cu = f"Chi phi phai tra - {abbr}"
+		frappe.rename_doc("Account", ten, cu, force=True, show_alert=False)
+		frappe.db.set_value("Account", cu, "account_number", None)
+		self.assertEqual(K._tk_chi_phi_phai_tra(cd), cu)
+		for _ in range(2):  # chạy lại không đổi gì
+			K.danh_so_tk_chi_phi_phai_tra()
+			self.assertEqual(frappe.db.get_value("Account", ten, ["account_number", "company"]), ("335", ct))
+			self.assertFalse(frappe.db.exists("Account", cu))
+			self.assertEqual(frappe.db.get_single_value("NPP Cai Dat", "tk_chi_phi_phai_tra", cache=False), ten)
+		# hệ thống TK đã có 335 riêng: dùng nó, không tạo thêm
+		frappe.rename_doc("Account", ten, f"335 - Rieng - {abbr}", force=True, show_alert=False)
+		frappe.db.set_value("Account", f"335 - Rieng - {abbr}", "account_name", "Rieng")
+		self.assertEqual(K._tk_chi_phi_phai_tra(cd), f"335 - Rieng - {abbr}")
+		# 335 là nhóm: TK lá nằm trong nhóm ấy
+		frappe.db.set_value("Account", f"335 - Rieng - {abbr}", "is_group", 1)
+		la = K._tk_chi_phi_phai_tra(cd)
+		self.assertEqual(frappe.db.get_value("Account", la, ["parent_account", "account_number", "is_group"]), (f"335 - Rieng - {abbr}", None, 0))
+		# site mới tinh: chưa có gì → tạo TK lá mang số 335
+		frappe.delete_doc("Account", la, force=True)
+		frappe.db.set_value("Account", f"335 - Rieng - {abbr}", "account_number", None)
+		self.assertEqual(K._tk_chi_phi_phai_tra(cd), ten)
+		self.assertEqual(frappe.db.get_value("Account", ten, ["account_number", "is_group", "root_type"]), ("335", 0, "Liability"))

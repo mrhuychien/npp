@@ -4020,7 +4020,7 @@ khi tiện (bàn bạc mục 1) — cổng rỗng chỉ là lưới an toàn cho
     `_lap_bu_tru`; vàng V36 / V38): dòng phiếu trả bù hết khoản giảm hiện "đã trả" (`paid`), huỷ phiếu trả đã bị bù → `DA_CAN_TRU`.
 16. **Tài khoản kế toán cho bút toán app tự lập** (nối câu 9 và CFD-11 — các trường `tk_*` của `NPP Cai Dat`, §4.1): hao hụt kiểm kê (theo danh mục `COGS_ADJ` —
     632?), thừa kiểm kê (711?), xuất lẻ hỏng / biếu (632 như cách nppsale tính vào giá vốn, hay 811 / 641?), nhập kho không công nợ (Stock Adjustment của lõi hay
-    3388?), tài khoản trung gian sửa giá nhập, chi phí phải trả (335 / 3388), nợ NCC lập tay, giảm đầu phiếu nhập (711 hay 632 — CFD-11 đã hẹn), giảm giá cả đơn
+    3388?), tài khoản trung gian sửa giá nhập, chi phí phải trả (**đã chốt 335**, 24/12/2026), nợ NCC lập tay, giảm đầu phiếu nhập (711 hay 632 — CFD-11 đã hẹn), giảm giá cả đơn
     bán, nhập lại hàng trả `NL-` (632 — `Company.default_expense_account`, cùng vế Có giá vốn của tờ ghi có có kho; §5.11 dòng `npp_loai`). *Đề xuất*: em dựng bảng mặc định theo TT200 ở P2 trong mẫu hệ thống tài khoản, anh / kế toán duyệt một lần.
 17. **Xoá công nợ NCC của phiếu nhập.** nppsale cho chủ NPP xoá dòng nợ chưa trả của bất kỳ khoản nào (`payables/[id]`, trigger mig 227 chỉ chặn khoản đã trả) —
     xoá nợ của một phiếu nhập mà kho vẫn còn hàng. Sổ mới không tách được nợ khỏi phiếu nhập. *Đề xuất*: nút Xoá chỉ cho nợ đầu kỳ / lập tay chưa trả; nợ của

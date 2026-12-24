@@ -164,21 +164,38 @@ def _tk_chi_phi_mac_dinh(cd_ban) -> str | None:
 	return ma if ma and frappe.db.exists("Account", ma) else None
 
 
+SO_TK_CHI_PHI_PHAI_TRA = "335"  # chủ nhà chốt 24/12/2026: "Dùng 335"
+
+
 def _tk_chi_phi_phai_tra(cd_ban) -> str | None:
-	"""TK Có của phiếu chi CHƯA trả (P6 — BP §4.5; 335 "chi phí phải trả" của TT200; quyết định tạm, chờ kế toán): tài khoản lá "Chi phi phai tra" (loại
-	trống — loại Payable bắt đối tượng) dưới nợ ngắn hạn, tạo khi chưa có."""
+	"""TK Có của phiếu chi CHƯA trả (P6 — BP §4.5): TK lá số 335 "Chi phi phai tra" (loại trống — loại Payable bắt đối tượng) dưới nợ ngắn hạn, tạo khi
+	chưa có. Hệ thống TK của NPP có sẵn 335 thì dùng nó; 335 là nhóm thì TK lá nằm trong nhóm ấy (không số — số TK không được trùng)."""
 	cong_ty, abbr = cd_ban.get("cong_ty"), cd_ban.get("abbr")
 	if not cong_ty or not abbr:
 		return None
-	ma = f"Chi phi phai tra - {abbr}"
-	if frappe.db.exists("Account", ma):
-		return ma
-	nhom = frappe.db.get_value("Account", {"company": cong_ty, "account_name": "Current Liabilities", "is_group": 1}) or frappe.db.get_value(
-		"Account", {"company": cong_ty, "root_type": "Liability", "is_group": 1}, order_by="lft desc")
+	co = frappe.db.get_value("Account", {"company": cong_ty, "account_number": SO_TK_CHI_PHI_PHAI_TRA}, ["name", "is_group"], as_dict=True)
+	if co and not co.is_group:
+		return co.name
+	cu = frappe.db.get_value("Account", {"company": cong_ty, "account_name": "Chi phi phai tra", "is_group": 0})
+	if cu:
+		return cu
+	nhom = (co and co.name) or frappe.db.get_value("Account", {"company": cong_ty, "account_name": "Current Liabilities",
+		"is_group": 1}) or frappe.db.get_value("Account", {"company": cong_ty, "root_type": "Liability", "is_group": 1}, order_by="lft desc")
 	if not nhom:
 		return None
-	return frappe.get_doc({"doctype": "Account", "account_name": "Chi phi phai tra", "parent_account": nhom, "company": cong_ty,
-		"account_type": "", "is_group": 0}).insert(ignore_permissions=True).name
+	return frappe.get_doc({"doctype": "Account", "account_name": "Chi phi phai tra", "account_number": None if co else SO_TK_CHI_PHI_PHAI_TRA,
+		"parent_account": nhom, "company": cong_ty, "account_type": "", "is_group": 0}).insert(ignore_permissions=True).name
+
+
+def danh_so_tk_chi_phi_phai_tra() -> None:
+	"""Site đã tạo TK "Chi phi phai tra" khi chưa có số: gắn số 335 và đổi tên theo (bút toán, cài đặt trỏ theo). 335 đã có người dùng thì để yên."""
+	for tk in frappe.get_all("Account", filters={"account_name": "Chi phi phai tra", "is_group": 0, "account_number": ("in", (None, ""))},
+			fields=["name", "company"]):
+		if frappe.db.exists("Account", {"company": tk.company, "account_number": SO_TK_CHI_PHI_PHAI_TRA}):
+			continue
+		frappe.db.set_value("Account", tk.name, "account_number", SO_TK_CHI_PHI_PHAI_TRA)
+		frappe.rename_doc("Account", tk.name, f"{SO_TK_CHI_PHI_PHAI_TRA} - {tk.name}", force=True, show_alert=False)
+	frappe.local._npp_cai_dat_ban = None
 
 
 # Tám danh mục chi phí mẫu (mig 016 — `INSERT … ON CONFLICT (org_id, code) DO NOTHING` cho mọi NPP lúc chạy migration): (mã, tên, nhóm)
