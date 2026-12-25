@@ -12,6 +12,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { defineConfig, type Plugin } from "vite"
 import react from "@vitejs/plugin-react"
+import { vaNguon } from "./va-nguon"
 
 const goc = path.dirname(fileURLToPath(import.meta.url))
 const THAY = path.join(goc, "src", "thay")
@@ -57,7 +58,7 @@ const k = (p: string) => path.join(KHUNG, p)
 
 export default defineConfig(({ command }) => ({
   base: command === "build" ? "/assets/nppsale/portal/app/" : "/",
-  plugins: [lopPhu(), react()],
+  plugins: [lopPhu(), vaNguon(NGUON), react()],
   publicDir: path.join(goc, "nguon", "public"),
   resolve: {
     alias: [

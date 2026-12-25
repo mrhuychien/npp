@@ -94,6 +94,9 @@ Cái gì đi đâu:
 | Chi phí chưa trả | phiếu chi thật |
 | Số chứng từ | chạy tiếp sau số lớn nhất của sổ cũ |
 
+Chứng từ ở bảng lưu trữ **chỉ để xem**: màn chi tiết có dải nhắc, không có nút Sửa / Huỷ / Trả hàng; mở thẳng đường dẫn sửa cũ thì báo và dẫn về màn xem. Còn dùng
+được: In, Xuất Excel, Đặt lại đơn, Thu tiền (nợ còn mở), Phát hành HĐĐT. Khách trả hàng mua trước ngày cắt → lập phiếu trả **không gắn hoá đơn**.
+
 **Không chuyển**: mật khẩu đăng nhập, tài khoản MISA (nhập lại ở Cài đặt), số dư quỹ tiền mặt / ngân hàng (kế toán lập bút toán đầu kỳ), ảnh giao hàng cũ,
 bảng của luồng đã bỏ (chuyến giao, bàn giao tài xế).
 

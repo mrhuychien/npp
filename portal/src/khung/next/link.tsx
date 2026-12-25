@@ -1,6 +1,7 @@
 /** Thay `next/link`: React Router <Link> (tự gắn basename "/nppsale" vào href, kể cả khi target="_blank"). */
 import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from "react"
 import { Link as RRLink } from "react-router-dom"
+import { loiGhiChungTuCu } from "../chung-tu-cu"
 
 type DiaChi = string | { pathname?: string; query?: Record<string, string | number | boolean | undefined>; hash?: string }
 
@@ -30,7 +31,10 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 ) {
   const to = chuoi(href)
   if (/^([a-z]+:|\/\/|#)/i.test(to)) return <a ref={ref} href={to} {...rest} />
-  return <RRLink ref={ref} to={to} replace={replace} {...rest} />
+  // Chứng từ cũ chỉ để xem: nút Sửa / Trả hàng / Xuất hàng ẩn hẳn, liên kết xem trong POS sang màn xem.
+  const cu = loiGhiChungTuCu(to)
+  if (cu?.an) return null
+  return <RRLink ref={ref} to={cu?.xem ?? to} replace={replace} {...rest} />
 })
 
 export default Link
